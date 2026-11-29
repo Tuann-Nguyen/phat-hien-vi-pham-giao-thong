@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "run_id": "20261125T045819Z-4bbd565c",
+  "created_at": "2026-11-25T04:58:19.576139+00:00",
+  "status": "completed",
+  "report_path": "D:\\ĐATN-K22\\output\\Detector_Eval_Run30_Val_20261125\\20261125T045819Z-4bbd565c\\comparison.json",
+  "evidence_mode": "actual_model_validation",
+  "scope": "car/motorcycle detector validation, not event/pipeline evaluation",
+  "split": "val",
+  "models": [
+    {
+      "path": "D:\\ĐATN-K22\\models\\yolov8n_trafficcam_run30_best.pt",
+      "sha256": "60dcc082960fdd8d54d37bf6d4883de7b8fa05bee247b94fd9527a170d85c68e",
+      "bytes": 6480810,
+      "status": "completed",
+      "metrics": {
+        "aggregate": {
+          "precision": 0.9123897922266924,
+          "recall": 0.9245160221603527,
+          "map50": 0.9660704291850661,
+          "map50_95": 0.7914754877537196
+        },
+        "per_class": {
+          "car": {
+            "precision": 0.8665881629451507,
+            "recall": 0.9841803174363187,
+            "map50": 0.9905905257628307,
+            "map50_95": 0.8876068752709138,
+            "ground_truth_boxes": 495
+          },
+          "motorcycle": {
+            "precision": 0.958191421508234,
+            "recall": 0.8648517268843866,
+            "map50": 0.9415503326073016,
+            "map50_95": 0.695344100236525,
+            "ground_truth_boxes": 424
+          }
+        },
+        "speed_ms_per_image": {
+          "preprocess": 2.890811678843002,
+          "inference": 75.15350364972447,
+          "loss": 0.00031751822289351347,
+          "postprocess": 1.3007087590845037
+        },
+        "timing_scope": "Ultralytics detector validation stages only; excludes tracking, signal rules, evidence, web and storage",
+        "precision_recall_scope": "Ultralytics detector validation operating point; not event-level metrics or necessarily fixed-conf P/R"
+      },
+      "wall_seconds_including_load_and_checks": 44.65649
+    },
+    {
+      "path": "D:\\ĐATN-K22\\models\\yolov8s_trafficcam_run30_best.pt",
+      "sha256": "0ac98a6b7424b4e5453eb6d7dcf8c38ffe43442dd6f8406f5e2a0fe83f69a539",
+      "bytes": 22494250,
+      "status": "completed",
+      "metrics": {
+        "aggregate": {
+          "precision": 0.9737978767803677,
+          "recall": 0.9539510385171736,
+          "map50": 0.9850796574960103,
+          "map50_95": 0.8355519882899731
+        },
+        "per_class": {
+          "car": {
+            "precision": 0.9698249865080413,
+            "recall": 0.9739398128834037,
+            "map50": 0.9930805768630051,
+            "map50_95": 0.9213200934128869,
+            "ground_truth_boxes": 495
+          },
+          "motorcycle": {
+            "precision": 0.9777707670526942,
+            "recall": 0.9339622641509434,
+            "map50": 0.9770787381290155,
+            "map50_95": 0.7497838831670595,
+            "ground_truth_boxes": 424
+          }
+        },
+        "speed_ms_per_image": {
+          "preprocess": 2.473421897715804,
+          "inference": 185.89628248186153,
+          "loss": 0.0002635036379330024,
+          "postprocess": 2.200751094902563
+        },
+        "timing_scope": "Ultralytics detector validation stages only; excludes tracking, signal rules, evidence, web and storage",
+        "precision_recall_scope": "Ultralytics detector validation operating point; not event-level metrics or necessarily fixed-conf P/R"
+      },
+      "wall_seconds_including_load_and_checks": 54.55229
+    }
+  ],
+  "metrics": null,
+  "limitations": [
+    "Software tests and synthetic data do not establish real model quality.",
+    "No video-pipeline FPS is derived from detector timing.",
+    "Use val for choices; test is for the final frozen comparison.",
+    "Source/hash and label syntax audits cannot prove visual annotation correctness."
+  ],
+  "inputs": {
+    "data": "D:\\ĐATN-K22\\data\\staging\\trafficcam-combined-review-v1\\data.yaml",
+    "data_sha256": "bb5d1a05688511b75632ce93787f2a2284530aa3b2980a90679de2bdc04390b4",
+    "manifest": "D:\\ĐATN-K22\\data\\staging\\trafficcam-combined-review-v1\\sources.csv",
+    "manifest_sha256": "08d4a8588a70c34c9d4e2e4cd45bdda996af0677fba64d752b78a1c112f67e47"
+  },
+  "source_audit": {
+    "valid": true,
+    "errors": [],
+    "counts": {
+      "train": 2045,
+      "val": 137,
+      "test": 75
+    },
+    "limitations": [
+      "Không kiểm tra nhãn sai hoặc ảnh gần trùng; cần kiểm tra thủ công."
+    ]
+  },
+  "label_audit": {
+    "valid": true,
+    "images": 2257,
+    "boxes": 43807,
+    "errors": []
+  },
+  "dataset": {
+    "all_images_and_labels_sha256": "8bd54e8d5820c3c663bb4ca04f4093dff4bc3d4821f78b2ddfcb356a8b81b8ae",
+    "evaluated_images": 137,
+    "ground_truth_boxes": {
+      "car": 495,
+      "motorcycle": 424
+    },
+    "negative_images": 0,
+    "resolved_data_sha256": "e641af42489a257c6efdf9262037e2475e381e80203489418933dadd204482cb",
+    "binding": "absolute manifest image lists; original YAML download directives not copied"
+  },
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "cpu": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
+    "logical_cpu_count": 8,
+    "packages": {
+      "ultralytics": "8.4.215",
+      "torch": "2.15.0+cpu",
+      "torchvision": "0.29.2+cpu",
+      "numpy": "2.5.5",
+      "Pillow": "13.0.0"
+    },
+    "requested_device": "cpu",
+    "cuda_available": false,
+    "torch_cuda": null,
+    "gpu": null
+  },
+  "shared_validation_arguments": {
+    "data": "D:\\ĐATN-K22\\output\\Detector_Eval_Run30_Val_20261125\\20261125T045819Z-4bbd565c\\audited-data.yaml",
+    "split": "val",
+    "imgsz": 640,
+    "batch": 8,
+    "conf": 0.001,
+    "iou": 0.7,
+    "device": "cpu",
+    "workers": 0,
+    "plots": false,
+    "save_json": false,
+    "save_txt": false,
+    "half": false,
+    "augment": false,
+    "rect": true,
+    "max_det": 300,
+    "single_cls": false,
+    "agnostic_nms": false,
+    "seed": 42,
+    "deterministic": true,
+    "verbose": false
+  },
+  "finished_at": "2026-11-25T05:01:02.785903+00:00"
+}

@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "run_id": "20261127T093727Z-e14a1d85",
+  "created_at": "2026-11-27T09:37:27.021340+00:00",
+  "status": "completed",
+  "report_path": "/content/drive/MyDrive/traffic-thesis-801010/experiments/run35-801010/detector-val/20261127T093727Z-e14a1d85/comparison.json",
+  "evidence_mode": "actual_model_validation",
+  "scope": "car/motorcycle detector validation, not event/pipeline evaluation",
+  "split": "val",
+  "models": [
+    {
+      "path": "/content/drive/MyDrive/traffic-thesis-801010/experiments/run35-801010/yolov8n/weights/best.pt",
+      "sha256": "c5b78d04f00d12ac71376c3a1c394c2edc417be97b76f86501877df352824e09",
+      "bytes": 6478442,
+      "status": "completed",
+      "metrics": {
+        "aggregate": {
+          "precision": 0.8353153773911713,
+          "recall": 0.6533135504911183,
+          "map50": 0.7307710249318506,
+          "map50_95": 0.5314347352060773
+        },
+        "per_class": {
+          "car": {
+            "precision": 0.9122085784506372,
+            "recall": 0.749394396579721,
+            "map50": 0.8277947438089841,
+            "map50_95": 0.669713466529597,
+            "ground_truth_boxes": 721
+          },
+          "motorcycle": {
+            "precision": 0.7584221763317055,
+            "recall": 0.5572327044025157,
+            "map50": 0.6337473060547172,
+            "map50_95": 0.3931560038825576,
+            "ground_truth_boxes": 795
+          }
+        },
+        "speed_ms_per_image": {
+          "preprocess": 0.38355665702691427,
+          "inference": 4.025997450405856,
+          "loss": 0.0012060247927891863,
+          "postprocess": 1.1059701983503305
+        },
+        "timing_scope": "Ultralytics detector validation stages only; excludes tracking, signal rules, evidence, web and storage",
+        "precision_recall_scope": "Ultralytics detector validation operating point; not event-level metrics or necessarily fixed-conf P/R"
+      },
+      "wall_seconds_including_load_and_checks": 20.579683
+    },
+    {
+      "path": "/content/drive/MyDrive/traffic-thesis-801010/experiments/run35-801010/yolov8s/weights/best.pt",
+      "sha256": "0b7add7629e87a0337ee261e81f015fa9f92acfee815c4eda96b4f8be0868fe9",
+      "bytes": 22492010,
+      "status": "completed",
+      "metrics": {
+        "aggregate": {
+          "precision": 0.8657835697649022,
+          "recall": 0.6649036838237767,
+          "map50": 0.7635967087714443,
+          "map50_95": 0.5758069560245275
+        },
+        "per_class": {
+          "car": {
+            "precision": 0.8867920425948708,
+            "recall": 0.7753120665742025,
+            "map50": 0.8418593167031097,
+            "map50_95": 0.7020160483857352,
+            "ground_truth_boxes": 721
+          },
+          "motorcycle": {
+            "precision": 0.8447750969349337,
+            "recall": 0.5544953010733509,
+            "map50": 0.6853341008397789,
+            "map50_95": 0.44959786366331994,
+            "ground_truth_boxes": 795
+          }
+        },
+        "speed_ms_per_image": {
+          "preprocess": 0.2536418760428205,
+          "inference": 8.821418764455302,
+          "loss": 0.0011696776770000453,
+          "postprocess": 1.0388641900766937
+        },
+        "timing_scope": "Ultralytics detector validation stages only; excludes tracking, signal rules, evidence, web and storage",
+        "precision_recall_scope": "Ultralytics detector validation operating point; not event-level metrics or necessarily fixed-conf P/R"
+      },
+      "wall_seconds_including_load_and_checks": 19.161514
+    }
+  ],
+  "metrics": null,
+  "limitations": [
+    "Software tests and synthetic data do not establish real model quality.",
+    "No video-pipeline FPS is derived from detector timing.",
+    "Use val for choices; test is for the final frozen comparison.",
+    "Source/hash and label syntax audits cannot prove visual annotation correctness."
+  ],
+  "inputs": {
+    "data": "/content/trafficcam-801010/dataset/data.yaml",
+    "data_sha256": "b2b57bebb4d8ccec3a1b3d1504be3fe0570f05560f3a176ee36ee15d200bc92c",
+    "manifest": "/content/trafficcam-801010/dataset/sources.csv",
+    "manifest_sha256": "57cdaa15d0a7c749024d0f94789845842012b5778afb359ad8bd4d7c7e32cf58"
+  },
+  "source_audit": {
+    "valid": true,
+    "errors": [],
+    "counts": {
+      "train": 1783,
+      "test": 232,
+      "val": 242
+    },
+    "limitations": [
+      "Không kiểm tra nhãn sai hoặc ảnh gần trùng; cần kiểm tra thủ công."
+    ]
+  },
+  "label_audit": {
+    "valid": true,
+    "images": 2257,
+    "boxes": 43807,
+    "errors": []
+  },
+  "dataset": {
+    "all_images_and_labels_sha256": "87e48748b98941ebce45beaf914e3bb3646c2649662d781619e802a090df8ca4",
+    "evaluated_images": 242,
+    "ground_truth_boxes": {
+      "car": 721,
+      "motorcycle": 795
+    },
+    "negative_images": 0,
+    "resolved_data_sha256": "c1f29038df9aa60568f899679606d351bcd79d67c2f78336e3c5ae592dce0e46",
+    "binding": "absolute manifest image lists; original YAML download directives not copied"
+  },
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "cpu": "x86_64",
+    "logical_cpu_count": 2,
+    "packages": {
+      "ultralytics": "8.4.215",
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "numpy": "2.4.6",
+      "Pillow": "11.3.0"
+    },
+    "requested_device": "0",
+    "cuda_available": true,
+    "torch_cuda": "13.0",
+    "gpu": "Tesla T4"
+  },
+  "shared_validation_arguments": {
+    "data": "/content/drive/MyDrive/traffic-thesis-801010/experiments/run35-801010/detector-val/20261127T093727Z-e14a1d85/audited-data.yaml",
+    "split": "val",
+    "imgsz": 640,
+    "batch": 8,
+    "conf": 0.001,
+    "iou": 0.7,
+    "device": "0",
+    "workers": 0,
+    "plots": false,
+    "save_json": false,
+    "save_txt": false,
+    "half": false,
+    "augment": false,
+    "rect": true,
+    "max_det": 300,
+    "single_cls": false,
+    "agnostic_nms": false,
+    "seed": 42,
+    "deterministic": true,
+    "verbose": false
+  },
+  "finished_at": "2026-11-27T09:38:17.029013+00:00"
+}

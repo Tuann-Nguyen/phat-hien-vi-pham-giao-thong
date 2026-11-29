@@ -1,0 +1,28 @@
+{
+  "zip": "trafficcam-colab-801010.zip",
+  "sha256": "ef257301ecafed8b05aab21930724d95f89b9fdb0fbece46a93f18e8a9594eee",
+  "bytes": 973794276,
+  "crc_valid": true,
+  "inventory_hashes_valid": true,
+  "manifest_readback_valid": true,
+  "members": 4564,
+  "images": 2257,
+  "labels": 2257,
+  "uncompressed_bytes": 1174038549,
+  "split_images": {
+    "train": 1783,
+    "test": 232,
+    "val": 242
+  },
+  "split_percent": {
+    "train": 78.999,
+    "val": 10.722,
+    "test": 10.279
+  },
+  "class_boxes": {
+    "1": 17969,
+    "0": 25838
+  },
+  "source_groups": 6,
+  "scope": "Group-disjoint TrafficCAM dataset (78.999% / 10.722% / 10.279%, 2257 images). Not random-split; preserves zero source_group/source_video leakage. License unknown; internal academic H02 use only; author labels preserved."
+}

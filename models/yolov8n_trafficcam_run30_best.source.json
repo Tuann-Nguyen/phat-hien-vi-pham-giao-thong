@@ -1,0 +1,13 @@
+{
+  "model_name": "yolov8n_trafficcam_run30_best.pt",
+  "base_model": "yolov8n.pt",
+  "run_id": "run30-20261125T024123Z",
+  "invocation_id": "20261125T024123Z-3e7b1300f7144baea3429d21bc307fd9",
+  "source_path_drive": "/content/drive/MyDrive/traffic-thesis/experiments/run30-20261125T024123Z/yolov8n/weights/best.pt",
+  "sha256": "60dcc082960fdd8d54d37bf6d4883de7b8fa05bee247b94fd9527a170d85c68e",
+  "bytes": 6480810,
+  "classes": [
+    "car",
+    "motorcycle"
+  ]
+}

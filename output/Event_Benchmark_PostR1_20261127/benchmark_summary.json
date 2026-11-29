@@ -1,0 +1,562 @@
+{
+  "folder": "Event_Benchmark_PostR1_20261127",
+  "post_r1": true,
+  "clips": 8,
+  "runs": {
+    "yolov8n_run30_bytetrack": {
+      "weights": "yolov8n_trafficcam_run30_best.pt",
+      "weights_path": "models/yolov8n_trafficcam_run30_best.pt",
+      "weights_sha256": "60dcc082960fdd8d54d37bf6d4883de7b8fa05bee247b94fd9527a170d85c68e",
+      "tracker_type": "bytetrack",
+      "total_frames": 1177,
+      "total_elapsed_seconds": 189.49,
+      "aggregate_cpu_fps": 6.211,
+      "event_metrics": {
+        "red_light": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8,
+          "predicted": 2,
+          "ground_truth": 3
+        },
+        "wrong_way": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "predicted": 1,
+          "ground_truth": 2
+        }
+      },
+      "per_clip": [
+        {
+          "video_id": "iihs-redflex-scene-1",
+          "frames": 109,
+          "elapsed_seconds": 30.787,
+          "processing_fps": 3.54,
+          "predicted_events": []
+        },
+        {
+          "video_id": "iihs-redflex-scene-2",
+          "frames": 101,
+          "elapsed_seconds": 13.748,
+          "processing_fps": 7.347,
+          "predicted_events": [
+            {
+              "kind": "red_light",
+              "timestamp": 0.734,
+              "position": [
+                0.522,
+                0.568
+              ],
+              "track_id": 16
+            }
+          ]
+        },
+        {
+          "video_id": "iihs-redflex-scene-3",
+          "frames": 152,
+          "elapsed_seconds": 22.416,
+          "processing_fps": 6.781,
+          "predicted_events": [
+            {
+              "kind": "red_light",
+              "timestamp": 1.335,
+              "position": [
+                0.521,
+                0.455
+              ],
+              "track_id": 9
+            }
+          ]
+        },
+        {
+          "video_id": "medical-diagnostic",
+          "frames": 217,
+          "elapsed_seconds": 30.209,
+          "processing_fps": 7.183,
+          "predicted_events": [
+            {
+              "kind": "wrong_way",
+              "timestamp": 15.7,
+              "position": [
+                0.402,
+                0.437
+              ],
+              "track_id": 40
+            }
+          ]
+        },
+        {
+          "video_id": "njit-cam1-first-event-window",
+          "frames": 13,
+          "elapsed_seconds": 2.093,
+          "processing_fps": 6.211,
+          "predicted_events": []
+        },
+        {
+          "video_id": "njit-cam1-normal-window",
+          "frames": 60,
+          "elapsed_seconds": 10.519,
+          "processing_fps": 5.704,
+          "predicted_events": []
+        },
+        {
+          "video_id": "njit-cam2-normal-tail",
+          "frames": 300,
+          "elapsed_seconds": 40.138,
+          "processing_fps": 7.474,
+          "predicted_events": []
+        },
+        {
+          "video_id": "jackson-video1-red-cycle",
+          "frames": 225,
+          "elapsed_seconds": 39.58,
+          "processing_fps": 5.685,
+          "predicted_events": []
+        }
+      ]
+    },
+    "yolov8s_run30_bytetrack": {
+      "weights": "yolov8s_trafficcam_run30_best.pt",
+      "weights_path": "models/yolov8s_trafficcam_run30_best.pt",
+      "weights_sha256": "0ac98a6b7424b4e5453eb6d7dcf8c38ffe43442dd6f8406f5e2a0fe83f69a539",
+      "tracker_type": "bytetrack",
+      "total_frames": 1177,
+      "total_elapsed_seconds": 306.926,
+      "aggregate_cpu_fps": 3.835,
+      "event_metrics": {
+        "red_light": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "predicted": 0,
+          "ground_truth": 3
+        },
+        "wrong_way": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "predicted": 1,
+          "ground_truth": 2
+        }
+      },
+      "per_clip": [
+        {
+          "video_id": "iihs-redflex-scene-1",
+          "frames": 109,
+          "elapsed_seconds": 28.112,
+          "processing_fps": 3.877,
+          "predicted_events": []
+        },
+        {
+          "video_id": "iihs-redflex-scene-2",
+          "frames": 101,
+          "elapsed_seconds": 27.442,
+          "processing_fps": 3.68,
+          "predicted_events": []
+        },
+        {
+          "video_id": "iihs-redflex-scene-3",
+          "frames": 152,
+          "elapsed_seconds": 37.397,
+          "processing_fps": 4.065,
+          "predicted_events": []
+        },
+        {
+          "video_id": "medical-diagnostic",
+          "frames": 217,
+          "elapsed_seconds": 60.569,
+          "processing_fps": 3.583,
+          "predicted_events": [
+            {
+              "kind": "wrong_way",
+              "timestamp": 16.5,
+              "position": [
+                0.346,
+                0.433
+              ],
+              "track_id": 50
+            }
+          ]
+        },
+        {
+          "video_id": "njit-cam1-first-event-window",
+          "frames": 13,
+          "elapsed_seconds": 3.909,
+          "processing_fps": 3.326,
+          "predicted_events": []
+        },
+        {
+          "video_id": "njit-cam1-normal-window",
+          "frames": 60,
+          "elapsed_seconds": 15.952,
+          "processing_fps": 3.761,
+          "predicted_events": []
+        },
+        {
+          "video_id": "njit-cam2-normal-tail",
+          "frames": 300,
+          "elapsed_seconds": 73.471,
+          "processing_fps": 4.083,
+          "predicted_events": []
+        },
+        {
+          "video_id": "jackson-video1-red-cycle",
+          "frames": 225,
+          "elapsed_seconds": 60.074,
+          "processing_fps": 3.745,
+          "predicted_events": []
+        }
+      ]
+    },
+    "yolov8n_run35_bytetrack": {
+      "weights": "best.pt",
+      "weights_path": "output/Colab_Run35_801010_20261127/run35-801010/yolov8n/weights/best.pt",
+      "weights_sha256": "c5b78d04f00d12ac71376c3a1c394c2edc417be97b76f86501877df352824e09",
+      "tracker_type": "bytetrack",
+      "total_frames": 1177,
+      "total_elapsed_seconds": 201.281,
+      "aggregate_cpu_fps": 5.848,
+      "event_metrics": {
+        "red_light": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5,
+          "predicted": 1,
+          "ground_truth": 3
+        },
+        "wrong_way": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "predicted": 1,
+          "ground_truth": 2
+        }
+      },
+      "per_clip": [
+        {
+          "video_id": "iihs-redflex-scene-1",
+          "frames": 109,
+          "elapsed_seconds": 38.477,
+          "processing_fps": 2.833,
+          "predicted_events": []
+        },
+        {
+          "video_id": "iihs-redflex-scene-2",
+          "frames": 101,
+          "elapsed_seconds": 17.222,
+          "processing_fps": 5.865,
+          "predicted_events": []
+        },
+        {
+          "video_id": "iihs-redflex-scene-3",
+          "frames": 152,
+          "elapsed_seconds": 22.944,
+          "processing_fps": 6.625,
+          "predicted_events": [
+            {
+              "kind": "red_light",
+              "timestamp": 1.335,
+              "position": [
+                0.534,
+                0.454
+              ],
+              "track_id": 5
+            }
+          ]
+        },
+        {
+          "video_id": "medical-diagnostic",
+          "frames": 217,
+          "elapsed_seconds": 30.263,
+          "processing_fps": 7.17,
+          "predicted_events": [
+            {
+              "kind": "wrong_way",
+              "timestamp": 14.3,
+              "position": [
+                0.454,
+                0.461
+              ],
+              "track_id": 39
+            }
+          ]
+        },
+        {
+          "video_id": "njit-cam1-first-event-window",
+          "frames": 13,
+          "elapsed_seconds": 2.558,
+          "processing_fps": 5.082,
+          "predicted_events": []
+        },
+        {
+          "video_id": "njit-cam1-normal-window",
+          "frames": 60,
+          "elapsed_seconds": 8.966,
+          "processing_fps": 6.692,
+          "predicted_events": []
+        },
+        {
+          "video_id": "njit-cam2-normal-tail",
+          "frames": 300,
+          "elapsed_seconds": 45.226,
+          "processing_fps": 6.633,
+          "predicted_events": []
+        },
+        {
+          "video_id": "jackson-video1-red-cycle",
+          "frames": 225,
+          "elapsed_seconds": 35.625,
+          "processing_fps": 6.316,
+          "predicted_events": []
+        }
+      ]
+    },
+    "yolov8s_run35_bytetrack": {
+      "weights": "best.pt",
+      "weights_path": "output/Colab_Run35_801010_20261127/run35-801010/yolov8s/weights/best.pt",
+      "weights_sha256": "0b7add7629e87a0337ee261e81f015fa9f92acfee815c4eda96b4f8be0868fe9",
+      "tracker_type": "bytetrack",
+      "total_frames": 1177,
+      "total_elapsed_seconds": 442.951,
+      "aggregate_cpu_fps": 2.657,
+      "event_metrics": {
+        "red_light": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8,
+          "predicted": 2,
+          "ground_truth": 3
+        },
+        "wrong_way": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "predicted": 1,
+          "ground_truth": 2
+        }
+      },
+      "per_clip": [
+        {
+          "video_id": "iihs-redflex-scene-1",
+          "frames": 109,
+          "elapsed_seconds": 40.997,
+          "processing_fps": 2.659,
+          "predicted_events": []
+        },
+        {
+          "video_id": "iihs-redflex-scene-2",
+          "frames": 101,
+          "elapsed_seconds": 31.391,
+          "processing_fps": 3.218,
+          "predicted_events": [
+            {
+              "kind": "red_light",
+              "timestamp": 0.734,
+              "position": [
+                0.525,
+                0.561
+              ],
+              "track_id": 8
+            }
+          ]
+        },
+        {
+          "video_id": "iihs-redflex-scene-3",
+          "frames": 152,
+          "elapsed_seconds": 53.086,
+          "processing_fps": 2.863,
+          "predicted_events": [
+            {
+              "kind": "red_light",
+              "timestamp": 1.335,
+              "position": [
+                0.532,
+                0.455
+              ],
+              "track_id": 11
+            }
+          ]
+        },
+        {
+          "video_id": "medical-diagnostic",
+          "frames": 217,
+          "elapsed_seconds": 80.614,
+          "processing_fps": 2.692,
+          "predicted_events": [
+            {
+              "kind": "wrong_way",
+              "timestamp": 15.3,
+              "position": [
+                0.42,
+                0.436
+              ],
+              "track_id": 92
+            }
+          ]
+        },
+        {
+          "video_id": "njit-cam1-first-event-window",
+          "frames": 13,
+          "elapsed_seconds": 6.18,
+          "processing_fps": 2.104,
+          "predicted_events": []
+        },
+        {
+          "video_id": "njit-cam1-normal-window",
+          "frames": 60,
+          "elapsed_seconds": 24.702,
+          "processing_fps": 2.429,
+          "predicted_events": []
+        },
+        {
+          "video_id": "njit-cam2-normal-tail",
+          "frames": 300,
+          "elapsed_seconds": 117.02,
+          "processing_fps": 2.564,
+          "predicted_events": []
+        },
+        {
+          "video_id": "jackson-video1-red-cycle",
+          "frames": 225,
+          "elapsed_seconds": 88.961,
+          "processing_fps": 2.529,
+          "predicted_events": []
+        }
+      ]
+    },
+    "yolov8s_run35_ocsort": {
+      "weights": "best.pt",
+      "weights_path": "output/Colab_Run35_801010_20261127/run35-801010/yolov8s/weights/best.pt",
+      "weights_sha256": "0b7add7629e87a0337ee261e81f015fa9f92acfee815c4eda96b4f8be0868fe9",
+      "tracker_type": "ocsort",
+      "total_frames": 1177,
+      "total_elapsed_seconds": 358.797,
+      "aggregate_cpu_fps": 3.28,
+      "event_metrics": {
+        "red_light": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5,
+          "predicted": 1,
+          "ground_truth": 3
+        },
+        "wrong_way": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "predicted": 1,
+          "ground_truth": 2
+        }
+      },
+      "per_clip": [
+        {
+          "video_id": "iihs-redflex-scene-1",
+          "frames": 109,
+          "elapsed_seconds": 32.613,
+          "processing_fps": 3.342,
+          "predicted_events": []
+        },
+        {
+          "video_id": "iihs-redflex-scene-2",
+          "frames": 101,
+          "elapsed_seconds": 31.411,
+          "processing_fps": 3.215,
+          "predicted_events": [
+            {
+              "kind": "red_light",
+              "timestamp": 0.734,
+              "position": [
+                0.525,
+                0.561
+              ],
+              "track_id": 8
+            }
+          ]
+        },
+        {
+          "video_id": "iihs-redflex-scene-3",
+          "frames": 152,
+          "elapsed_seconds": 45.924,
+          "processing_fps": 3.31,
+          "predicted_events": []
+        },
+        {
+          "video_id": "medical-diagnostic",
+          "frames": 217,
+          "elapsed_seconds": 65.076,
+          "processing_fps": 3.335,
+          "predicted_events": [
+            {
+              "kind": "wrong_way",
+              "timestamp": 15.3,
+              "position": [
+                0.42,
+                0.436
+              ],
+              "track_id": 91
+            }
+          ]
+        },
+        {
+          "video_id": "njit-cam1-first-event-window",
+          "frames": 13,
+          "elapsed_seconds": 4.788,
+          "processing_fps": 2.715,
+          "predicted_events": []
+        },
+        {
+          "video_id": "njit-cam1-normal-window",
+          "frames": 60,
+          "elapsed_seconds": 19.279,
+          "processing_fps": 3.112,
+          "predicted_events": []
+        },
+        {
+          "video_id": "njit-cam2-normal-tail",
+          "frames": 300,
+          "elapsed_seconds": 87.031,
+          "processing_fps": 3.447,
+          "predicted_events": []
+        },
+        {
+          "video_id": "jackson-video1-red-cycle",
+          "frames": 225,
+          "elapsed_seconds": 72.675,
+          "processing_fps": 3.096,
+          "predicted_events": []
+        }
+      ]
+    }
+  }
+}

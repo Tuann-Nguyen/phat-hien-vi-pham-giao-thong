@@ -1,0 +1,19 @@
+{
+  "model_name": "yolov8n_trafficcam_run35_v2_best.pt",
+  "base_model": "yolov8n.pt",
+  "run_id": "run35-v2",
+  "invocation_id": "20261129T124037Z-e4082d20fb9b4e2aa4e3c88eab826d9b",
+  "source_path_drive": "/content/drive/MyDrive/traffic-thesis-801010/experiments/run35-v2/yolov8n/weights/best.pt",
+  "sha256": "be7f04ec0634d7096bf654cf9d11acc55187275fcb805c8ff576196ca456d09d",
+  "bytes": 6481066,
+  "classes": [
+    "car",
+    "motorcycle",
+    "person",
+    "other_vehicle"
+  ],
+  "target_classes": [
+    "car",
+    "motorcycle"
+  ]
+}

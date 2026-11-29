@@ -1,0 +1,88 @@
+{
+  "status": "verified",
+  "scope": "Downloaded baseline artifacts and aggregate/class validation; source-group validation metrics not included in comparison.json",
+  "validation_report": "D:\\ĐATN-K22\\output\\Colab_Run35_801010_20261127\\run35-801010\\detector-val\\20261127T093727Z-e14a1d85\\comparison.json",
+  "models": [
+    {
+      "name": "yolov8n",
+      "epochs_recorded": 12,
+      "last_epoch": 12,
+      "best_csv_epoch": 2,
+      "sha256": "c5b78d04f00d12ac71376c3a1c394c2edc417be97b76f86501877df352824e09",
+      "completion_at": "2026-11-26T04:56:09.865677+00:00",
+      "val": {
+        "aggregate": {
+          "precision": 0.8353153773911713,
+          "recall": 0.6533135504911183,
+          "map50": 0.7307710249318506,
+          "map50_95": 0.5314347352060773
+        },
+        "per_class": {
+          "car": {
+            "precision": 0.9122085784506372,
+            "recall": 0.749394396579721,
+            "map50": 0.8277947438089841,
+            "map50_95": 0.669713466529597,
+            "ground_truth_boxes": 721
+          },
+          "motorcycle": {
+            "precision": 0.7584221763317055,
+            "recall": 0.5572327044025157,
+            "map50": 0.6337473060547172,
+            "map50_95": 0.3931560038825576,
+            "ground_truth_boxes": 795
+          }
+        },
+        "speed_ms_per_image": {
+          "preprocess": 0.38355665702691427,
+          "inference": 4.025997450405856,
+          "loss": 0.0012060247927891863,
+          "postprocess": 1.1059701983503305
+        },
+        "timing_scope": "Ultralytics detector validation stages only; excludes tracking, signal rules, evidence, web and storage",
+        "precision_recall_scope": "Ultralytics detector validation operating point; not event-level metrics or necessarily fixed-conf P/R"
+      }
+    },
+    {
+      "name": "yolov8s",
+      "epochs_recorded": 13,
+      "last_epoch": 13,
+      "best_csv_epoch": 3,
+      "sha256": "0b7add7629e87a0337ee261e81f015fa9f92acfee815c4eda96b4f8be0868fe9",
+      "completion_at": "2026-11-27T09:37:20.653297+00:00",
+      "val": {
+        "aggregate": {
+          "precision": 0.8657835697649022,
+          "recall": 0.6649036838237767,
+          "map50": 0.7635967087714443,
+          "map50_95": 0.5758069560245275
+        },
+        "per_class": {
+          "car": {
+            "precision": 0.8867920425948708,
+            "recall": 0.7753120665742025,
+            "map50": 0.8418593167031097,
+            "map50_95": 0.7020160483857352,
+            "ground_truth_boxes": 721
+          },
+          "motorcycle": {
+            "precision": 0.8447750969349337,
+            "recall": 0.5544953010733509,
+            "map50": 0.6853341008397789,
+            "map50_95": 0.44959786366331994,
+            "ground_truth_boxes": 795
+          }
+        },
+        "speed_ms_per_image": {
+          "preprocess": 0.2536418760428205,
+          "inference": 8.821418764455302,
+          "loss": 0.0011696776770000453,
+          "postprocess": 1.0388641900766937
+        },
+        "timing_scope": "Ultralytics detector validation stages only; excludes tracking, signal rules, evidence, web and storage",
+        "precision_recall_scope": "Ultralytics detector validation operating point; not event-level metrics or necessarily fixed-conf P/R"
+      }
+    }
+  ],
+  "locked_test_evaluated_by_this_recovery": false
+}

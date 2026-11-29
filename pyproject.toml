@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "traffic-violation-thesis"
+version = "0.1.0"
+description = "Offline traffic violation research prototype for H02 thesis"
+requires-python = ">=3.10"
+dependencies = ["fastapi>=0.115,<1", "uvicorn>=0.30,<1", "python-multipart>=0.0.18,<1", "opencv-python>=4.10,<5", "numpy>=1.26,<3", "PyYAML>=6,<7", "imageio-ffmpeg>=0.5,<1"]
+
+[project.optional-dependencies]
+inference = ["ultralytics>=8.3,<9", "lap>=0.5.12,<1"]
+test = ["httpx>=0.27,<1"]
+scripts = ["Pillow>=10,<12", "requests>=2.31,<3", "matplotlib>=3.8,<4", "psutil>=5.9,<7", "python-docx>=1.1,<2"]
+
+[tool.setuptools.packages.find]
+include = ["traffic_violation*"]
+
+[tool.setuptools.package-data]
+traffic_violation = ["static/*"]

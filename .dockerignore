@@ -1,0 +1,13 @@
+.git
+.venv
+__pycache__
+*.py[cod]
+runtime
+work
+báo cáo tham khảo
+data
+output
+models/*.pt
+models/*.onnx
+*.log
+*.sqlite*

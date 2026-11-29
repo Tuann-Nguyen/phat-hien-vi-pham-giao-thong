@@ -1,0 +1,6 @@
+{
+  "model": "yolov8s.pt",
+  "source": "https://github.com/ultralytics/assets",
+  "evidence": "pretrained_not_student_trained",
+  "sha256": "1f47a78bf100391c2a140b7ac73a1caae18c32779be7d310658112f7ac9aa78a"
+}

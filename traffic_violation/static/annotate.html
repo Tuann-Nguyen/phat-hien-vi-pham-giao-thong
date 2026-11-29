@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gán nhãn sự kiện · Traffic Lab</title><link rel="stylesheet" href="/styles.css"></head>
+<body><header><a class="brand" href="/">← TRAFFIC LAB</a><span>GÁN NHÃN SỰ KIỆN VIDEO</span></header><main>
+<h1>Quan sát video gốc.<br>Ghi nhãn độc lập.</h1>
+<p>Nhãn này dùng kiểm chứng sự kiện theo thời gian, khác với khung bao xe trên Roboflow. Không xem dự đoán trước khi lập nhãn test.</p>
+<div id="annotation-message" class="notice" role="status">Chọn video, xem toàn bộ diễn biến trước khi ghi nhãn. Tải bản nháp trước khi rời trang.</div>
+<div class="workspace-grid"><aside class="panel controls">
+<label>Video công khai đã chuẩn bị<select id="annotation-pilot"><option value="">Chọn video…</option></select></label>
+<label>Hoặc video trên máy<input type="file" id="annotation-file" accept="video/*"></label>
+<label>Mã video (phải khớp video_id của dự đoán)<input id="annotation-id" placeholder="Ví dụ: vntraffic-hanoi" maxlength="160"></label>
+<label>Người gán nhãn<input id="annotation-author" maxlength="160" placeholder="Họ tên người xem"></label>
+<label>Loại sự kiện<select id="annotation-kind"><option value="red_light">Vượt đèn đỏ</option><option value="wrong_way">Đi ngược chiều</option></select></label>
+<label>Mức xác minh<select id="annotation-certainty"><option value="uncertain">Chưa đủ căn cứ</option><option value="verified">Đã kiểm tra đầy đủ</option></select></label>
+<label>Lý do / căn cứ<textarea id="annotation-note" rows="3" placeholder="Đèn điều khiển hướng nào? Vạch ở đâu? Hướng nào được phép?"></textarea></label>
+<button id="annotation-add" class="primary">Thêm nhãn tại vị trí đã chọn</button>
+<div class="divider"></div>
+<label><input id="annotation-reviewed" type="checkbox"> Tôi đã xem hết video và rà soát cả hai loại sự kiện</label>
+<button id="annotation-draft">Tải bản nháp + thông tin nguồn</button>
+<label>Khôi phục bản nháp (mở đúng video trước)<input id="annotation-restore" type="file" accept="application/json,.json"></label>
+<button id="annotation-export" class="secondary">Xuất nhãn chuẩn JSON</button>
+<p class="muted">Nhãn chưa rõ không được đưa vào JSON chuẩn. Nếu còn trường hợp chưa rõ, cần giải quyết hoặc loại video đó khỏi tập test trước khi chấm điểm.</p>
+</aside><section class="panel">
+<video id="annotation-video" controls preload="metadata" style="width:100%"></video>
+<div class="actions"><button id="annotation-back">−0,1 giây</button><button id="annotation-forward">+0,1 giây</button><span id="annotation-time">0,000 s</span></div>
+<p>Dừng video tại thời điểm sự kiện rồi bấm <strong>đáy giữa xe</strong> trên ảnh bên dưới. Vượt đèn đỏ: lúc cắt vạch khi đèn đúng hướng đã đỏ. Ngược chiều: dùng cùng quy ước thời điểm đủ khoảng quan sát với công cụ đánh giá.</p>
+<canvas id="annotation-canvas" width="960" height="540" style="width:100%;background:#182d27;cursor:crosshair"></canvas>
+<p id="annotation-position">Chưa chọn vị trí.</p><h3>Nhãn đã ghi</h3><div id="annotation-list" class="event-list"></div>
+</section></div></main><script src="/annotate.js" type="module"></script></body></html>

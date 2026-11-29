@@ -1,0 +1,518 @@
+{
+  "source": {
+    "raw_video_sha256": "226c6442a2ca5d67253d0d21db5356cb343470e26a7fb46374fe6b65b045cf14",
+    "original_sha256": "482cdb6080aad63aceaa0568b142e4cc055946d72775399f9c0eb99f39dcc763",
+    "original_bytes": 356934064,
+    "source": "Idiap Traffic Junction / J. Varadarajan and J.-M. Odobez (2009)",
+    "source_url": "https://www.idiap.ch/~odobez/RESSOURCES/DataRelease-TrafficJunction.php",
+    "terms": "non-commercial research only; retain attribution",
+    "source_interval_seconds": [
+      0,
+      600
+    ],
+    "original_interval_frames": [
+      0,
+      15000
+    ],
+    "original_fps": 25,
+    "frames": 3000,
+    "fps": 5,
+    "decoded_pixels_sha256": "9ced3c9823dfd7e9a1f6b2b2bdf90e6c420b843cf9c9031dba665ccbd3645f68",
+    "mapping": "original zero-based frame = derived frame * 5",
+    "mode": "detection_only; no independent confirmed event labels"
+  },
+  "weights": "yolov8s_trafficcam_run30_best.pt",
+  "weights_sha256": "0ac98a6b7424b4e5453eb6d7dcf8c38ffe43442dd6f8406f5e2a0fe83f69a539",
+  "config": {
+    "name": "Idiap 600s YOLOv8s run30 full-rule runtime audit",
+    "vehicle_classes": [
+      "car",
+      "motorcycle"
+    ],
+    "detection_only": false,
+    "confidence_threshold": null,
+    "signal_smoothing_window": 5,
+    "signals": [
+      {
+        "id": "ped-corner",
+        "roi": [
+          0.12,
+          0.45,
+          0.19,
+          0.56
+        ]
+      }
+    ],
+    "zones": [
+      {
+        "id": "junction-approach",
+        "polygon": [
+          [
+            0.28,
+            0.9
+          ],
+          [
+            0.55,
+            0.52
+          ],
+          [
+            0.85,
+            0.16
+          ],
+          [
+            1.0,
+            0.16
+          ],
+          [
+            1.0,
+            0.35
+          ],
+          [
+            0.75,
+            0.9
+          ]
+        ],
+        "allowed_direction": [
+          -0.65,
+          0.76
+        ],
+        "signal_id": "ped-corner",
+        "stop_line": [
+          [
+            0.84,
+            0.16
+          ],
+          [
+            1.0,
+            0.27
+          ]
+        ],
+        "crossing_direction": [
+          -0.55,
+          0.83
+        ]
+      }
+    ],
+    "wrong_way": {
+      "min_duration": 0.6,
+      "min_displacement": 0.04,
+      "cosine_threshold": -0.5
+    },
+    "red_light": {
+      "min_red_duration": 0.2,
+      "max_unknown_gap": 0.5,
+      "line_margin": 0.01
+    },
+    "max_track_gap": 1.0
+  },
+  "job": {
+    "id": "idiap-first-600s-s-rules",
+    "video_id": "idiap-first-600s-s-rules",
+    "source": "D:\\ĐATN-K22\\output\\Idiap_source_20261123\\first-600s-5fps.avi",
+    "mode": "yolo",
+    "status": "completed",
+    "progress": 1.0,
+    "info": {
+      "width": 360,
+      "height": 288,
+      "fps": 5.0,
+      "frames": 3000
+    },
+    "processed_frames": 3000,
+    "decode_audit": {
+      "reported_frames": 3000,
+      "decoded_frames": 3000,
+      "frame_delta": 0,
+      "count_status": "matched",
+      "decoded_duration_seconds": 600.0,
+      "last_frame_timestamp_seconds": 599.8,
+      "timing_basis": "frame_index_over_declared_fps"
+    },
+    "output": "annotated.mp4",
+    "elapsed_seconds": 849.001,
+    "processing_fps": 3.534,
+    "unknown_signal_frames": {
+      "ped-corner": 3000
+    },
+    "codec": "h264-transcoded",
+    "detected_frames": 3000,
+    "track_observations": 16305,
+    "tracks": "tracks.jsonl"
+  },
+  "output_frames_decoded": 3000,
+  "events_count": 37,
+  "events": [
+    {
+      "kind": "wrong_way",
+      "timestamp": 15.6,
+      "track_id": 1,
+      "position": [
+        0.4889446347951889,
+        0.6822235584259033
+      ],
+      "snapshot": null
+    },
+    {
+      "kind": "wrong_way",
+      "timestamp": 20.0,
+      "track_id": 92,
+      "position": [
+        0.6762568056583405,
+        0.4138370752334595
+      ],
+      "snapshot": null
+    },
+    {
+      "kind": "wrong_way",
+      "timestamp": 26.6,
+      "track_id": 111,
+      "position": [
+        0.8310500681400299,
+        0.1843707412481308
+      ],
+      "snapshot": null
+    },
+    {
+      "kind": "wrong_way",
+      "timestamp": 32.0,
+      "track_id": 120,
+      "position": [
+        0.6839196085929871,
+        0.43729540705680847
+      ],
+      "snapshot": null
+    },
+    {
+      "kind": "wrong_way",
+      "timestamp": 35.6,
+      "track_id": 172,
+      "position": [
+        0.8200427293777466,
+        0.6129156351089478
+      ],
+      "snapshot": null
+    },
+    {
+      "kind": "wrong_way",
+      "timestamp": 38.2,
+      "track_id": 120,
+      "position": [
+        0.8382793962955475,
+        0.2171219140291214
+      ],
+      "snapshot": null
+    },
+    {
+      "kind": "wrong_way",
+      "timestamp": 59.2,
+      "track_id": 320,
+      "position": [
+        0.6540568172931671,
+        0.4545457065105438
+      ],
+      "snapshot": null
+    },
+    {
+      "kind": "wrong_way",
+      "timestamp": 78.0,
+      "track_id": 401,
+      "position": [
+        0.912984311580658,
+        0.5360044240951538
+      ],
+      "snapshot": null
+    },
+    {
+      "kind": "wrong_way",
+      "timestamp": 102.4,
+      "track_id": 499,
+      "position": [
+        0.4930337220430374,
+        0.6183138489723206
+      ],
+      "snapshot": null
+    },
+    {
+      "kind": "wrong_way",
+      "timestamp": 102.8,
+      "track_id": 494,
+      "position": [
+        0.48306477069854736,
+        0.706645131111145
+      ],
+      "snapshot": null
+    },
+    {
+      "kind": "wrong_way",
+      "timestamp": 109.8,
+      "track_id": 552,
+      "position": [
+        0.58859583735466,
+        0.5197737216949463
+      ],
+      "snapshot": null
+    },
+    {
+      "kind": "wrong_way",
+      "timestamp": 125.4,
+      "track_id": 634,
+      "position": [
+        0.6770298480987549,
+        0.43872660398483276
+      ],
+      "snapshot": null
+    },
+    {
+      "kind": "wrong_way",
+      "timestamp": 185.2,
+      "track_id": 825,
+      "position": [
+        0.557989090681076,
+        0.544146716594696
+      ],
+      "snapshot": null
+    },
+    {
+      "kind": "wrong_way",
+      "timestamp": 185.2,
+      "track_id": 836,
+      "position": [
+        0.47323256731033325,
+        0.6732304692268372
+      ],
+      "snapshot": null
+    },
+    {
+      "kind": "wrong_way",
+      "timestamp": 187.0,
+      "track_id": 839,
+      "position": [
+        0.5297272652387619,
+        0.755996584892273
+      ],
+      "snapshot": null
+    },
+    {
+      "kind": "wrong_way",
+      "timestamp": 208.0,
+      "track_id": 992,
+      "position": [
+        0.7076825499534607,
+        0.40040063858032227
+      ],
+      "snapshot": null
+    },
+    {
+      "kind": "wrong_way",
+      "timestamp": 229.6,
+      "track_id": 1203,
+      "position": [
+        0.8020012974739075,
+        0.27466776967048645
+      ],
+      "snapshot": null
+    },
+    {
+      "kind": "wrong_way",
+      "timestamp": 258.2,
+      "track_id": 1383,
+      "position": [
+        0.8077392578125,
+        0.25334274768829346
+      ],
+      "snapshot": null
+    },
+    {
+      "kind": "wrong_way",
+      "timestamp": 268.0,
+      "track_id": 1471,
+      "position": [
+        0.9182576537132263,
+        0.5200256705284119
+      ],
+      "snapshot": null
+    },
+    {
+      "kind": "wrong_way",
+      "timestamp": 303.0,
+      "track_id": 1598,
+      "position": [
+        0.7267374992370605,
+        0.625917911529541
+      ],
+      "snapshot": null
+    },
+    {
+      "kind": "wrong_way",
+      "timestamp": 312.6,
+      "track_id": 1680,
+      "position": [
+        0.8212423324584961,
+        0.24309366941452026
+      ],
+      "snapshot": null
+    },
+    {
+      "kind": "wrong_way",
+      "timestamp": 329.4,
+      "track_id": 1751,
+      "position": [
+        0.6906669437885284,
+        0.4609418511390686
+      ],
+      "snapshot": null
+    },
+    {
+      "kind": "wrong_way",
+      "timestamp": 403.0,
+      "track_id": 1956,
+      "position": [
+        0.6425357460975647,
+        0.6843982934951782
+      ],
+      "snapshot": null
+    },
+    {
+      "kind": "wrong_way",
+      "timestamp": 408.2,
+      "track_id": 1965,
+      "position": [
+        0.7956074178218842,
+        0.2992105185985565
+      ],
+      "snapshot": null
+    },
+    {
+      "kind": "wrong_way",
+      "timestamp": 413.6,
+      "track_id": 1956,
+      "position": [
+        0.8047027289867401,
+        0.21547073125839233
+      ],
+      "snapshot": null
+    },
+    {
+      "kind": "wrong_way",
+      "timestamp": 413.6,
+      "track_id": 2005,
+      "position": [
+        0.5284533798694611,
+        0.6524515151977539
+      ],
+      "snapshot": null
+    },
+    {
+      "kind": "wrong_way",
+      "timestamp": 422.2,
+      "track_id": 2037,
+      "position": [
+        0.7065190374851227,
+        0.3915468156337738
+      ],
+      "snapshot": null
+    },
+    {
+      "kind": "wrong_way",
+      "timestamp": 427.8,
+      "track_id": 2037,
+      "position": [
+        0.8118671476840973,
+        0.21608415246009827
+      ],
+      "snapshot": null
+    },
+    {
+      "kind": "wrong_way",
+      "timestamp": 470.8,
+      "track_id": 2194,
+      "position": [
+        0.6934248208999634,
+        0.4298109710216522
+      ],
+      "snapshot": null
+    },
+    {
+      "kind": "wrong_way",
+      "timestamp": 504.4,
+      "track_id": 2322,
+      "position": [
+        0.7203828394412994,
+        0.4008907973766327
+      ],
+      "snapshot": null
+    },
+    {
+      "kind": "wrong_way",
+      "timestamp": 507.8,
+      "track_id": 2322,
+      "position": [
+        0.803806334733963,
+        0.26877322793006897
+      ],
+      "snapshot": null
+    },
+    {
+      "kind": "wrong_way",
+      "timestamp": 534.2,
+      "track_id": 2378,
+      "position": [
+        0.8678067624568939,
+        0.6162192225456238
+      ],
+      "snapshot": null
+    },
+    {
+      "kind": "wrong_way",
+      "timestamp": 554.0,
+      "track_id": 2466,
+      "position": [
+        0.6219494342803955,
+        0.7193076610565186
+      ],
+      "snapshot": null
+    },
+    {
+      "kind": "wrong_way",
+      "timestamp": 558.2,
+      "track_id": 2476,
+      "position": [
+        0.5832917392253876,
+        0.5248807072639465
+      ],
+      "snapshot": null
+    },
+    {
+      "kind": "wrong_way",
+      "timestamp": 560.8,
+      "track_id": 2500,
+      "position": [
+        0.6569786667823792,
+        0.43027305603027344
+      ],
+      "snapshot": null
+    },
+    {
+      "kind": "wrong_way",
+      "timestamp": 566.6,
+      "track_id": 2517,
+      "position": [
+        0.8114398121833801,
+        0.21497394144535065
+      ],
+      "snapshot": null
+    },
+    {
+      "kind": "wrong_way",
+      "timestamp": 569.6,
+      "track_id": 2523,
+      "position": [
+        0.7192331552505493,
+        0.467185378074646
+      ],
+      "snapshot": null
+    }
+  ],
+  "peak_sampled_process_tree_rss_mib": 532.6,
+  "sample_interval_seconds": 0.25
+}
