@@ -108,7 +108,7 @@
   "job": {
     "id": "idiap-first-600s-s-rules",
     "video_id": "idiap-first-600s-s-rules",
-    "source": "D:\\ĐATN-K22\\output\\Idiap_source_20261123\\first-600s-5fps.avi",
+    "source": "output\\Idiap_source_20261123\\first-600s-5fps.avi",
     "mode": "yolo",
     "status": "completed",
     "progress": 1.0,

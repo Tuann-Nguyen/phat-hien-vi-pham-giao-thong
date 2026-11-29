@@ -39,6 +39,7 @@ data/review-clips/
 data/smoke/
 data/source_reviews/
 data/video-youtube/
+data/event-test/clips/
 
 # Scratch workspace & third-party references
 work/
@@ -48,6 +49,7 @@ báo cáo tham khảo/
 output/*
 !output/H02.DTC235200800.Nguyễn Đắc Tuấn.CN CNTTK22A.docx
 !output/H02_Ban_thao_bao_cao_20261125.docx
+!output/H02_Ban_thao_bao_cao_20261129.docx
 !output/H02_Colab_30_epoch.ipynb
 !output/H02_Colab_801010_30_epoch.ipynb
 !output/H02_Colab_801010_v2.ipynb
@@ -102,6 +104,44 @@ output/Detector_Eval_Run30_DiagTest_20261125/*
 !output/Detector_Eval_Run30_DiagTest_20261125/*/
 output/Detector_Eval_Run30_DiagTest_20261125/*/*
 !output/Detector_Eval_Run30_DiagTest_20261125/*/comparison.json
+!output/Colab_Run35_v2_20261129/
+output/Colab_Run35_v2_20261129/*
+!output/Colab_Run35_v2_20261129/run35-v2/
+output/Colab_Run35_v2_20261129/run35-v2/*
+!output/Colab_Run35_v2_20261129/run35-v2/experiment-plan.json
+!output/Colab_Run35_v2_20261129/run35-v2/detector-val/
+output/Colab_Run35_v2_20261129/run35-v2/detector-val/*
+!output/Colab_Run35_v2_20261129/run35-v2/detector-val/*/
+output/Colab_Run35_v2_20261129/run35-v2/detector-val/*/*
+!output/Colab_Run35_v2_20261129/run35-v2/detector-val/*/comparison.json
+!output/Colab_Run35_v2_20261129/run35-v2/yolov8n/
+output/Colab_Run35_v2_20261129/run35-v2/yolov8n/*
+!output/Colab_Run35_v2_20261129/run35-v2/yolov8n/results.csv
+!output/Colab_Run35_v2_20261129/run35-v2/yolov8n/weights/
+output/Colab_Run35_v2_20261129/run35-v2/yolov8n/weights/*
+!output/Colab_Run35_v2_20261129/run35-v2/yolov8n/weights/*.provenance.json
+!output/Colab_Run35_v2_20261129/run35-v2/yolov8s/
+output/Colab_Run35_v2_20261129/run35-v2/yolov8s/*
+!output/Colab_Run35_v2_20261129/run35-v2/yolov8s/results.csv
+!output/Colab_Run35_v2_20261129/run35-v2/yolov8s/weights/
+output/Colab_Run35_v2_20261129/run35-v2/yolov8s/weights/*
+!output/Colab_Run35_v2_20261129/run35-v2/yolov8s/weights/*.provenance.json
+!output/Event_Benchmark_Run35_v2_20261129/
+output/Event_Benchmark_Run35_v2_20261129/*
+!output/Event_Benchmark_Run35_v2_20261129/benchmark_summary.json
+!output/Event_Test_Run35_v2_20261129/
+output/Event_Test_Run35_v2_20261129/*
+!output/Event_Test_Run35_v2_20261129/event_test_summary.json
+!output/Idiap_runtime_run35_v2_s_20261129/
+output/Idiap_runtime_run35_v2_s_20261129/*
+!output/Idiap_runtime_run35_v2_s_20261129/audit.json
+!output/Detector_Eval_Test_Viaduct_20261129/
+output/Detector_Eval_Test_Viaduct_20261129/*
+!output/Detector_Eval_Test_Viaduct_20261129/*/
+output/Detector_Eval_Test_Viaduct_20261129/*/*
+!output/Detector_Eval_Test_Viaduct_20261129/*/*/
+output/Detector_Eval_Test_Viaduct_20261129/*/*/*
+!output/Detector_Eval_Test_Viaduct_20261129/*/*/comparison.json
 
 # OS noise
 .DS_Store

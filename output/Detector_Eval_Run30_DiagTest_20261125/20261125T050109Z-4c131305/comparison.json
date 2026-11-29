@@ -3,13 +3,13 @@
   "run_id": "20261125T050109Z-4c131305",
   "created_at": "2026-11-25T05:01:09.983051+00:00",
   "status": "completed",
-  "report_path": "D:\\ĐATN-K22\\output\\Detector_Eval_Run30_DiagTest_20261125\\20261125T050109Z-4c131305\\comparison.json",
+  "report_path": "output\\Detector_Eval_Run30_DiagTest_20261125\\20261125T050109Z-4c131305\\comparison.json",
   "evidence_mode": "actual_model_validation",
   "scope": "car/motorcycle detector validation, not event/pipeline evaluation",
   "split": "test",
   "models": [
     {
-      "path": "D:\\ĐATN-K22\\models\\yolov8n_trafficcam_run30_best.pt",
+      "path": "models\\yolov8n_trafficcam_run30_best.pt",
       "sha256": "60dcc082960fdd8d54d37bf6d4883de7b8fa05bee247b94fd9527a170d85c68e",
       "bytes": 6480810,
       "status": "completed",
@@ -48,7 +48,7 @@
       "wall_seconds_including_load_and_checks": 45.120582
     },
     {
-      "path": "D:\\ĐATN-K22\\models\\yolov8s_trafficcam_run30_best.pt",
+      "path": "models\\yolov8s_trafficcam_run30_best.pt",
       "sha256": "0ac98a6b7424b4e5453eb6d7dcf8c38ffe43442dd6f8406f5e2a0fe83f69a539",
       "bytes": 22494250,
       "status": "completed",
@@ -95,9 +95,9 @@
     "Source/hash and label syntax audits cannot prove visual annotation correctness."
   ],
   "inputs": {
-    "data": "D:\\ĐATN-K22\\data\\staging\\trafficcam-combined-review-v1\\data.yaml",
+    "data": "data\\staging\\trafficcam-combined-review-v1\\data.yaml",
     "data_sha256": "bb5d1a05688511b75632ce93787f2a2284530aa3b2980a90679de2bdc04390b4",
-    "manifest": "D:\\ĐATN-K22\\data\\staging\\trafficcam-combined-review-v1\\sources.csv",
+    "manifest": "data\\staging\\trafficcam-combined-review-v1\\sources.csv",
     "manifest_sha256": "08d4a8588a70c34c9d4e2e4cd45bdda996af0677fba64d752b78a1c112f67e47"
   },
   "source_audit": {
@@ -147,7 +147,7 @@
     "gpu": null
   },
   "shared_validation_arguments": {
-    "data": "D:\\ĐATN-K22\\output\\Detector_Eval_Run30_DiagTest_20261125\\20261125T050109Z-4c131305\\audited-data.yaml",
+    "data": "output\\Detector_Eval_Run30_DiagTest_20261125\\20261125T050109Z-4c131305\\audited-data.yaml",
     "split": "test",
     "imgsz": 640,
     "batch": 8,

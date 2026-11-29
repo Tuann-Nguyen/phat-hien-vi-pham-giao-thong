@@ -1,0 +1,15 @@
+{
+  "video_id": "fetv-005-000-normal",
+  "source": {
+    "video_id": "fetv-005-000-normal",
+    "filename": "005_000.mp4",
+    "prepared_sha256": "90d1039285c3496bf284c6e0af20651f239c938930988c3f8122cffbb9073229",
+    "size": 2657222
+  },
+  "reviewed_full_video": true,
+  "position_convention": "normalized_bottom_center",
+  "duration_seconds": 8.367,
+  "annotator": "manual_visual_review_20261129",
+  "review_notes": "All 126 frames inspected via dense grid (fetv_005_dense20.jpg): silver sedan travels left-to-right legally across upper intersection lane; no red_light or wrong_way events observed.",
+  "events": []
+}

@@ -1,0 +1,507 @@
+{
+  "source": {
+    "raw_video_sha256": "226c6442a2ca5d67253d0d21db5356cb343470e26a7fb46374fe6b65b045cf14",
+    "original_sha256": "482cdb6080aad63aceaa0568b142e4cc055946d72775399f9c0eb99f39dcc763",
+    "original_bytes": 356934064,
+    "source": "Idiap Traffic Junction / J. Varadarajan and J.-M. Odobez (2009)",
+    "source_url": "https://www.idiap.ch/~odobez/RESSOURCES/DataRelease-TrafficJunction.php",
+    "terms": "non-commercial research only; retain attribution",
+    "source_interval_seconds": [
+      0,
+      600
+    ],
+    "original_interval_frames": [
+      0,
+      15000
+    ],
+    "original_fps": 25,
+    "frames": 3000,
+    "fps": 5,
+    "decoded_pixels_sha256": "9ced3c9823dfd7e9a1f6b2b2bdf90e6c420b843cf9c9031dba665ccbd3645f68",
+    "mapping": "original zero-based frame = derived frame * 5",
+    "mode": "detection_only; no independent confirmed event labels"
+  },
+  "weights": "yolov8s_trafficcam_run35_v2_best.pt",
+  "weights_sha256": "40cde1dc8f7f1257e2c38f882e53e863cd514d549e66e9327e83da05fd91c5ee",
+  "config": {
+    "name": "Idiap 600s YOLOv8s run35-v2 full-rule runtime audit",
+    "vehicle_classes": [
+      "car",
+      "motorcycle"
+    ],
+    "detection_only": false,
+    "confidence_threshold": null,
+    "signal_smoothing_window": 5,
+    "signals": [
+      {
+        "id": "ped-corner",
+        "roi": [
+          0.12,
+          0.45,
+          0.19,
+          0.56
+        ]
+      }
+    ],
+    "zones": [
+      {
+        "id": "junction-approach",
+        "polygon": [
+          [
+            0.28,
+            0.9
+          ],
+          [
+            0.55,
+            0.52
+          ],
+          [
+            0.85,
+            0.16
+          ],
+          [
+            1.0,
+            0.16
+          ],
+          [
+            1.0,
+            0.35
+          ],
+          [
+            0.75,
+            0.9
+          ]
+        ],
+        "allowed_direction": [
+          -0.65,
+          0.76
+        ],
+        "signal_id": "ped-corner",
+        "stop_line": [
+          [
+            0.84,
+            0.16
+          ],
+          [
+            1.0,
+            0.27
+          ]
+        ],
+        "crossing_direction": [
+          -0.55,
+          0.83
+        ]
+      }
+    ],
+    "wrong_way": {
+      "min_duration": 0.6,
+      "min_displacement": 0.04,
+      "cosine_threshold": -0.5
+    },
+    "red_light": {
+      "min_red_duration": 0.2,
+      "max_unknown_gap": 0.5,
+      "line_margin": 0.01
+    },
+    "max_track_gap": 1.0
+  },
+  "job": {
+    "id": "idiap-first-600s-v2-s-rules",
+    "video_id": "idiap-first-600s-v2-s-rules",
+    "source": "output\\Idiap_source_20261123\\first-600s-5fps.avi",
+    "mode": "yolo",
+    "status": "completed",
+    "progress": 1.0,
+    "info": {
+      "width": 360,
+      "height": 288,
+      "fps": 5.0,
+      "frames": 3000
+    },
+    "processed_frames": 3000,
+    "decode_audit": {
+      "reported_frames": 3000,
+      "decoded_frames": 3000,
+      "frame_delta": 0,
+      "count_status": "matched",
+      "decoded_duration_seconds": 600.0,
+      "last_frame_timestamp_seconds": 599.8,
+      "timing_basis": "frame_index_over_declared_fps"
+    },
+    "output": "annotated.mp4",
+    "elapsed_seconds": 1293.624,
+    "processing_fps": 2.319,
+    "unknown_signal_frames": {
+      "ped-corner": 3000
+    },
+    "unknown_raw_signal_frames": {
+      "ped-corner": 2998
+    },
+    "codec": "h264-transcoded",
+    "detected_frames": 3000,
+    "track_observations": 20480,
+    "tracks": "tracks.jsonl"
+  },
+  "output_frames_decoded": 3000,
+  "observation_classes": {
+    "car": 14167,
+    "motorcycle": 6313
+  },
+  "events_count": 27,
+  "repeated_track_events": {},
+  "events": [
+    {
+      "kind": "wrong_way",
+      "timestamp": 9.8,
+      "track_id": 6,
+      "class_name": "motorcycle",
+      "confidence": 0.6864370107650757,
+      "position": [
+        0.4809427708387375,
+        0.7452093362808228
+      ],
+      "image": "event-000001.jpg",
+      "clip": "event-000001.mp4"
+    },
+    {
+      "kind": "wrong_way",
+      "timestamp": 35.6,
+      "track_id": 188,
+      "class_name": "car",
+      "confidence": 0.8965272307395935,
+      "position": [
+        0.821753054857254,
+        0.6210906505584717
+      ],
+      "image": "event-000002.jpg",
+      "clip": "event-000002.mp4"
+    },
+    {
+      "kind": "wrong_way",
+      "timestamp": 77.2,
+      "track_id": 406,
+      "class_name": "car",
+      "confidence": 0.8809068202972412,
+      "position": [
+        0.8265516757965088,
+        0.71587073802948
+      ],
+      "image": "event-000003.jpg",
+      "clip": "event-000003.mp4"
+    },
+    {
+      "kind": "wrong_way",
+      "timestamp": 184.2,
+      "track_id": 889,
+      "class_name": "motorcycle",
+      "confidence": 0.7218330502510071,
+      "position": [
+        0.41892769932746887,
+        0.7375862002372742
+      ],
+      "image": "event-000004.jpg",
+      "clip": "event-000004.mp4"
+    },
+    {
+      "kind": "wrong_way",
+      "timestamp": 185.2,
+      "track_id": 878,
+      "class_name": "motorcycle",
+      "confidence": 0.7458863854408264,
+      "position": [
+        0.5576028227806091,
+        0.5457437634468079
+      ],
+      "image": "event-000005.jpg",
+      "clip": "event-000005.mp4"
+    },
+    {
+      "kind": "wrong_way",
+      "timestamp": 186.2,
+      "track_id": 883,
+      "class_name": "motorcycle",
+      "confidence": 0.6880127191543579,
+      "position": [
+        0.5293181538581848,
+        0.6592579483985901
+      ],
+      "image": "event-000006.jpg",
+      "clip": "event-000006.mp4"
+    },
+    {
+      "kind": "wrong_way",
+      "timestamp": 187.6,
+      "track_id": 893,
+      "class_name": "motorcycle",
+      "confidence": 0.4209052622318268,
+      "position": [
+        0.546827495098114,
+        0.6905955076217651
+      ],
+      "image": "event-000007.jpg",
+      "clip": "event-000007.mp4"
+    },
+    {
+      "kind": "wrong_way",
+      "timestamp": 193.2,
+      "track_id": 918,
+      "class_name": "motorcycle",
+      "confidence": 0.3397020697593689,
+      "position": [
+        0.7700427174568176,
+        0.38774099946022034
+      ],
+      "image": "event-000008.jpg",
+      "clip": "event-000008.mp4"
+    },
+    {
+      "kind": "wrong_way",
+      "timestamp": 199.4,
+      "track_id": 949,
+      "class_name": "motorcycle",
+      "confidence": 0.6358273029327393,
+      "position": [
+        0.9211633801460266,
+        0.1671847701072693
+      ],
+      "image": "event-000009.jpg",
+      "clip": "event-000009.mp4"
+    },
+    {
+      "kind": "wrong_way",
+      "timestamp": 205.2,
+      "track_id": 1007,
+      "class_name": "motorcycle",
+      "confidence": 0.5948611497879028,
+      "position": [
+        0.657324343919754,
+        0.5048288702964783
+      ],
+      "image": "event-000010.jpg",
+      "clip": "event-000010.mp4"
+    },
+    {
+      "kind": "wrong_way",
+      "timestamp": 254.0,
+      "track_id": 1396,
+      "class_name": "motorcycle",
+      "confidence": 0.39852598309516907,
+      "position": [
+        0.8248853087425232,
+        0.3901683986186981
+      ],
+      "image": "event-000011.jpg",
+      "clip": "event-000011.mp4"
+    },
+    {
+      "kind": "wrong_way",
+      "timestamp": 257.8,
+      "track_id": 1405,
+      "class_name": "motorcycle",
+      "confidence": 0.4172292649745941,
+      "position": [
+        0.796955019235611,
+        0.26930221915245056
+      ],
+      "image": "event-000012.jpg",
+      "clip": "event-000012.mp4"
+    },
+    {
+      "kind": "wrong_way",
+      "timestamp": 268.0,
+      "track_id": 1511,
+      "class_name": "car",
+      "confidence": 0.7838574647903442,
+      "position": [
+        0.9196938872337341,
+        0.5226747989654541
+      ],
+      "image": "event-000013.jpg",
+      "clip": "event-000013.mp4"
+    },
+    {
+      "kind": "wrong_way",
+      "timestamp": 302.8,
+      "track_id": 1647,
+      "class_name": "motorcycle",
+      "confidence": 0.8569204211235046,
+      "position": [
+        0.7298271059989929,
+        0.6470521092414856
+      ],
+      "image": "event-000014.jpg",
+      "clip": "event-000014.mp4"
+    },
+    {
+      "kind": "wrong_way",
+      "timestamp": 308.2,
+      "track_id": 1721,
+      "class_name": "motorcycle",
+      "confidence": 0.36981213092803955,
+      "position": [
+        0.7195383012294769,
+        0.3709217309951782
+      ],
+      "image": "event-000015.jpg",
+      "clip": "event-000015.mp4"
+    },
+    {
+      "kind": "wrong_way",
+      "timestamp": 314.2,
+      "track_id": 1736,
+      "class_name": "motorcycle",
+      "confidence": 0.6094090938568115,
+      "position": [
+        0.8548056483268738,
+        0.20011526346206665
+      ],
+      "image": "event-000016.jpg",
+      "clip": "event-000016.mp4"
+    },
+    {
+      "kind": "wrong_way",
+      "timestamp": 326.6,
+      "track_id": 1779,
+      "class_name": "motorcycle",
+      "confidence": 0.5965912938117981,
+      "position": [
+        0.6258346438407898,
+        0.5280594229698181
+      ],
+      "image": "event-000017.jpg",
+      "clip": "event-000017.mp4"
+    },
+    {
+      "kind": "wrong_way",
+      "timestamp": 407.8,
+      "track_id": 2067,
+      "class_name": "motorcycle",
+      "confidence": 0.6686660647392273,
+      "position": [
+        0.7924721240997314,
+        0.28997093439102173
+      ],
+      "image": "event-000018.jpg",
+      "clip": "event-000018.mp4"
+    },
+    {
+      "kind": "wrong_way",
+      "timestamp": 409.6,
+      "track_id": 2089,
+      "class_name": "motorcycle",
+      "confidence": 0.6797016859054565,
+      "position": [
+        0.641554981470108,
+        0.8468739986419678
+      ],
+      "image": "event-000019.jpg",
+      "clip": "event-000019.mp4"
+    },
+    {
+      "kind": "wrong_way",
+      "timestamp": 418.8,
+      "track_id": 2126,
+      "class_name": "motorcycle",
+      "confidence": 0.4014515280723572,
+      "position": [
+        0.5926753580570221,
+        0.5248217582702637
+      ],
+      "image": "event-000020.jpg",
+      "clip": "event-000020.mp4"
+    },
+    {
+      "kind": "wrong_way",
+      "timestamp": 421.6,
+      "track_id": 2138,
+      "class_name": "motorcycle",
+      "confidence": 0.6153864860534668,
+      "position": [
+        0.6963233351707458,
+        0.4139486849308014
+      ],
+      "image": "event-000021.jpg",
+      "clip": "event-000021.mp4"
+    },
+    {
+      "kind": "wrong_way",
+      "timestamp": 428.8,
+      "track_id": 2156,
+      "class_name": "motorcycle",
+      "confidence": 0.6257066130638123,
+      "position": [
+        0.8250446021556854,
+        0.19323387742042542
+      ],
+      "image": "event-000022.jpg",
+      "clip": "event-000022.mp4"
+    },
+    {
+      "kind": "wrong_way",
+      "timestamp": 466.8,
+      "track_id": 2309,
+      "class_name": "motorcycle",
+      "confidence": 0.6800863742828369,
+      "position": [
+        0.5771558284759521,
+        0.5187227725982666
+      ],
+      "image": "event-000023.jpg",
+      "clip": "event-000023.mp4"
+    },
+    {
+      "kind": "wrong_way",
+      "timestamp": 503.8,
+      "track_id": 2445,
+      "class_name": "motorcycle",
+      "confidence": 0.7238956093788147,
+      "position": [
+        0.7099285423755646,
+        0.42711085081100464
+      ],
+      "image": "event-000024.jpg",
+      "clip": "event-000024.mp4"
+    },
+    {
+      "kind": "wrong_way",
+      "timestamp": 552.6,
+      "track_id": 2560,
+      "class_name": "motorcycle",
+      "confidence": 0.4790138900279999,
+      "position": [
+        0.6436610221862793,
+        0.8210996389389038
+      ],
+      "image": "event-000025.jpg",
+      "clip": "event-000025.mp4"
+    },
+    {
+      "kind": "wrong_way",
+      "timestamp": 558.2,
+      "track_id": 2569,
+      "class_name": "motorcycle",
+      "confidence": 0.645954966545105,
+      "position": [
+        0.58535236120224,
+        0.5359655022621155
+      ],
+      "image": "event-000026.jpg",
+      "clip": "event-000026.mp4"
+    },
+    {
+      "kind": "wrong_way",
+      "timestamp": 561.2,
+      "track_id": 2597,
+      "class_name": "motorcycle",
+      "confidence": 0.7276767492294312,
+      "position": [
+        0.6664552688598633,
+        0.405072420835495
+      ],
+      "image": "event-000027.jpg",
+      "clip": "event-000027.mp4"
+    }
+  ],
+  "peak_sampled_process_tree_rss_mib": 544.1,
+  "sample_interval_seconds": 0.25
+}

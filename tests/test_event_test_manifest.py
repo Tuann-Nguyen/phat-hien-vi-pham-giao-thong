@@ -23,15 +23,18 @@ def _write_test_mp4(path: Path, *, frames: int = 20, fps: float = 10.0, shade: i
 
 
 class EventTestManifestTests(unittest.TestCase):
-    def test_real_candidate_manifest_is_valid_but_unlocked(self):
+    def test_real_locked_event_test_manifest_is_valid(self):
         project = Path(__file__).resolve().parents[1]
-        if not (project / "data/raw/njit-wrong-way/wrong_way_cam1.mp4").exists():
-            self.skipTest("Local candidate media not present in source-only package")
+        if not (project / "data/raw/zenodo-14041920-followup/video6.mp4").exists():
+            self.skipTest("Local holdout media not present in source-only package")
         result = validate(project / "data/event-test/manifest.json")
         self.assertTrue(result["valid"])
-        self.assertFalse(result["locked"])
-        self.assertEqual(result["accepted_count"], 0)
-        self.assertGreaterEqual(result["candidate_count"], 5)
+        self.assertTrue(result["locked"])
+        self.assertGreaterEqual(result["accepted_count"], 4)
+        self.assertGreaterEqual(result["event_ground_truth"]["red_light"], 1)
+        self.assertGreaterEqual(result["event_ground_truth"]["wrong_way"], 1)
+        self.assertGreaterEqual(result["normal_video_count"], 2)
+        self.assertGreaterEqual(len(result["source_groups"]), 3)
 
     def make_manifest(self, directory, locked=False, accepted=True):
         root = Path(directory)

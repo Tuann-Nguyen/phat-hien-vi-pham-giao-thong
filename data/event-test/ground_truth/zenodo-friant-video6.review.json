@@ -1,0 +1,24 @@
+{
+  "video_id": "zenodo-friant-video6",
+  "source": {
+    "video_id": "zenodo-friant-video6",
+    "filename": "video6.mp4",
+    "prepared_sha256": "6def01721ee8d53fae4327dbc220558b735aaf8c4091d21bd1263c1e15fab901",
+    "size": 9829975
+  },
+  "reviewed_full_video": true,
+  "position_convention": "normalized_bottom_center",
+  "duration_seconds": 8.867,
+  "annotator": "manual_visual_review_20261129",
+  "review_notes": "All 266 frames (30.000 FPS) decoded and key crossing window f=0..95 inspected. Motorcycle enters northbound approach on solid overhead red (f=0..45) and crosses stop bar around f=38 (1.267s) while cross traffic moves on green; remaining NB cars stay stopped.",
+  "events": [
+    {
+      "video_id": "zenodo-friant-video6",
+      "kind": "red_light",
+      "timestamp": 1.267,
+      "position": [0.535, 0.635],
+      "certainty": "verified",
+      "note": "Motorcycle bottom center crosses Friant Rd NB white stop line during verified red phase on overhead through-signal arm_mid (frame 38/266)."
+    }
+  ]
+}

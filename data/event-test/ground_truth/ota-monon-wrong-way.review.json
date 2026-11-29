@@ -1,0 +1,24 @@
+{
+  "video_id": "ota-monon-wrong-way",
+  "source": {
+    "video_id": "ota-monon-wrong-way",
+    "filename": "Monon_Elm_wrong_way_review.mp4",
+    "prepared_sha256": "b4ef391ae6541193b93f436cad2a2ffebe814afefdca461dac68823d66c3a7f7",
+    "size": 359474
+  },
+  "reviewed_full_video": true,
+  "position_convention": "normalized_bottom_center",
+  "duration_seconds": 23.3,
+  "annotator": "manual_visual_review_20261129",
+  "review_notes": "All 233 frames (10.000 FPS) inspected alongside OTA MononElmStreetNB.csv label 22 (b147881ec0f93d439d4f8afce1b8f39d). Silver SUV travels clockwise along northern roundabout arch; a second dark vehicle at ~14-21s travels counterclockwise legally.",
+  "events": [
+    {
+      "video_id": "ota-monon-wrong-way",
+      "kind": "wrong_way",
+      "timestamp": 4.5,
+      "position": [0.175, 0.31],
+      "certainty": "verified",
+      "note": "Silver SUV travels clockwise (+x, opposing allowed [-0.96, 0.28] counterclockwise flow) inside northern arch >=0.6s and displacement>=0.03 by frame 45 (4.5s)."
+    }
+  ]
+}

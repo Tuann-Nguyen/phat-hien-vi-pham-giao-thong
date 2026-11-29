@@ -69,7 +69,7 @@ Dataset/training gate: expected exit **1**, errors **`Tập val trống`** and *
 
 ## Exact commands
 
-Executed from `D:\ĐATN-K22` (the first audit was rerun after recording the explicit visual decisions in the helper):
+Executed from `<workspace>` (the first audit was rerun after recording the explicit visual decisions in the helper):
 
 ```powershell
 .venv/Scripts/python.exe work/review_trafficcam_six.py
@@ -81,8 +81,8 @@ Executed from `D:\ĐATN-K22` (the first audit was rerun after recording the expl
 The verification helper actually invoked these validator CLIs with absolute staging paths (exact argv/stdout/stderr saved in `staging_validation.json`):
 
 ```powershell
-& "D:\ĐATN-K22\.venv\Scripts\python.exe" scripts/validate_training_labels.py "D:\ĐATN-K22\data\staging\trafficcam-six-review-v1\labels" --data "D:\ĐATN-K22\data\staging\trafficcam-six-review-v1\data.yaml"
-& "D:\ĐATN-K22\.venv\Scripts\python.exe" scripts/validate_dataset.py "D:\ĐATN-K22\data\staging\trafficcam-six-review-v1\sources.csv" --data "D:\ĐATN-K22\data\staging\trafficcam-six-review-v1\data.yaml"
+& "<workspace>/.venv/Scripts/python.exe" scripts/validate_training_labels.py "<workspace>/data/staging/trafficcam-six-review-v1/labels" --data "<workspace>/data/staging/trafficcam-six-review-v1/data.yaml"
+& "<workspace>/.venv/Scripts/python.exe" scripts/validate_dataset.py "<workspace>/data/staging/trafficcam-six-review-v1/sources.csv" --data "<workspace>/data/staging/trafficcam-six-review-v1/data.yaml"
 ```
 
 The importer intentionally refuses an existing output directory; its successful creation command is historical evidence, not an overwrite instruction. Re-run the read-only staging verification to inspect the current version. Geometry defect reproduction is included in the audit command and isolated to the specified blocked frame; the acquisition's earlier empty `geometry_issues` list is not a substitute for strict polygon validation.

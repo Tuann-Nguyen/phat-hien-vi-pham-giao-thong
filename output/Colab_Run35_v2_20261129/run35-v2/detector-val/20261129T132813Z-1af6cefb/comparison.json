@@ -1,0 +1,375 @@
+{
+  "schema_version": 1,
+  "run_id": "20261129T132813Z-1af6cefb",
+  "created_at": "2026-11-29T13:28:13.602366+00:00",
+  "status": "completed",
+  "report_path": "/content/drive/MyDrive/traffic-thesis-801010/experiments/run35-v2/detector-val/20261129T132813Z-1af6cefb/comparison.json",
+  "evidence_mode": "actual_model_validation",
+  "scope": "car/motorcycle detector validation, not event/pipeline evaluation",
+  "split": "val",
+  "models": [
+    {
+      "path": "/content/drive/MyDrive/traffic-thesis-801010/experiments/run35-v2/yolov8n/weights/best.pt",
+      "sha256": "be7f04ec0634d7096bf654cf9d11acc55187275fcb805c8ff576196ca456d09d",
+      "bytes": 6481066,
+      "status": "completed",
+      "metrics": {
+        "aggregate": {
+          "precision": 0.8486680540587304,
+          "recall": 0.6864108234997861,
+          "map50": 0.7943150310877373,
+          "map50_95": 0.5634606999492161
+        },
+        "per_class": {
+          "car": {
+            "precision": 0.8425256272069471,
+            "recall": 0.8099861303744799,
+            "map50": 0.8429168677282692,
+            "map50_95": 0.6756021422283103,
+            "ground_truth_boxes": 721
+          },
+          "motorcycle": {
+            "precision": 0.8548104809105136,
+            "recall": 0.5628355166250922,
+            "map50": 0.7457131944472053,
+            "map50_95": 0.45131925767012165,
+            "ground_truth_boxes": 795
+          }
+        },
+        "speed_ms_per_image": {
+          "preprocess": 0.37819747933084247,
+          "inference": 4.030694086782769,
+          "loss": 0.001162611572134447,
+          "postprocess": 1.3826403636294118
+        },
+        "timing_scope": "Ultralytics detector validation stages only; excludes tracking, signal rules, evidence, web and storage",
+        "precision_recall_scope": "Ultralytics detector validation operating point; not event-level metrics or necessarily fixed-conf P/R",
+        "per_source_group": {
+          "trafficcam_noidasw_zebra_junction": {
+            "aggregate": {
+              "precision": 0.9168223720296931,
+              "recall": 0.8979095925312801,
+              "map50": 0.9652056293084057,
+              "map50_95": 0.7258610918738301
+            },
+            "per_class": {
+              "car": {
+                "precision": 0.894707795746767,
+                "recall": 0.997979797979798,
+                "map50": 0.9930848899187065,
+                "map50_95": 0.8309089669887818,
+                "ground_truth_boxes": 495
+              },
+              "motorcycle": {
+                "precision": 0.9389369483126193,
+                "recall": 0.7978393870827623,
+                "map50": 0.9373263686981049,
+                "map50_95": 0.6208132167588782,
+                "ground_truth_boxes": 424
+              }
+            },
+            "speed_ms_per_image": {
+              "preprocess": 0.3789347372159921,
+              "inference": 4.118984693450595,
+              "loss": 0.00104531385407088,
+              "postprocess": 1.200142890524228
+            },
+            "timing_scope": "Ultralytics detector validation stages only; excludes tracking, signal rules, evidence, web and storage",
+            "precision_recall_scope": "Ultralytics detector validation operating point; not event-level metrics or necessarily fixed-conf P/R",
+            "evaluated_images": 137
+          },
+          "trafficcam_nt2_nt4o3_planted_median": {
+            "aggregate": {
+              "precision": 0.726941183116966,
+              "recall": 0.4883169792986921,
+              "map50": 0.532860370306279,
+              "map50_95": 0.34507006417583214
+            },
+            "per_class": {
+              "car": {
+                "precision": 0.7109308276798085,
+                "recall": 0.5419847328244275,
+                "map50": 0.5555006026395553,
+                "map50_95": 0.3857391109711843,
+                "ground_truth_boxes": 131
+              },
+              "motorcycle": {
+                "precision": 0.7429515385541234,
+                "recall": 0.4346492257729567,
+                "map50": 0.5102201379730027,
+                "map50_95": 0.30440101738047987,
+                "ground_truth_boxes": 133
+              }
+            },
+            "speed_ms_per_image": {
+              "preprocess": 0.2784423333347756,
+              "inference": 4.178428900013387,
+              "loss": 0.001529399954354934,
+              "postprocess": 1.5620311333198817
+            },
+            "timing_scope": "Ultralytics detector validation stages only; excludes tracking, signal rules, evidence, web and storage",
+            "precision_recall_scope": "Ultralytics detector validation operating point; not event-level metrics or necessarily fixed-conf P/R",
+            "evaluated_images": 30
+          },
+          "trafficcam_ucf_rural_junction": {
+            "aggregate": {
+              "precision": 0.37826085095308876,
+              "recall": 0.366513332785129,
+              "map50": 0.34452533744857305,
+              "map50_95": 0.18121092300261038
+            },
+            "per_class": {
+              "car": {
+                "precision": 0.22635286168370114,
+                "recall": 0.3157894736842105,
+                "map50": 0.2791164240846549,
+                "map50_95": 0.19053317335147063,
+                "ground_truth_boxes": 95
+              },
+              "motorcycle": {
+                "precision": 0.5301688402224763,
+                "recall": 0.4172371918860475,
+                "map50": 0.40993425081249124,
+                "map50_95": 0.17188867265375016,
+                "ground_truth_boxes": 238
+              }
+            },
+            "speed_ms_per_image": {
+              "preprocess": 0.2971720666998105,
+              "inference": 4.0515903066867995,
+              "loss": 0.0013735600199045925,
+              "postprocess": 1.4663856133362667
+            },
+            "timing_scope": "Ultralytics detector validation stages only; excludes tracking, signal rules, evidence, web and storage",
+            "precision_recall_scope": "Ultralytics detector validation operating point; not event-level metrics or necessarily fixed-conf P/R",
+            "evaluated_images": 75
+          }
+        }
+      },
+      "wall_seconds_including_load_and_checks": 28.683727
+    },
+    {
+      "path": "/content/drive/MyDrive/traffic-thesis-801010/experiments/run35-v2/yolov8s/weights/best.pt",
+      "sha256": "40cde1dc8f7f1257e2c38f882e53e863cd514d549e66e9327e83da05fd91c5ee",
+      "bytes": 22495722,
+      "status": "completed",
+      "metrics": {
+        "aggregate": {
+          "precision": 0.9167456535584919,
+          "recall": 0.7538159861538479,
+          "map50": 0.8698916748420812,
+          "map50_95": 0.6578916097622541
+        },
+        "per_class": {
+          "car": {
+            "precision": 0.9273584099866926,
+            "recall": 0.7790762152761671,
+            "map50": 0.8858324549105772,
+            "map50_95": 0.7360603298532566,
+            "ground_truth_boxes": 721
+          },
+          "motorcycle": {
+            "precision": 0.9061328971302912,
+            "recall": 0.7285557570315288,
+            "map50": 0.8539508947735852,
+            "map50_95": 0.5797228896712514,
+            "ground_truth_boxes": 795
+          }
+        },
+        "speed_ms_per_image": {
+          "preprocess": 0.2629377685976082,
+          "inference": 8.824260619833748,
+          "loss": 0.0013335661079952482,
+          "postprocess": 1.2718051528973164
+        },
+        "timing_scope": "Ultralytics detector validation stages only; excludes tracking, signal rules, evidence, web and storage",
+        "precision_recall_scope": "Ultralytics detector validation operating point; not event-level metrics or necessarily fixed-conf P/R",
+        "per_source_group": {
+          "trafficcam_noidasw_zebra_junction": {
+            "aggregate": {
+              "precision": 0.9789748544721912,
+              "recall": 0.9561752863917761,
+              "map50": 0.9883363216380519,
+              "map50_95": 0.802349118594076
+            },
+            "per_class": {
+              "car": {
+                "precision": 0.9845126255750518,
+                "recall": 0.9616161616161616,
+                "map50": 0.9928719738722831,
+                "map50_95": 0.8788348977421453,
+                "ground_truth_boxes": 495
+              },
+              "motorcycle": {
+                "precision": 0.9734370833693307,
+                "recall": 0.9507344111673905,
+                "map50": 0.9838006694038206,
+                "map50_95": 0.7258633394460062,
+                "ground_truth_boxes": 424
+              }
+            },
+            "speed_ms_per_image": {
+              "preprocess": 0.250695452563457,
+              "inference": 8.851717481748713,
+              "loss": 0.001000131392075228,
+              "postprocess": 1.0794454744633437
+            },
+            "timing_scope": "Ultralytics detector validation stages only; excludes tracking, signal rules, evidence, web and storage",
+            "precision_recall_scope": "Ultralytics detector validation operating point; not event-level metrics or necessarily fixed-conf P/R",
+            "evaluated_images": 137
+          },
+          "trafficcam_nt2_nt4o3_planted_median": {
+            "aggregate": {
+              "precision": 0.7297501291006325,
+              "recall": 0.5746968912685148,
+              "map50": 0.6586467003725466,
+              "map50_95": 0.42847557823594445
+            },
+            "per_class": {
+              "car": {
+                "precision": 0.6096363384656648,
+                "recall": 0.5960786596557338,
+                "map50": 0.6328249242992816,
+                "map50_95": 0.42241343629675787,
+                "ground_truth_boxes": 131
+              },
+              "motorcycle": {
+                "precision": 0.8498639197356002,
+                "recall": 0.5533151228812957,
+                "map50": 0.6844684764458115,
+                "map50_95": 0.434537720175131,
+                "ground_truth_boxes": 133
+              }
+            },
+            "speed_ms_per_image": {
+              "preprocess": 0.26152526664494263,
+              "inference": 8.946980200016696,
+              "loss": 0.0015188999896054156,
+              "postprocess": 1.3920208666907758
+            },
+            "timing_scope": "Ultralytics detector validation stages only; excludes tracking, signal rules, evidence, web and storage",
+            "precision_recall_scope": "Ultralytics detector validation operating point; not event-level metrics or necessarily fixed-conf P/R",
+            "evaluated_images": 30
+          },
+          "trafficcam_ucf_rural_junction": {
+            "aggregate": {
+              "precision": 0.47486875999249933,
+              "recall": 0.4593542680229987,
+              "map50": 0.45669936278657935,
+              "map50_95": 0.27160876784740967
+            },
+            "per_class": {
+              "car": {
+                "precision": 0.290294519803352,
+                "recall": 0.30526315789473685,
+                "map50": 0.32249294669717055,
+                "map50_95": 0.2112097943274071,
+                "ground_truth_boxes": 95
+              },
+              "motorcycle": {
+                "precision": 0.6594430001816467,
+                "recall": 0.6134453781512605,
+                "map50": 0.5909057788759882,
+                "map50_95": 0.3320077413674123,
+                "ground_truth_boxes": 238
+              }
+            },
+            "speed_ms_per_image": {
+              "preprocess": 0.272528653331392,
+              "inference": 8.916927040008886,
+              "loss": 0.0014556666792486794,
+              "postprocess": 1.4487023466548028
+            },
+            "timing_scope": "Ultralytics detector validation stages only; excludes tracking, signal rules, evidence, web and storage",
+            "precision_recall_scope": "Ultralytics detector validation operating point; not event-level metrics or necessarily fixed-conf P/R",
+            "evaluated_images": 75
+          }
+        }
+      },
+      "wall_seconds_including_load_and_checks": 28.579495
+    }
+  ],
+  "metrics": null,
+  "limitations": [
+    "Software tests and synthetic data do not establish real model quality.",
+    "No video-pipeline FPS is derived from detector timing.",
+    "Use val for choices; test is for the final frozen comparison.",
+    "Source/hash and label syntax audits cannot prove visual annotation correctness."
+  ],
+  "inputs": {
+    "data": "/content/trafficcam-801010-v2/dataset/data.yaml",
+    "data_sha256": "ce443747bc7034b46a2175fd2e6efb7510a8c7f078002866cbb3842fe58abdd6",
+    "manifest": "/content/trafficcam-801010-v2/dataset/sources.csv",
+    "manifest_sha256": "02875bb3baaeda608a24ec59c9ec37c4ddb1ef2448ed4ad73d92f2ac6e2ef9e1"
+  },
+  "source_audit": {
+    "valid": true,
+    "errors": [],
+    "counts": {
+      "train": 1933,
+      "test": 232,
+      "val": 242
+    },
+    "limitations": [
+      "Không kiểm tra nhãn sai hoặc ảnh gần trùng; cần kiểm tra thủ công."
+    ]
+  },
+  "label_audit": {
+    "valid": true,
+    "images": 2407,
+    "boxes": 55156,
+    "target_boxes": 44460,
+    "errors": []
+  },
+  "dataset": {
+    "all_images_and_labels_sha256": "85453c2c312c04dec405c9ddc1ac1bb9cc28bba99cb42cd8e3904868767e19ce",
+    "evaluated_images": 242,
+    "ground_truth_boxes": {
+      "car": 721,
+      "motorcycle": 795
+    },
+    "negative_images": 0,
+    "resolved_data_sha256": "2c7ed7b257d820e3890f40a190187165f07fe00e6accd50348c745ceb3fc4ba9",
+    "binding": "absolute manifest image lists; original YAML download directives not copied"
+  },
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "cpu": "x86_64",
+    "logical_cpu_count": 2,
+    "packages": {
+      "ultralytics": "8.4.215",
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "numpy": "2.4.6",
+      "Pillow": "11.3.0"
+    },
+    "requested_device": "0",
+    "cuda_available": true,
+    "torch_cuda": "13.0",
+    "gpu": "Tesla T4"
+  },
+  "shared_validation_arguments": {
+    "data": "/content/drive/MyDrive/traffic-thesis-801010/experiments/run35-v2/detector-val/20261129T132813Z-1af6cefb/audited-data.yaml",
+    "split": "val",
+    "imgsz": 640,
+    "batch": 8,
+    "conf": 0.001,
+    "iou": 0.7,
+    "device": "0",
+    "workers": 0,
+    "plots": false,
+    "save_json": false,
+    "save_txt": false,
+    "half": false,
+    "augment": false,
+    "rect": true,
+    "max_det": 300,
+    "single_cls": false,
+    "agnostic_nms": false,
+    "seed": 42,
+    "deterministic": true,
+    "verbose": false
+  },
+  "finished_at": "2026-11-29T13:29:23.422302+00:00"
+}

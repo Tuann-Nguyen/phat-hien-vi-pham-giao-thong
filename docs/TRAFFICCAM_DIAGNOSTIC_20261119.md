@@ -11,8 +11,8 @@
 Lệnh tương ứng chính xác với tham số trong `experiment.json` và entry point hiện tại (receipt không lưu nguyên văn shell command/cwd):
 
 ```powershell
-# Working directory của terminal: D:\ĐATN-K22\models
-& "D:\ĐATN-K22\.venv\Scripts\python.exe" "D:\ĐATN-K22\scripts\train_colab.py" --data "D:\ĐATN-K22\data\staging\trafficcam-diverse-review-v1\data.yaml" --manifest "D:\ĐATN-K22\data\staging\trafficcam-diverse-review-v1\sources.csv" --output "D:\ĐATN-K22\output\TrafficCAM_Diagnostic_20261119" --epochs 1 --batch 2 --device cpu
+# Working directory của terminal: <workspace>/models
+& "<workspace>/.venv/Scripts/python.exe" "<workspace>/scripts/train_colab.py" --data "<workspace>/data/staging/trafficcam-diverse-review-v1/data.yaml" --manifest "<workspace>/data/staging/trafficcam-diverse-review-v1/sources.csv" --output "<workspace>/output/TrafficCAM_Diagnostic_20261119" --epochs 1 --batch 2 --device cpu
 ```
 
 **Working directory `models` quan trọng:** script khởi tạo bằng tên tương đối `yolov8n.pt`, `yolov8s.pt`; cả hai pretrained file hiện có tại `models/`. Không thực thi lại lệnh trên trong QA; output đã có experiment plan nên không phải thư mục cho một fresh run mới. Receipt chưa ràng buộc SHA-256 của pretrained đầu vào, vì vậy không chứng nhận độc lập được chính xác byte pretrained đã dùng từ các receipt này.

@@ -1,0 +1,24 @@
+{
+  "name": "OTA Monon Elm Street NB Roundabout",
+  "vehicle_classes": ["car", "motorcycle"],
+  "signal_smoothing_window": 5,
+  "red_light": {
+    "min_red_duration": 0.2,
+    "max_unknown_gap": 0.15,
+    "line_margin": 0.01
+  },
+  "wrong_way": {
+    "min_duration": 0.6,
+    "min_displacement": 0.03,
+    "cosine_threshold": -0.5
+  },
+  "max_track_gap": 1.0,
+  "signals": [],
+  "zones": [
+    {
+      "id": "monon-north-arch",
+      "polygon": [[0.12, 0.36], [0.12, 0.16], [0.55, 0.15], [0.58, 0.36], [0.35, 0.34]],
+      "allowed_direction": [-0.96, 0.28]
+    }
+  ]
+}

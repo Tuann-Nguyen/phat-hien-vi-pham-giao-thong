@@ -1,0 +1,15 @@
+{
+  "video_id": "ota-monon-normal-window",
+  "source": {
+    "video_id": "ota-monon-normal-window",
+    "filename": "ota-monon-normal-185920.mp4",
+    "prepared_sha256": "62ae3683fb090448bf929533642b410af3ebb8060db16253454f1d9dd463a1f2",
+    "size": 632283
+  },
+  "reviewed_full_video": true,
+  "position_convention": "normalized_bottom_center",
+  "duration_seconds": 20.0,
+  "annotator": "manual_visual_review_20261129",
+  "review_notes": "Extracted frames 185920..186119 from OTA frames-000018.tar (0 anomalies in MononElmStreetNB.csv across interval). Visual inspection confirms dark SUV and brown sedan move counterclockwise legally and service pickup remains parked.",
+  "events": []
+}

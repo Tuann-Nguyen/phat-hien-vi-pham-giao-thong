@@ -1,0 +1,32 @@
+{
+  "name": "Friant Rd NB Nov-2022 (video6 holdout)",
+  "vehicle_classes": ["car", "motorcycle"],
+  "signal_smoothing_window": 5,
+  "red_light": {
+    "min_red_duration": 0.2,
+    "max_unknown_gap": 0.15,
+    "line_margin": 0.01
+  },
+  "wrong_way": {
+    "min_duration": 0.6,
+    "min_displacement": 0.03,
+    "cosine_threshold": -0.5
+  },
+  "max_track_gap": 1.0,
+  "signals": [
+    {
+      "id": "arm-mid",
+      "roi": [0.6484375, 0.0986111, 0.65546875, 0.1125]
+    }
+  ],
+  "zones": [
+    {
+      "id": "friant-nb-approach",
+      "polygon": [[0.15, 0.92], [0.92, 0.92], [0.80, 0.60], [0.30, 0.60]],
+      "allowed_direction": [0.55, -0.84],
+      "crossing_direction": [0.55, -0.84],
+      "signal_id": "arm-mid",
+      "stop_line": [[0.15, 0.652], [0.75, 0.638]]
+    }
+  ]
+}

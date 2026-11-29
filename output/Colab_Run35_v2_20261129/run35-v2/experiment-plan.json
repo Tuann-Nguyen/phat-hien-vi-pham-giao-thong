@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "output": "/content/drive/MyDrive/traffic-thesis-801010/experiments/run35-v2",
+  "bindings": {
+    "yolov8n": {
+      "path": "/content/drive/MyDrive/traffic-thesis-801010/experiments/run35-v2/invocations/20261129T124037Z-e4082d20fb9b4e2aa4e3c88eab826d9b/yolov8n-binding.json",
+      "sha256": "012de104ee9434c671909e02c9b3b02ef79209b69346057dc94c4346eecea2c4"
+    },
+    "yolov8s": {
+      "path": "/content/drive/MyDrive/traffic-thesis-801010/experiments/run35-v2/invocations/20261129T124037Z-e4082d20fb9b4e2aa4e3c88eab826d9b/yolov8s-binding.json",
+      "sha256": "fa5a36925f1a0332d57343938449dcb52977ce9c94935bf7ad2abd3d1c8a5987"
+    }
+  }
+}

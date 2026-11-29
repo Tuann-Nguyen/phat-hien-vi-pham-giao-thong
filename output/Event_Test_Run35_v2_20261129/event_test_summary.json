@@ -1,0 +1,292 @@
+{
+  "folder": "Event_Test_Run35_v2_20261129",
+  "manifest": "data/event-test/manifest.json",
+  "manifest_locked": true,
+  "accepted_clips": [
+    "zenodo-friant-video6",
+    "ota-monon-wrong-way",
+    "ota-monon-normal-window",
+    "fetv-005-000-normal"
+  ],
+  "source_groups": [
+    "fetv-scene-005",
+    "ota-monon-carmel",
+    "zenodo-14041920-friant-nov2022"
+  ],
+  "normal_video_count": 2,
+  "runs": {
+    "yolov8n_run35_v2_bytetrack": {
+      "weights": "yolov8n_trafficcam_run35_v2_best.pt",
+      "weights_path": "models/yolov8n_trafficcam_run35_v2_best.pt",
+      "weights_sha256": "be7f04ec0634d7096bf654cf9d11acc55187275fcb805c8ff576196ca456d09d",
+      "tracker_type": "bytetrack",
+      "total_frames": 825,
+      "total_elapsed_seconds": 121.334,
+      "aggregate_cpu_fps": 6.799,
+      "event_metrics": {
+        "red_light": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "predicted": 1,
+          "ground_truth": 1
+        },
+        "wrong_way": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "predicted": 1,
+          "ground_truth": 1
+        }
+      },
+      "coverage": {
+        "zenodo-friant-video6": {
+          "duration_seconds": 8.867,
+          "annotator": "manual_visual_review_20261129",
+          "events": 1
+        },
+        "ota-monon-wrong-way": {
+          "duration_seconds": 23.3,
+          "annotator": "manual_visual_review_20261129",
+          "events": 1
+        },
+        "ota-monon-normal-window": {
+          "duration_seconds": 20.0,
+          "annotator": "manual_visual_review_20261129",
+          "events": 0
+        },
+        "fetv-005-000-normal": {
+          "duration_seconds": 8.367,
+          "annotator": "manual_visual_review_20261129",
+          "events": 0
+        }
+      },
+      "per_clip": [
+        {
+          "video_id": "zenodo-friant-video6",
+          "source_group": "zenodo-14041920-friant-nov2022",
+          "frames": 266,
+          "elapsed_seconds": 46.07,
+          "processing_fps": 5.774,
+          "track_observations": 3697,
+          "observation_classes": [
+            "car",
+            "motorcycle"
+          ],
+          "predicted_events": [
+            {
+              "kind": "red_light",
+              "timestamp": 1.767,
+              "position": [
+                0.507,
+                0.629
+              ],
+              "class_name": "car",
+              "confidence": 0.477,
+              "track_id": 5,
+              "image": "event-000001.jpg"
+            }
+          ]
+        },
+        {
+          "video_id": "ota-monon-wrong-way",
+          "source_group": "ota-monon-carmel",
+          "frames": 233,
+          "elapsed_seconds": 26.598,
+          "processing_fps": 8.76,
+          "track_observations": 363,
+          "observation_classes": [
+            "car"
+          ],
+          "predicted_events": [
+            {
+              "kind": "wrong_way",
+              "timestamp": 5.2,
+              "position": [
+                0.2,
+                0.281
+              ],
+              "class_name": "car",
+              "confidence": 0.851,
+              "track_id": 1,
+              "image": "event-000001.jpg"
+            }
+          ]
+        },
+        {
+          "video_id": "ota-monon-normal-window",
+          "source_group": "ota-monon-carmel",
+          "frames": 200,
+          "elapsed_seconds": 22.862,
+          "processing_fps": 8.748,
+          "track_observations": 515,
+          "observation_classes": [
+            "car"
+          ],
+          "predicted_events": []
+        },
+        {
+          "video_id": "fetv-005-000-normal",
+          "source_group": "FETV-scene-005",
+          "frames": 126,
+          "elapsed_seconds": 25.804,
+          "processing_fps": 4.883,
+          "track_observations": 25,
+          "observation_classes": [
+            "car"
+          ],
+          "predicted_events": []
+        }
+      ]
+    },
+    "yolov8s_run35_v2_bytetrack": {
+      "weights": "yolov8s_trafficcam_run35_v2_best.pt",
+      "weights_path": "models/yolov8s_trafficcam_run35_v2_best.pt",
+      "weights_sha256": "40cde1dc8f7f1257e2c38f882e53e863cd514d549e66e9327e83da05fd91c5ee",
+      "tracker_type": "bytetrack",
+      "total_frames": 825,
+      "total_elapsed_seconds": 252.433,
+      "aggregate_cpu_fps": 3.268,
+      "event_metrics": {
+        "red_light": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "predicted": 1,
+          "ground_truth": 1
+        },
+        "wrong_way": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666,
+          "predicted": 2,
+          "ground_truth": 1
+        }
+      },
+      "coverage": {
+        "zenodo-friant-video6": {
+          "duration_seconds": 8.867,
+          "annotator": "manual_visual_review_20261129",
+          "events": 1
+        },
+        "ota-monon-wrong-way": {
+          "duration_seconds": 23.3,
+          "annotator": "manual_visual_review_20261129",
+          "events": 1
+        },
+        "ota-monon-normal-window": {
+          "duration_seconds": 20.0,
+          "annotator": "manual_visual_review_20261129",
+          "events": 0
+        },
+        "fetv-005-000-normal": {
+          "duration_seconds": 8.367,
+          "annotator": "manual_visual_review_20261129",
+          "events": 0
+        }
+      },
+      "per_clip": [
+        {
+          "video_id": "zenodo-friant-video6",
+          "source_group": "zenodo-14041920-friant-nov2022",
+          "frames": 266,
+          "elapsed_seconds": 83.499,
+          "processing_fps": 3.186,
+          "track_observations": 3769,
+          "observation_classes": [
+            "car",
+            "motorcycle"
+          ],
+          "predicted_events": [
+            {
+              "kind": "red_light",
+              "timestamp": 2.033,
+              "position": [
+                0.652,
+                0.629
+              ],
+              "class_name": "motorcycle",
+              "confidence": 0.932,
+              "track_id": 37,
+              "image": "event-000001.jpg"
+            },
+            {
+              "kind": "wrong_way",
+              "timestamp": 2.433,
+              "position": [
+                0.298,
+                0.615
+              ],
+              "class_name": "car",
+              "confidence": 0.749,
+              "track_id": 9,
+              "image": "event-000002.jpg"
+            }
+          ]
+        },
+        {
+          "video_id": "ota-monon-wrong-way",
+          "source_group": "ota-monon-carmel",
+          "frames": 233,
+          "elapsed_seconds": 67.46,
+          "processing_fps": 3.454,
+          "track_observations": 906,
+          "observation_classes": [
+            "car"
+          ],
+          "predicted_events": [
+            {
+              "kind": "wrong_way",
+              "timestamp": 4.3,
+              "position": [
+                0.175,
+                0.296
+              ],
+              "class_name": "car",
+              "confidence": 0.822,
+              "track_id": 4,
+              "image": "event-000001.jpg"
+            }
+          ]
+        },
+        {
+          "video_id": "ota-monon-normal-window",
+          "source_group": "ota-monon-carmel",
+          "frames": 200,
+          "elapsed_seconds": 60.805,
+          "processing_fps": 3.289,
+          "track_observations": 723,
+          "observation_classes": [
+            "car",
+            "motorcycle"
+          ],
+          "predicted_events": []
+        },
+        {
+          "video_id": "fetv-005-000-normal",
+          "source_group": "FETV-scene-005",
+          "frames": 126,
+          "elapsed_seconds": 40.669,
+          "processing_fps": 3.098,
+          "track_observations": 19,
+          "observation_classes": [
+            "car"
+          ],
+          "predicted_events": []
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,243 @@
+{
+  "schema_version": 1,
+  "run_id": "20261129T151742Z-07d7f969",
+  "created_at": "2026-11-29T15:17:42.533197+00:00",
+  "status": "completed",
+  "report_path": "output\\Detector_Eval_Test_Viaduct_20261129\\phase2_run35v2\\20261129T151742Z-07d7f969\\comparison.json",
+  "evidence_mode": "actual_model_validation",
+  "scope": "car/motorcycle detector validation, not event/pipeline evaluation",
+  "split": "test",
+  "models": [
+    {
+      "path": "models\\yolov8n_trafficcam_run35_v2_best.pt",
+      "sha256": "be7f04ec0634d7096bf654cf9d11acc55187275fcb805c8ff576196ca456d09d",
+      "bytes": 6481066,
+      "status": "completed",
+      "metrics": {
+        "aggregate": {
+          "precision": 0.7513703725788874,
+          "recall": 0.47405053073196207,
+          "map50": 0.5557640266679353,
+          "map50_95": 0.34855855260525587
+        },
+        "per_class": {
+          "car": {
+            "precision": 0.6938256804343623,
+            "recall": 0.5439684329199549,
+            "map50": 0.6094306941200394,
+            "map50_95": 0.4235466119605847,
+            "ground_truth_boxes": 1774
+          },
+          "motorcycle": {
+            "precision": 0.8089150647234125,
+            "recall": 0.40413262854396925,
+            "map50": 0.5020973592158314,
+            "map50_95": 0.27357049324992716,
+            "ground_truth_boxes": 2081
+          }
+        },
+        "speed_ms_per_image": {
+          "preprocess": 2.4454814658132946,
+          "inference": 74.44150603473174,
+          "loss": 0.000316810248226955,
+          "postprocess": 2.6285469824054823
+        },
+        "timing_scope": "Ultralytics detector validation stages only; excludes tracking, signal rules, evidence, web and storage",
+        "precision_recall_scope": "Ultralytics detector validation operating point; not event-level metrics or necessarily fixed-conf P/R",
+        "per_source_group": {
+          "trafficcam_nd_o2_under_viaduct": {
+            "aggregate": {
+              "precision": 0.7513703725788874,
+              "recall": 0.47405053073196207,
+              "map50": 0.5557640266679353,
+              "map50_95": 0.34855855260525587
+            },
+            "per_class": {
+              "car": {
+                "precision": 0.6938256804343623,
+                "recall": 0.5439684329199549,
+                "map50": 0.6094306941200394,
+                "map50_95": 0.4235466119605847,
+                "ground_truth_boxes": 1774
+              },
+              "motorcycle": {
+                "precision": 0.8089150647234125,
+                "recall": 0.40413262854396925,
+                "map50": 0.5020973592158314,
+                "map50_95": 0.27357049324992716,
+                "ground_truth_boxes": 2081
+              }
+            },
+            "speed_ms_per_image": {
+              "preprocess": 2.573859051435961,
+              "inference": 72.70335991378144,
+              "loss": 0.00024094797795285185,
+              "postprocess": 2.772184483233261
+            },
+            "timing_scope": "Ultralytics detector validation stages only; excludes tracking, signal rules, evidence, web and storage",
+            "precision_recall_scope": "Ultralytics detector validation operating point; not event-level metrics or necessarily fixed-conf P/R",
+            "evaluated_images": 232
+          }
+        }
+      },
+      "wall_seconds_including_load_and_checks": 86.511662
+    },
+    {
+      "path": "models\\yolov8s_trafficcam_run35_v2_best.pt",
+      "sha256": "40cde1dc8f7f1257e2c38f882e53e863cd514d549e66e9327e83da05fd91c5ee",
+      "bytes": 22495722,
+      "status": "completed",
+      "metrics": {
+        "aggregate": {
+          "precision": 0.769760660993583,
+          "recall": 0.5315672154842737,
+          "map50": 0.6125800325323834,
+          "map50_95": 0.41690909849553764
+        },
+        "per_class": {
+          "car": {
+            "precision": 0.8158607913652159,
+            "recall": 0.54847801578354,
+            "map50": 0.6476927648731519,
+            "map50_95": 0.47010074596034424,
+            "ground_truth_boxes": 1774
+          },
+          "motorcycle": {
+            "precision": 0.7236605306219499,
+            "recall": 0.5146564151850072,
+            "map50": 0.5774673001916149,
+            "map50_95": 0.3637174510307311,
+            "ground_truth_boxes": 2081
+          }
+        },
+        "speed_ms_per_image": {
+          "preprocess": 2.60097327567376,
+          "inference": 193.069105172291,
+          "loss": 0.0002689658090118961,
+          "postprocess": 4.541022413518633
+        },
+        "timing_scope": "Ultralytics detector validation stages only; excludes tracking, signal rules, evidence, web and storage",
+        "precision_recall_scope": "Ultralytics detector validation operating point; not event-level metrics or necessarily fixed-conf P/R",
+        "per_source_group": {
+          "trafficcam_nd_o2_under_viaduct": {
+            "aggregate": {
+              "precision": 0.769760660993583,
+              "recall": 0.5315672154842737,
+              "map50": 0.6125800325323834,
+              "map50_95": 0.41690909849553764
+            },
+            "per_class": {
+              "car": {
+                "precision": 0.8158607913652159,
+                "recall": 0.54847801578354,
+                "map50": 0.6476927648731519,
+                "map50_95": 0.47010074596034424,
+                "ground_truth_boxes": 1774
+              },
+              "motorcycle": {
+                "precision": 0.7236605306219499,
+                "recall": 0.5146564151850072,
+                "map50": 0.5774673001916149,
+                "map50_95": 0.3637174510307311,
+                "ground_truth_boxes": 2081
+              }
+            },
+            "speed_ms_per_image": {
+              "preprocess": 2.6802719827362034,
+              "inference": 193.05273103449946,
+              "loss": 0.00029137914554729804,
+              "postprocess": 4.6661163789143885
+            },
+            "timing_scope": "Ultralytics detector validation stages only; excludes tracking, signal rules, evidence, web and storage",
+            "precision_recall_scope": "Ultralytics detector validation operating point; not event-level metrics or necessarily fixed-conf P/R",
+            "evaluated_images": 232
+          }
+        }
+      },
+      "wall_seconds_including_load_and_checks": 140.138341
+    }
+  ],
+  "metrics": null,
+  "limitations": [
+    "Software tests and synthetic data do not establish real model quality.",
+    "No video-pipeline FPS is derived from detector timing.",
+    "Use val for choices; test is for the final frozen comparison.",
+    "Source/hash and label syntax audits cannot prove visual annotation correctness."
+  ],
+  "inputs": {
+    "data": "data\\staging\\trafficcam-801010-v2\\data.yaml",
+    "data_sha256": "4ad4be6c3949c9250da37b9a1da0737c235eef0c9a50309af791d32c909121b5",
+    "manifest": "data\\staging\\trafficcam-801010-v2\\sources.csv",
+    "manifest_sha256": "02875bb3baaeda608a24ec59c9ec37c4ddb1ef2448ed4ad73d92f2ac6e2ef9e1"
+  },
+  "source_audit": {
+    "valid": true,
+    "errors": [],
+    "counts": {
+      "train": 1933,
+      "test": 232,
+      "val": 242
+    },
+    "limitations": [
+      "Không kiểm tra nhãn sai hoặc ảnh gần trùng; cần kiểm tra thủ công."
+    ]
+  },
+  "label_audit": {
+    "valid": true,
+    "images": 2407,
+    "boxes": 55156,
+    "target_boxes": 44460,
+    "errors": []
+  },
+  "dataset": {
+    "all_images_and_labels_sha256": "85453c2c312c04dec405c9ddc1ac1bb9cc28bba99cb42cd8e3904868767e19ce",
+    "evaluated_images": 232,
+    "ground_truth_boxes": {
+      "car": 1774,
+      "motorcycle": 2081
+    },
+    "negative_images": 0,
+    "resolved_data_sha256": "77ee892b4a8f6674a8011876aff72061afb500dd8880b24843ddc955eed456ae",
+    "binding": "absolute manifest image lists; original YAML download directives not copied"
+  },
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "cpu": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
+    "logical_cpu_count": 8,
+    "packages": {
+      "ultralytics": "8.4.215",
+      "torch": "2.15.0+cpu",
+      "torchvision": "0.29.2+cpu",
+      "numpy": "2.5.5",
+      "Pillow": "13.0.0"
+    },
+    "requested_device": "cpu",
+    "cuda_available": false,
+    "torch_cuda": null,
+    "gpu": null
+  },
+  "shared_validation_arguments": {
+    "data": "output\\Detector_Eval_Test_Viaduct_20261129\\phase2_run35v2\\20261129T151742Z-07d7f969\\audited-data.yaml",
+    "split": "test",
+    "imgsz": 640,
+    "batch": 8,
+    "conf": 0.001,
+    "iou": 0.7,
+    "device": "cpu",
+    "workers": 0,
+    "plots": false,
+    "save_json": false,
+    "save_txt": false,
+    "half": false,
+    "augment": false,
+    "rect": true,
+    "max_det": 300,
+    "single_cls": false,
+    "agnostic_nms": false,
+    "seed": 42,
+    "deterministic": true,
+    "verbose": false
+  },
+  "finished_at": "2026-11-29T15:21:52.848875+00:00"
+}

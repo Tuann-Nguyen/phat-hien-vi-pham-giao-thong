@@ -1,6 +1,6 @@
 # Tự gán nhãn dữ liệu giao thông Việt Nam
 
-> **Cập nhật 25/11/2026:** GVHD không yêu cầu sinh viên tự gán nhãn dữ liệu thủ công nữa. Tài liệu và lô 30 ảnh tại `data/annotation/vn-batch01/` được giữ lại làm hồ sơ tham khảo quy trình; đồ án sử dụng bộ dữ liệu công khai có sẵn nhãn tác giả cho giai đoạn huấn luyện và đánh giá.
+> **Cập nhật R6 (27/11/2026):** Đồ án ưu tiên hoàn thiện đề cương H02 bằng các bộ dữ liệu công khai có sẵn nhãn tác giả kèm ghi công nguồn đầy đủ, **đồng thời giữ nguyên lô 30 ảnh Việt Nam tự gán nhãn (`data/annotation/vn-batch01/`)** làm phần thực hành bổ sung tách biệt của sinh viên (không tăng thêm khối lượng gán nhãn thủ công khi chưa có bằng chứng lỗi từ `val`). Nhãn tự gán của sinh viên và nhãn tác giả được lưu tách riêng và không cộng dồn lẫn nhau. *(Ghi chú ngày 25/11/2026 trước đó chỉ phản ánh trạng thái tạm hoãn lịch sử.)*
 
 Đề cương H02 có hai bài toán khác nhau: phát hiện xe trong ảnh và xác định sự kiện từ chuỗi video. Bạn sẽ tự gán nhãn một phần ảnh để tinh chỉnh detector, đồng thời kiểm tra độc lập sự kiện trong video. Không dùng nhãn mô hình tự sinh làm đáp án kiểm thử.
 

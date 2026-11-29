@@ -1,8 +1,30 @@
 # So sánh hai detector theo đề cương H02
 
-Phục vụ PI 2.2, 3.1 và 3.2. Hai detector đã được tinh chỉnh và đối chiếu qua hai giai đoạn: **Baseline `run30` (split cũ 90,6/6,1/3,3)** và **Baseline Pha 1 `run35-801010` (split sạch 80/10/10)**, kèm chuẩn bị gói **Pha 2 `run35-v2`** (`trafficcam-801010-v2`). Tập `test` độc lập (`Viaduct`, 232 ảnh) giữ khóa kín chờ hoàn tất Pha 2.
+Phục vụ PI 2.2, 3.1 và 3.2. Hai detector (`YOLOv8n` và `YOLOv8s`) đã được tinh chỉnh và đối chiếu xuyên suốt qua **Baseline `run30`**, **Pha 1 `run35-801010`**, và **Pha 2 tối ưu `run35-v2` (`trafficcam-801010-v2`)**, hoàn tất cả đánh giá duy nhất trên tập **`test` độc lập (`Viaduct`, 232 ảnh / 3.855 hộp)** và tập **`event-test` đã khóa** ngày 29/11/2026.
 
-## Kết quả validation dùng cho Chương 3
+## Kết quả validation & test độc lập dùng cho Chương 3
+
+### Đánh giá duy nhất trên tập `test` bị khóa (`Viaduct`, 232 ảnh / 3.855 hộp · 29/11/2026)
+
+Chạy bằng `scripts/evaluate_detectors.py --split test --device cpu --per-group` sau khi đóng băng toàn bộ trọng số Pha 1 (`run35`) và Pha 2 (`run35-v2`):
+
+| Mô hình | Precision | Recall | mAP@0,50 | mAP@0,50:0,95 | `car` mAP@0,50 | `motorcycle` mAP@0,50 | CPU inference |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `YOLOv8n_run35` (Pha 1, 2 lớp) | 0,6844 | 0,4383 | 0,5091 | 0,3277 | 0,5807 | 0,4374 | 78,7 ms/ảnh |
+| `YOLOv8s_run35` (Pha 1, 2 lớp) | 0,7366 | 0,5046 | 0,5670 | 0,3695 | 0,5721 | 0,5619 | 194,6 ms/ảnh |
+| `YOLOv8n_run35-v2` (Pha 2, 4 lớp) | 0,7514 | 0,4741 | **0,5558** *(+4,67 đpt)* | 0,3486 | 0,6094 | **0,5021** *(+6,47 đpt)* | **74,4 ms/ảnh** |
+| **`YOLOv8s_run35-v2`** (Pha 2, 4 lớp) | **0,7698** | **0,5316** | **0,6126** *(+4,56 đpt)* | **0,4169** *(+4,74 đpt)* | **0,6477** | **0,5775** | 193,1 ms/ảnh |
+
+- **Kết luận khái quát hóa ngoài phân phối:** Gói Pha 2 (`4` lớp + `150` ảnh `AAU` + `AdamW` + `mixup` + `Albumentations`) cải thiện đồng loạt mọi chỉ số trên camera dưới gầm cầu vượt `Viaduct` chưa từng thấy khi huấn luyện, trong khi `YOLOv8s_run35-v2` dẫn `YOLOv8n_run35-v2` +5,68 điểm `mAP@0,50` với đánh đổi ~2,6× thời gian suy luận đơn ảnh CPU. Hồ sơ: [Pha 1 Viaduct JSON](../output/Detector_Eval_Test_Viaduct_20261129/phase1_run35/20261129T151246Z-4264a433/comparison.json) · [Pha 2 Viaduct JSON](../output/Detector_Eval_Test_Viaduct_20261129/phase2_run35v2/20261129T151742Z-07d7f969/comparison.json).
+
+### Đánh giá sự kiện độc lập trên tập khóa `data/event-test/manifest.json` (`4` clip / `825` khung / `3` nguồn · 29/11/2026)
+
+| Cấu hình (`ByteTrack`) | FPS CPU (tổng) | Vượt đỏ (TP/FP/FN -> F1) | Ngược chiều (TP/FP/FN -> F1) | Bình thường (326 khung) | Kiểm chứng trực quan ảnh snapshot |
+|---|---:|---:|---:|---:|---|
+| `YOLOv8n_run35-v2` | **6,799** (121,3s) | 1 / 0 / 0 → 1,000 | 1 / 0 / 0 → 1,000 | `0 FP` | Bắt chuẩn `OTA wrong-way #1` (`5,20s`); riêng `video6` sót xe máy xa khiến `car #5` cắt ngang khớp nhầm GT (`proxy match`). |
+| `YOLOv8s_run35-v2` | 3,268 (252,4s) | 0 / 1 / 1 → 0,000 | 1 / 1 / 0 → 0,667 | `0 FP` | Bắt chuẩn `OTA wrong-way #4` (`4,30s`, lệch `0,20s`/`0,014`); ở `video6` bắt đúng **`motorcycle #37 (0,932)`** nhưng bị ID switch `#16→#37` sau `car #9` nên cắt trễ (`0,652` lệch `0,117 > 0,10`) và mũi `car #9` chạm biên trên vùng (`1 FP`). |
+
+- **Kiểm chứng vận hành 600 giây đủ luật (`Idiap` 3.000 khung CPU):** `YOLOv8s_run35-v2` hoàn tất **`3.000/3.000` khung** (`1.293,624s` = `2,319 FPS`, RSS `544,1 MiB`), `20.480` quan sát (`0` rò rỉ lớp phụ), `0` cảnh báo `red_light` khi đèn `unknown`, và **`repeated_track_events = {}` (`0` lặp ID so với `4` ở `run30`)**. Hồ sơ: [event_test_summary.json](../output/Event_Test_Run35_v2_20261129/event_test_summary.json) · [Idiap v2 audit.json](../output/Idiap_runtime_run35_v2_s_20261129/audit.json).
 
 ### Cập nhật Pha 2 (`run35-v2` · tối ưu 4 lớp train + `AAU 150` + `RFS 3×` + `AdamW lr0=0,0004` · 29/11/2026)
 

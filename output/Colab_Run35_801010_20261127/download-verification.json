@@ -1,7 +1,7 @@
 {
   "status": "verified",
   "scope": "Downloaded baseline artifacts and aggregate/class validation; source-group validation metrics not included in comparison.json",
-  "validation_report": "D:\\ĐATN-K22\\output\\Colab_Run35_801010_20261127\\run35-801010\\detector-val\\20261127T093727Z-e14a1d85\\comparison.json",
+  "validation_report": "output\\Colab_Run35_801010_20261127\\run35-801010\\detector-val\\20261127T093727Z-e14a1d85\\comparison.json",
   "models": [
     {
       "name": "yolov8n",
