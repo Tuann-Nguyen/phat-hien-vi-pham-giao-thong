@@ -1,0 +1,536 @@
+[
+  {
+    "job": {
+      "id": "canmore-normal-60s-s",
+      "video_id": "canmore-normal-60s",
+      "source": "D:\\ĐATN-K22\\data\\event-review-v2-20261201\\canmore-normal-60s.mp4",
+      "mode": "yolo",
+      "status": "completed",
+      "progress": 1.0,
+      "info": {
+        "width": 1280,
+        "height": 720,
+        "fps": 30.0,
+        "frames": 1800
+      },
+      "processed_frames": 1800,
+      "decode_audit": {
+        "reported_frames": 1800,
+        "decoded_frames": 1800,
+        "frame_delta": 0,
+        "count_status": "matched",
+        "decoded_duration_seconds": 60.0,
+        "last_frame_timestamp_seconds": 59.96666666666667,
+        "timing_basis": "frame_index_over_declared_fps"
+      },
+      "output": "annotated.mp4",
+      "elapsed_seconds": 447.862,
+      "processing_fps": 4.019,
+      "unknown_signal_frames": {
+        "approach_signal": 15
+      },
+      "unknown_raw_signal_frames": {
+        "approach_signal": 13
+      },
+      "codec": "avc1",
+      "detected_frames": 1800,
+      "track_observations": 19439,
+      "tracks": "tracks.jsonl"
+    },
+    "events": [
+      {
+        "id": "canmore-normal-60s-s-event-000001",
+        "track_id": 8,
+        "kind": "red_light",
+        "timestamp": 18.666666666666668,
+        "class_name": "car",
+        "confidence": 0.8990364670753479,
+        "position": [
+          0.7492517232894897,
+          0.6467105150222778
+        ],
+        "zone_id": "northeast-incoming-lane",
+        "details": {
+          "anchor": "bbox_bottom_center",
+          "confidence_type": "detector_score",
+          "signal_id": "approach_signal",
+          "signal_state": "red",
+          "red_duration": 9.500000000000002
+        },
+        "image": "event-000001.jpg",
+        "clip": "event-000001.mp4",
+        "evidence_mode": "yolo",
+        "pre_roll_seconds": 1.1666666666666667,
+        "requested_post_roll_seconds": 2.0,
+        "confidence_meaning": "detector_score_not_event_probability",
+        "job_id": "canmore-normal-60s-s",
+        "review": "pending",
+        "review_note": "",
+        "video_id": "canmore-normal-60s"
+      }
+    ],
+    "source_sha256": "c0debbab07af45a1c79dfbad285628a1f8883802ec3a4895badb586baae24a0f",
+    "config_sha256": "8fbe92def868b5f81379b9847ec549b7036964d5791d0b06ca994596441bb3ef",
+    "weights_sha256": "40cde1dc8f7f1257e2c38f882e53e863cd514d549e66e9327e83da05fd91c5ee",
+    "output_frames_decoded": 1800,
+    "manifest_sha256": "5a44d30e2bf65cbdbb8ecf4f7bde96cf39b8af1f73b1995e552a79f20c07f405",
+    "human_adjudication": "pending",
+    "event_quality_metrics": null,
+    "evidence_level": "previously_unused_source_with_frozen_AI_review_draft_not_final_event_test"
+  },
+  {
+    "job": {
+      "id": "canmore-normal-60s-n",
+      "video_id": "canmore-normal-60s",
+      "source": "D:\\ĐATN-K22\\data\\event-review-v2-20261201\\canmore-normal-60s.mp4",
+      "mode": "yolo",
+      "status": "completed",
+      "progress": 1.0,
+      "info": {
+        "width": 1280,
+        "height": 720,
+        "fps": 30.0,
+        "frames": 1800
+      },
+      "processed_frames": 1800,
+      "decode_audit": {
+        "reported_frames": 1800,
+        "decoded_frames": 1800,
+        "frame_delta": 0,
+        "count_status": "matched",
+        "decoded_duration_seconds": 60.0,
+        "last_frame_timestamp_seconds": 59.96666666666667,
+        "timing_basis": "frame_index_over_declared_fps"
+      },
+      "output": "annotated.mp4",
+      "elapsed_seconds": 234.349,
+      "processing_fps": 7.681,
+      "unknown_signal_frames": {
+        "approach_signal": 15
+      },
+      "unknown_raw_signal_frames": {
+        "approach_signal": 13
+      },
+      "codec": "avc1",
+      "detected_frames": 1800,
+      "track_observations": 17202,
+      "tracks": "tracks.jsonl"
+    },
+    "events": [
+      {
+        "id": "canmore-normal-60s-n-event-000001",
+        "track_id": 5,
+        "kind": "red_light",
+        "timestamp": 19.1,
+        "class_name": "car",
+        "confidence": 0.7416509985923767,
+        "position": [
+          0.7487044334411621,
+          0.6464034914970398
+        ],
+        "zone_id": "northeast-incoming-lane",
+        "details": {
+          "anchor": "bbox_bottom_center",
+          "confidence_type": "detector_score",
+          "signal_id": "approach_signal",
+          "signal_state": "red",
+          "red_duration": 9.933333333333335
+        },
+        "image": "event-000001.jpg",
+        "clip": "event-000001.mp4",
+        "evidence_mode": "yolo",
+        "pre_roll_seconds": 1.1666666666666667,
+        "requested_post_roll_seconds": 2.0,
+        "confidence_meaning": "detector_score_not_event_probability",
+        "job_id": "canmore-normal-60s-n",
+        "review": "pending",
+        "review_note": "",
+        "video_id": "canmore-normal-60s"
+      }
+    ],
+    "source_sha256": "c0debbab07af45a1c79dfbad285628a1f8883802ec3a4895badb586baae24a0f",
+    "config_sha256": "8fbe92def868b5f81379b9847ec549b7036964d5791d0b06ca994596441bb3ef",
+    "weights_sha256": "be7f04ec0634d7096bf654cf9d11acc55187275fcb805c8ff576196ca456d09d",
+    "output_frames_decoded": 1800,
+    "manifest_sha256": "5a44d30e2bf65cbdbb8ecf4f7bde96cf39b8af1f73b1995e552a79f20c07f405",
+    "human_adjudication": "pending",
+    "event_quality_metrics": null,
+    "evidence_level": "previously_unused_source_with_frozen_AI_review_draft_not_final_event_test"
+  },
+  {
+    "job": {
+      "id": "boynton-red-s",
+      "video_id": "boynton-red",
+      "source": "D:\\ĐATN-K22\\data\\event-review-v2-20261201\\boynton-red.mp4",
+      "mode": "yolo",
+      "status": "completed",
+      "progress": 1.0,
+      "info": {
+        "width": 1280,
+        "height": 720,
+        "fps": 29.970030000612258,
+        "frames": 147
+      },
+      "processed_frames": 147,
+      "decode_audit": {
+        "reported_frames": 147,
+        "decoded_frames": 147,
+        "frame_delta": 0,
+        "count_status": "matched",
+        "decoded_duration_seconds": 4.9048999949948975,
+        "last_frame_timestamp_seconds": 4.871533328362279,
+        "timing_basis": "frame_index_over_declared_fps"
+      },
+      "output": "annotated.mp4",
+      "elapsed_seconds": 37.556,
+      "processing_fps": 3.914,
+      "unknown_signal_frames": {
+        "approach_signal": 2
+      },
+      "unknown_raw_signal_frames": {
+        "approach_signal": 0
+      },
+      "codec": "avc1",
+      "detected_frames": 147,
+      "track_observations": 1364,
+      "tracks": "tracks.jsonl"
+    },
+    "events": [
+      {
+        "id": "boynton-red-s-event-000001",
+        "track_id": 12,
+        "kind": "red_light",
+        "timestamp": 1.234566665406879,
+        "class_name": "car",
+        "confidence": 0.8720616698265076,
+        "position": [
+          0.5280591398477554,
+          0.6321554780006409
+        ],
+        "zone_id": "near-through-approach",
+        "details": {
+          "anchor": "bbox_bottom_center",
+          "confidence_type": "detector_score",
+          "signal_id": "approach_signal",
+          "signal_state": "red",
+          "red_duration": 1.1678333321416423
+        },
+        "image": "event-000001.jpg",
+        "clip": "event-000001.mp4",
+        "evidence_mode": "yolo",
+        "pre_roll_seconds": 1.1678333321416423,
+        "requested_post_roll_seconds": 2.0,
+        "confidence_meaning": "detector_score_not_event_probability",
+        "job_id": "boynton-red-s",
+        "review": "pending",
+        "review_note": "",
+        "video_id": "boynton-red"
+      }
+    ],
+    "source_sha256": "9fc640182bd6a61e6c1643eaebf933c63132550fccf2acc0b489e99b9c05c677",
+    "config_sha256": "b60a7a6a2123a89d001e9e963346a01aa701ad26ff093599cef8dd92790e3da1",
+    "weights_sha256": "40cde1dc8f7f1257e2c38f882e53e863cd514d549e66e9327e83da05fd91c5ee",
+    "output_frames_decoded": 147,
+    "manifest_sha256": "5a44d30e2bf65cbdbb8ecf4f7bde96cf39b8af1f73b1995e552a79f20c07f405",
+    "human_adjudication": "pending",
+    "event_quality_metrics": null,
+    "evidence_level": "previously_unused_source_with_frozen_AI_review_draft_not_final_event_test"
+  },
+  {
+    "job": {
+      "id": "boynton-red-n",
+      "video_id": "boynton-red",
+      "source": "D:\\ĐATN-K22\\data\\event-review-v2-20261201\\boynton-red.mp4",
+      "mode": "yolo",
+      "status": "completed",
+      "progress": 1.0,
+      "info": {
+        "width": 1280,
+        "height": 720,
+        "fps": 29.970030000612258,
+        "frames": 147
+      },
+      "processed_frames": 147,
+      "decode_audit": {
+        "reported_frames": 147,
+        "decoded_frames": 147,
+        "frame_delta": 0,
+        "count_status": "matched",
+        "decoded_duration_seconds": 4.9048999949948975,
+        "last_frame_timestamp_seconds": 4.871533328362279,
+        "timing_basis": "frame_index_over_declared_fps"
+      },
+      "output": "annotated.mp4",
+      "elapsed_seconds": 21.427,
+      "processing_fps": 6.861,
+      "unknown_signal_frames": {
+        "approach_signal": 2
+      },
+      "unknown_raw_signal_frames": {
+        "approach_signal": 0
+      },
+      "codec": "avc1",
+      "detected_frames": 147,
+      "track_observations": 1022,
+      "tracks": "tracks.jsonl"
+    },
+    "events": [
+      {
+        "id": "boynton-red-n-event-000001",
+        "track_id": 10,
+        "kind": "red_light",
+        "timestamp": 1.234566665406879,
+        "class_name": "car",
+        "confidence": 0.8907022476196289,
+        "position": [
+          0.526860699057579,
+          0.6386030316352844
+        ],
+        "zone_id": "near-through-approach",
+        "details": {
+          "anchor": "bbox_bottom_center",
+          "confidence_type": "detector_score",
+          "signal_id": "approach_signal",
+          "signal_state": "red",
+          "red_duration": 1.1678333321416423
+        },
+        "image": "event-000001.jpg",
+        "clip": "event-000001.mp4",
+        "evidence_mode": "yolo",
+        "pre_roll_seconds": 1.1678333321416423,
+        "requested_post_roll_seconds": 2.0,
+        "confidence_meaning": "detector_score_not_event_probability",
+        "job_id": "boynton-red-n",
+        "review": "pending",
+        "review_note": "",
+        "video_id": "boynton-red"
+      }
+    ],
+    "source_sha256": "9fc640182bd6a61e6c1643eaebf933c63132550fccf2acc0b489e99b9c05c677",
+    "config_sha256": "b60a7a6a2123a89d001e9e963346a01aa701ad26ff093599cef8dd92790e3da1",
+    "weights_sha256": "be7f04ec0634d7096bf654cf9d11acc55187275fcb805c8ff576196ca456d09d",
+    "output_frames_decoded": 147,
+    "manifest_sha256": "5a44d30e2bf65cbdbb8ecf4f7bde96cf39b8af1f73b1995e552a79f20c07f405",
+    "human_adjudication": "pending",
+    "event_quality_metrics": null,
+    "evidence_level": "previously_unused_source_with_frozen_AI_review_draft_not_final_event_test"
+  },
+  {
+    "job": {
+      "id": "aurora-red-0010-s",
+      "video_id": "aurora-red-0010",
+      "source": "D:\\ĐATN-K22\\data\\event-review-v2-20261201\\aurora-red-0010.mp4",
+      "mode": "yolo",
+      "status": "completed",
+      "progress": 1.0,
+      "info": {
+        "width": 720,
+        "height": 480,
+        "fps": 30.0,
+        "frames": 330
+      },
+      "processed_frames": 330,
+      "decode_audit": {
+        "reported_frames": 330,
+        "decoded_frames": 330,
+        "frame_delta": 0,
+        "count_status": "matched",
+        "decoded_duration_seconds": 11.0,
+        "last_frame_timestamp_seconds": 10.966666666666667,
+        "timing_basis": "frame_index_over_declared_fps"
+      },
+      "output": "annotated.mp4",
+      "elapsed_seconds": 88.773,
+      "processing_fps": 3.717,
+      "unknown_signal_frames": {
+        "approach_signal": 329
+      },
+      "unknown_raw_signal_frames": {
+        "approach_signal": 326
+      },
+      "codec": "avc1",
+      "detected_frames": 330,
+      "track_observations": 2183,
+      "tracks": "tracks.jsonl"
+    },
+    "events": [],
+    "source_sha256": "6ef8259c6d531e9d2b966816e796a0e0462e4d4765363ec7978e7a7fa61ca7fc",
+    "config_sha256": "9875d711f3b19cd5129355653d5d81ecebc38422898309b93100e4533e580e83",
+    "weights_sha256": "40cde1dc8f7f1257e2c38f882e53e863cd514d549e66e9327e83da05fd91c5ee",
+    "output_frames_decoded": 330,
+    "manifest_sha256": "5a44d30e2bf65cbdbb8ecf4f7bde96cf39b8af1f73b1995e552a79f20c07f405",
+    "human_adjudication": "pending",
+    "event_quality_metrics": null,
+    "evidence_level": "previously_unused_source_with_frozen_AI_review_draft_not_final_event_test"
+  },
+  {
+    "job": {
+      "id": "aurora-red-0010-n",
+      "video_id": "aurora-red-0010",
+      "source": "D:\\ĐATN-K22\\data\\event-review-v2-20261201\\aurora-red-0010.mp4",
+      "mode": "yolo",
+      "status": "completed",
+      "progress": 1.0,
+      "info": {
+        "width": 720,
+        "height": 480,
+        "fps": 30.0,
+        "frames": 330
+      },
+      "processed_frames": 330,
+      "decode_audit": {
+        "reported_frames": 330,
+        "decoded_frames": 330,
+        "frame_delta": 0,
+        "count_status": "matched",
+        "decoded_duration_seconds": 11.0,
+        "last_frame_timestamp_seconds": 10.966666666666667,
+        "timing_basis": "frame_index_over_declared_fps"
+      },
+      "output": "annotated.mp4",
+      "elapsed_seconds": 44.998,
+      "processing_fps": 7.334,
+      "unknown_signal_frames": {
+        "approach_signal": 329
+      },
+      "unknown_raw_signal_frames": {
+        "approach_signal": 326
+      },
+      "codec": "avc1",
+      "detected_frames": 330,
+      "track_observations": 2687,
+      "tracks": "tracks.jsonl"
+    },
+    "events": [],
+    "source_sha256": "6ef8259c6d531e9d2b966816e796a0e0462e4d4765363ec7978e7a7fa61ca7fc",
+    "config_sha256": "9875d711f3b19cd5129355653d5d81ecebc38422898309b93100e4533e580e83",
+    "weights_sha256": "be7f04ec0634d7096bf654cf9d11acc55187275fcb805c8ff576196ca456d09d",
+    "output_frames_decoded": 330,
+    "manifest_sha256": "5a44d30e2bf65cbdbb8ecf4f7bde96cf39b8af1f73b1995e552a79f20c07f405",
+    "human_adjudication": "pending",
+    "event_quality_metrics": null,
+    "evidence_level": "previously_unused_source_with_frozen_AI_review_draft_not_final_event_test"
+  },
+  {
+    "job": {
+      "id": "ninghai-wrong-s",
+      "video_id": "ninghai-wrong",
+      "source": "D:\\ĐATN-K22\\data\\event-review-v2-20261201\\ninghai-wrong.mp4",
+      "mode": "yolo",
+      "status": "completed",
+      "progress": 1.0,
+      "info": {
+        "width": 1280,
+        "height": 720,
+        "fps": 29.97002997002997,
+        "frames": 141
+      },
+      "processed_frames": 141,
+      "decode_audit": {
+        "reported_frames": 141,
+        "decoded_frames": 141,
+        "frame_delta": 0,
+        "count_status": "matched",
+        "decoded_duration_seconds": 4.7047,
+        "last_frame_timestamp_seconds": 4.671333333333333,
+        "timing_basis": "frame_index_over_declared_fps"
+      },
+      "output": "annotated.mp4",
+      "elapsed_seconds": 36.211,
+      "processing_fps": 3.894,
+      "unknown_signal_frames": {},
+      "unknown_raw_signal_frames": {},
+      "codec": "avc1",
+      "detected_frames": 141,
+      "track_observations": 290,
+      "tracks": "tracks.jsonl"
+    },
+    "events": [
+      {
+        "id": "ninghai-wrong-s-event-000001",
+        "track_id": 1,
+        "kind": "wrong_way",
+        "timestamp": 2.0020000000000002,
+        "class_name": "car",
+        "confidence": 0.8558785915374756,
+        "position": [
+          0.552289605140686,
+          0.5948079228401184
+        ],
+        "zone_id": "away-carriageway",
+        "details": {
+          "anchor": "bbox_bottom_center",
+          "confidence_type": "detector_score",
+          "duration": 0.6006000000000002,
+          "displacement": 0.06984949783277158,
+          "allowed_direction": [
+            0.24253562503633297,
+            -0.9701425001453319
+          ]
+        },
+        "image": "event-000001.jpg",
+        "clip": "event-000001.mp4",
+        "evidence_mode": "yolo",
+        "pre_roll_seconds": 1.1678333333333333,
+        "requested_post_roll_seconds": 2.0,
+        "confidence_meaning": "detector_score_not_event_probability",
+        "job_id": "ninghai-wrong-s",
+        "review": "pending",
+        "review_note": "",
+        "video_id": "ninghai-wrong"
+      }
+    ],
+    "source_sha256": "94a79e3696762441817b5ae66851672340c35e98ed6a1c8bedf041ef9f20ace4",
+    "config_sha256": "d7e095757348f49d4bee806bf8a90b09c3374e32f0dc82c00cd9624dc4c50473",
+    "weights_sha256": "40cde1dc8f7f1257e2c38f882e53e863cd514d549e66e9327e83da05fd91c5ee",
+    "output_frames_decoded": 141,
+    "manifest_sha256": "5a44d30e2bf65cbdbb8ecf4f7bde96cf39b8af1f73b1995e552a79f20c07f405",
+    "human_adjudication": "pending",
+    "event_quality_metrics": null,
+    "evidence_level": "previously_unused_source_with_frozen_AI_review_draft_not_final_event_test"
+  },
+  {
+    "job": {
+      "id": "ninghai-wrong-n",
+      "video_id": "ninghai-wrong",
+      "source": "D:\\ĐATN-K22\\data\\event-review-v2-20261201\\ninghai-wrong.mp4",
+      "mode": "yolo",
+      "status": "completed",
+      "progress": 1.0,
+      "info": {
+        "width": 1280,
+        "height": 720,
+        "fps": 29.97002997002997,
+        "frames": 141
+      },
+      "processed_frames": 141,
+      "decode_audit": {
+        "reported_frames": 141,
+        "decoded_frames": 141,
+        "frame_delta": 0,
+        "count_status": "matched",
+        "decoded_duration_seconds": 4.7047,
+        "last_frame_timestamp_seconds": 4.671333333333333,
+        "timing_basis": "frame_index_over_declared_fps"
+      },
+      "output": "annotated.mp4",
+      "elapsed_seconds": 17.345,
+      "processing_fps": 8.129,
+      "unknown_signal_frames": {},
+      "unknown_raw_signal_frames": {},
+      "codec": "avc1",
+      "detected_frames": 141,
+      "track_observations": 277,
+      "tracks": "tracks.jsonl"
+    },
+    "events": [],
+    "source_sha256": "94a79e3696762441817b5ae66851672340c35e98ed6a1c8bedf041ef9f20ace4",
+    "config_sha256": "d7e095757348f49d4bee806bf8a90b09c3374e32f0dc82c00cd9624dc4c50473",
+    "weights_sha256": "be7f04ec0634d7096bf654cf9d11acc55187275fcb805c8ff576196ca456d09d",
+    "output_frames_decoded": 141,
+    "manifest_sha256": "5a44d30e2bf65cbdbb8ecf4f7bde96cf39b8af1f73b1995e552a79f20c07f405",
+    "human_adjudication": "pending",
+    "event_quality_metrics": null,
+    "evidence_level": "previously_unused_source_with_frozen_AI_review_draft_not_final_event_test"
+  }
+]

@@ -137,5 +137,27 @@ class EventEvaluationTests(unittest.TestCase):
             self.assertEqual(accepted.returncode,0,accepted.stderr)
             self.assertEqual(json.loads(accepted.stdout)["evidence_mode"],"synthetic")
 
+    def test_cli_flags_disputed_adjudication_sidecar(self):
+        with tempfile.TemporaryDirectory() as directory:
+            folder=Path(directory)
+            (folder/"pred.json").write_text(json.dumps([event(kind="wrong_way")]),encoding="utf-8")
+            (folder/"gt.json").write_text(json.dumps([event(kind="wrong_way")]),encoding="utf-8")
+            (folder/"sidecar.json").write_text(json.dumps({
+                "video_id":"source-1",
+                "status":"disputed_do_not_present_as_verified_wrong_way",
+                "affected_claims":"wrong_way F1 withdrawn",
+            }),encoding="utf-8")
+            script=Path(__file__).resolve().parents[1]/"scripts"/"evaluate_events.py"
+            proc=subprocess.run(
+                [sys.executable,str(script),"--pred",str(folder/"pred.json"),
+                 "--gt",str(folder/"gt.json"),"--adjudication",str(folder/"sidecar.json")],
+                check=True,capture_output=True,encoding="utf-8",
+                env={**os.environ,"PYTHONIOENCODING":"utf-8"},
+            )
+            payload=json.loads(proc.stdout)
+            self.assertTrue(payload["official_metrics_withdrawn"])
+            self.assertEqual(payload["disputed_videos"][0]["video_id"],"source-1")
+            self.assertTrue(payload["adjudication_warnings"])
+
 
 if __name__=="__main__": unittest.main()

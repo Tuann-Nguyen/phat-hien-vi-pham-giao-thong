@@ -1,0 +1,29 @@
+{
+  "video_id": "ninghai-wrong",
+  "source": {
+    "video_id": "ninghai-wrong",
+    "filename": "ninghai-wrong.mp4",
+    "prepared_sha256": "94a79e3696762441817b5ae66851672340c35e98ed6a1c8bedf041ef9f20ace4",
+    "size": 795076,
+    "source_sha256": "cb019121ea2d9cae3553d2a796a7d3dfc5d19ac4db3a1d41b37ba8b56e61a451",
+    "source_url": "https://www.newsflare.com/video/163010/",
+    "frame_interval": [155, 296],
+    "source_time_offset_seconds": 5.1718
+  },
+  "reviewed_full_video": true,
+  "position_convention": "normalized_bottom_center",
+  "duration_seconds": 4.7047,
+  "annotator": "Nguyễn Đắc Tuấn (sinh viên H02; xác nhận qua /annotate.html & lưới tọa độ gốc ngày 07/12/2026)",
+  "human_adjudication": "verified",
+  "review_notes": "Xem toàn bộ 141 khung (4,705s @ 29,97 FPS): xe SUV trắng sát dải phân cách chạy tiến về phía camera trên phần đường đi xa, đối đầu với xe con trắng và xe tải chạy đúng chiều.",
+  "events": [
+    {
+      "video_id": "ninghai-wrong",
+      "kind": "wrong_way",
+      "timestamp": 1.401,
+      "position": [0.567, 0.522],
+      "certainty": "verified",
+      "note": "Xe SUV trắng đi tiến ngược chiều lưu thông trên phần đường đi xa sát dải phân cách (mốc đối chiếu khung 42/141, 1,401s, đáy giữa [0,567; 0,522])."
+    }
+  ]
+}

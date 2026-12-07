@@ -1,0 +1,92 @@
+[
+  {
+    "job": {
+      "id": "canmore-stopcurb-v2-s",
+      "video_id": "canmore-normal-60s",
+      "source": "D:\\ĐATN-K22\\data\\event-review-v2-20261201\\canmore-normal-60s.mp4",
+      "mode": "yolo",
+      "status": "completed",
+      "progress": 1.0,
+      "info": {
+        "width": 1280,
+        "height": 720,
+        "fps": 30.0,
+        "frames": 1800
+      },
+      "processed_frames": 1800,
+      "decode_audit": {
+        "reported_frames": 1800,
+        "decoded_frames": 1800,
+        "frame_delta": 0,
+        "count_status": "matched",
+        "decoded_duration_seconds": 60.0,
+        "last_frame_timestamp_seconds": 59.96666666666667,
+        "timing_basis": "frame_index_over_declared_fps"
+      },
+      "output": "annotated.mp4",
+      "elapsed_seconds": 455.03,
+      "processing_fps": 3.956,
+      "unknown_signal_frames": {
+        "approach_signal": 15
+      },
+      "unknown_raw_signal_frames": {
+        "approach_signal": 13
+      },
+      "codec": "h264-transcoded",
+      "detected_frames": 1800,
+      "track_observations": 19439,
+      "tracks": "tracks.jsonl"
+    },
+    "events": [],
+    "source_sha256": "c0debbab07af45a1c79dfbad285628a1f8883802ec3a4895badb586baae24a0f",
+    "config_sha256": "247804940ac6ea6b75da88044951d1f01762ae2d4694b030b2a1bdd5de87313b",
+    "weights_sha256": "40cde1dc8f7f1257e2c38f882e53e863cd514d549e66e9327e83da05fd91c5ee",
+    "output_frames_decoded": 1800,
+    "reason": "Curb-aligned stop_line sensitivity test following frozen v1 stationary-shadow FP at 18.667s/19.100s; threshold/engine/model unchanged."
+  },
+  {
+    "job": {
+      "id": "canmore-stopcurb-v2-n",
+      "video_id": "canmore-normal-60s",
+      "source": "D:\\ĐATN-K22\\data\\event-review-v2-20261201\\canmore-normal-60s.mp4",
+      "mode": "yolo",
+      "status": "completed",
+      "progress": 1.0,
+      "info": {
+        "width": 1280,
+        "height": 720,
+        "fps": 30.0,
+        "frames": 1800
+      },
+      "processed_frames": 1800,
+      "decode_audit": {
+        "reported_frames": 1800,
+        "decoded_frames": 1800,
+        "frame_delta": 0,
+        "count_status": "matched",
+        "decoded_duration_seconds": 60.0,
+        "last_frame_timestamp_seconds": 59.96666666666667,
+        "timing_basis": "frame_index_over_declared_fps"
+      },
+      "output": "annotated.mp4",
+      "elapsed_seconds": 262.079,
+      "processing_fps": 6.868,
+      "unknown_signal_frames": {
+        "approach_signal": 15
+      },
+      "unknown_raw_signal_frames": {
+        "approach_signal": 13
+      },
+      "codec": "h264-transcoded",
+      "detected_frames": 1800,
+      "track_observations": 17202,
+      "tracks": "tracks.jsonl"
+    },
+    "events": [],
+    "source_sha256": "c0debbab07af45a1c79dfbad285628a1f8883802ec3a4895badb586baae24a0f",
+    "config_sha256": "247804940ac6ea6b75da88044951d1f01762ae2d4694b030b2a1bdd5de87313b",
+    "weights_sha256": "be7f04ec0634d7096bf654cf9d11acc55187275fcb805c8ff576196ca456d09d",
+    "output_frames_decoded": 1800,
+    "reason": "Curb-aligned stop_line sensitivity test following frozen v1 stationary-shadow FP at 18.667s/19.100s; threshold/engine/model unchanged."
+  }
+]

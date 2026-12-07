@@ -1,17 +1,390 @@
 <!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Traffic Lab · Đồ án H02</title><link rel="stylesheet" href="/styles.css"></head>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Traffic Lab · Hệ thống phát hiện vi phạm giao thông H02</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
 <body>
-<header><a class="brand" href="/">◈ <span>TRAFFIC <b>LAB</b></span></a><span class="tag">H02 · HỆ THỐNG AI VÀ ỨNG DỤNG</span><span id="connection" class="connection">Đang kết nối…</span></header>
-<main>
-<section class="intro"><div><div class="eyebrow">NGUYỄN ĐẮC TUẤN · DTC235200800</div><h1>Quan sát chuyển động.<br>Kiểm chứng từng sự kiện.</h1><p>Phát hiện nghi vượt đèn đỏ và đi ngược chiều từ video ghi sẵn.<br>Mỗi kết quả đều có minh chứng để bạn xem lại.</p></div><div class="intro-side"><span class="big-number">02</span><span>LOẠI SỰ KIỆN<br>CAMERA CỐ ĐỊNH · BAN NGÀY</span></div></section>
-<div id="message" role="status" hidden></div>
-<p><a class="secondary small" href="/annotate.html">Gán nhãn sự kiện video độc lập ↗</a></p><nav><button class="tab active" data-page="workspace">01 / Phân tích video</button><button class="tab" data-page="results">02 / Kết quả & minh chứng</button><button class="tab" data-page="learn">03 / Hiểu đồ án</button></nav>
-<section id="workspace" class="page">
-<div class="workspace-grid"><aside class="panel controls"><div class="section-kicker">NGUỒN DỮ LIỆU</div><h2>Bắt đầu một lần xử lý</h2><label class="upload" for="video-file"><span>↥</span><strong>Chọn video trên máy</strong><small>MP4, AVI, MOV, MKV · tối đa 500 MB</small></label><input id="video-file" type="file" accept="video/*" hidden><p id="video-meta" class="muted">Chưa chọn video.</p><label>Mô hình<select id="model"><option value="yolov8n.pt">YOLOv8n · mô hình nhẹ</option></select></label><button id="start" class="primary" disabled>Phân tích video →</button><div class="divider"></div><h3>Video giao thông thật</h3><p class="muted">Clip công khai đã được chuẩn bị và cấu hình theo góc camera. Chạy YOLO thực, không dùng quỹ đạo mô phỏng.</p><label>Video thử nghiệm<select id="pilot-select"></select></label><button id="real-pilot" class="primary" disabled>Chạy video thật →</button><a id="pilot-source" class="secondary small" target="_blank" rel="noopener" hidden>Xem video gốc đã chuẩn hóa ↗</a><div class="divider"></div><h3>Chưa có video?</h3><p class="muted">Thử luồng xử lý bằng cảnh mô phỏng và quỹ đạo cho trước. Đây không phải kết quả nhận diện AI.</p><button id="demo" class="secondary">Chạy minh họa mô phỏng</button><div id="job-status" class="job-state" hidden><strong id="status-label"></strong><progress id="progress" max="1" value="0"></progress><p id="status-detail"></p></div></aside>
-<section class="panel calibration"><div class="section-heading"><div><div class="section-kicker">CẤU HÌNH THEO GÓC CAMERA</div><h2>Vùng đường, vạch dừng và đèn</h2></div><button id="save-config" class="secondary small">Lưu cấu hình</button></div><p id="calibration-notice" class="muted">Cấu hình mẫu minh họa xe đi từ trái sang phải. Hiệu chỉnh theo video trước khi chạy.</p><div class="canvas-wrap"><canvas id="scene" width="960" height="540"></canvas><div id="canvas-empty">Tải video để xem khung hình đầu tiên<br><small>Hoặc chỉnh tọa độ trong cấu hình bên dưới</small></div></div>
-<div class="draw-tools"><label>Vùng<select id="zone-select"></select></label><label>Đèn<select id="signal-select"></select></label><button data-draw="polygon">Vẽ vùng đường</button><button data-draw="line">Vẽ vạch dừng</button><button data-draw="direction">Vẽ hướng hợp lệ</button><button data-draw="roi">Vẽ vùng đèn</button></div><figure id="signal-detail" hidden><canvas id="signal-crop" aria-label="Ảnh phóng vùng đèn đã chọn"></canvas><figcaption id="signal-caption"></figcaption></figure><p id="draw-hint" class="muted">Vùng đường: bấm các đỉnh, bấm đúp để kết thúc. Các công cụ khác: bấm hai điểm.</p><details><summary>Chỉnh cấu hình JSON · thêm vùng hoặc đèn</summary><textarea id="config" spellcheck="false" rows="14" aria-label="Cấu hình camera JSON"></textarea><button id="apply-config" class="secondary small">Áp dụng JSON lên hình</button></details></section></div>
-</section>
-<section id="results" class="page" hidden><div class="section-heading"><div><div class="section-kicker">NHẬT KÝ THỰC NGHIỆM</div><h2>Kết quả cần được xem lại</h2></div><a id="pred-json" class="secondary" hidden>Xuất dự đoán JSON ↗</a><a id="csv" class="secondary" href="/api/export.csv">Xuất CSV ↗</a></div><div class="result-select"><label>Lần xử lý<select id="job-select"></select></label><label>Loại sự kiện<select id="kind-filter"><option value="">Tất cả</option><option value="red_light">Nghi vượt đèn đỏ</option><option value="wrong_way">Nghi đi ngược chiều</option></select></label><label>Trạng thái<select id="review-filter"><option value="">Tất cả</option><option value="pending">Chờ xem lại</option><option value="confirmed">Đã xác nhận</option><option value="rejected">Đã bác bỏ</option></select></label></div><div id="result-notice" class="notice"></div><div id="metrics" class="metrics"></div><div class="results-grid"><div><div id="events" class="event-list"></div></div><aside class="panel evidence"><h3>Video đã xử lý</h3><video id="result-video" controls preload="metadata"></video><p class="muted">Nếu trình duyệt không hỗ trợ codec, tải MP4 để xem bằng trình phát trên máy.</p><a id="download-video" class="secondary small" hidden>Tải video đã xử lý ↗</a><div id="evidence-detail"></div></aside></div></section>
-<section id="learn" class="page" hidden><div class="section-kicker">AGENT HƯỚNG DẪN ĐỒ ÁN</div><h2>Từ khung hình đến một sự kiện</h2><div class="learning-grid"><article class="panel"><span class="step">01</span><h3>Phát hiện phương tiện</h3><p>YOLO trả về khung bao, loại xe và điểm tin cậy trên từng khung hình. Nó chưa kết luận được xe vi phạm.</p></article><article class="panel"><span class="step">02</span><h3>Theo dõi chuyển động</h3><p>ByteTrack nối các lần phát hiện thành quỹ đạo có ID. Mất ID có thể làm bỏ sót hoặc ghi lặp sự kiện.</p></article><article class="panel"><span class="step">03</span><h3>Áp dụng quy tắc</h3><p>Đèn đúng hướng đã đỏ và xe cắt vạch đúng chiều? Quỹ đạo có ngược hướng vùng đường đủ lâu? Thời gian lấy từ video nguồn.</p></article><article class="panel"><span class="step">04</span><h3>Kiểm chứng kết quả</h3><p>Xem ảnh và clip, đối chiếu nhãn. Đo Precision, Recall, F1 theo sự kiện; mAP cho phát hiện xe là chỉ số khác.</p></article></div><div class="panel reading"><h3>Lộ trình học và vai trò agent</h3><p>Trong workspace: <code>docs/STUDY_GUIDE.md</code> hướng dẫn học; <code>docs/OUTLINE_TRACEABILITY.md</code> ánh xạ PI; <code>docs/QUALITY_REPORT.md</code> ghi kiểm thử; <code>docs/DATASETS.md</code> hướng dẫn dữ liệu.</p><p>Chế độ mô phỏng kiểm tra đường đi của dữ liệu và quy tắc. Chỉ kết quả trên video thực được gán nhãn độc lập mới dùng đánh giá chất lượng mô hình.</p></div></section>
-<footer><span>ĐỒ ÁN TỐT NGHIỆP · CN CNTTK22A</span><span>GVHD: ThS. Nguyễn Văn Việt</span></footer>
-</main><script src="/app.js" defer></script></body></html>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">◈</span>
+        <span class="brand-text">TRAFFIC <strong>LAB</strong></span>
+      </a>
+      <span class="topbar-tag">H02 · PHÁT HIỆN VI PHẠM GIAO THÔNG</span>
+      <div class="topbar-actions">
+        <a class="nav-pill" href="/annotate.html">Gán nhãn độc lập ↗</a>
+        <span id="connection" class="connection">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="connection-label">Đang kết nối…</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">ĐỒ ÁN H02 · NGUYỄN ĐẮC TUẤN · DTC235200800</span>
+        <h1>Quan sát song song · Kiểm chứng từng vi phạm</h1>
+      </div>
+      <div class="hero-stats">
+        <span class="hero-chip"><strong>02</strong> Vượt đèn đỏ &amp; Ngược chiều</span>
+        <span class="hero-chip accent"><strong>1:1</strong> Video gốc &amp; Nhận diện AI</span>
+      </div>
+    </section>
+
+    <div id="message" class="toast" role="status" hidden></div>
+
+    <nav class="tabs" aria-label="Điều hướng chính">
+      <button class="tab active" data-page="workspace">01 / Phân tích &amp; So sánh song song</button>
+      <button class="tab" data-page="results">02 / Kết quả &amp; Minh chứng <span id="tab-event-count" class="tab-badge" hidden>0</span></button>
+      <button class="tab" data-page="learn">03 / Quy trình kỹ thuật</button>
+    </nav>
+
+    <!-- PAGE 1: WORKSPACE & LIVE DUAL COMPARISON -->
+    <section id="workspace" class="page">
+      <div class="workspace-grid">
+        <aside class="panel controls">
+          <div class="card-block">
+            <div class="section-kicker">NGUỒN VIDEO</div>
+            <h2>Tải lên &amp; Phân tích</h2>
+
+            <label id="upload-dropzone" class="upload" for="video-file">
+              <span class="upload-icon" aria-hidden="true">↥</span>
+              <strong>Chọn hoặc kéo thả video</strong>
+              <small>MP4, AVI, MOV, MKV · tối đa 500 MB</small>
+            </label>
+            <input id="video-file" type="file" accept="video/*" hidden>
+            <p id="video-meta" class="meta-pill muted">Chưa chọn video.</p>
+
+            <label class="field-label">
+              <span>Mô hình nhận diện</span>
+              <select id="model">
+                <option value="yolov8n.pt">YOLOv8n · mô hình nhẹ</option>
+              </select>
+            </label>
+
+            <button id="start" class="primary full-btn" disabled>Phân tích &amp; Phát song song →</button>
+
+            <div id="job-status" class="job-state" hidden>
+              <div class="job-state-head">
+                <strong id="status-label">Đang chờ xử lý</strong>
+                <span id="status-percent" class="mono">0%</span>
+              </div>
+              <progress id="progress" max="1" value="0"></progress>
+              <p id="status-detail" class="muted"></p>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="card-block">
+            <div class="section-kicker">THỬ NGHIỆM NHANH</div>
+            <h3>Video giao thông thật</h3>
+            <p class="muted">Clip công khai đã chuẩn hóa và gắn cấu hình góc camera để kiểm tra YOLO thực.</p>
+            <label class="field-label">
+              <span>Chọn video thử nghiệm</span>
+              <select id="pilot-select"></select>
+            </label>
+            <div class="btn-stack">
+              <button id="real-pilot" class="primary full-btn" disabled>Chạy video thật →</button>
+              <a id="pilot-source" class="secondary small full-btn" target="_blank" rel="noopener" hidden>Mở video gốc riêng ↗</a>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="card-block">
+            <h3>Minh họa mô phỏng</h3>
+            <p class="muted">Dùng quỹ đạo cho trước để kiểm thử luồng phát hiện vi phạm (không phải kết quả AI thực).</p>
+            <button id="demo" class="secondary full-btn">Chạy minh họa mô phỏng</button>
+          </div>
+        </aside>
+
+        <div class="workspace-main">
+          <!-- SIDE-BY-SIDE DUAL SYNCHRONIZED VIDEO STAGE -->
+          <section id="ws-compare-card" class="panel compare-stage">
+            <div class="section-heading">
+              <div>
+                <div class="section-kicker">ĐỐI CHIẾU TRỰC QUAN ĐỒNG BỘ</div>
+                <h2>Video gốc &amp; Video nhận diện vi phạm</h2>
+              </div>
+              <div class="stage-badges">
+                <span id="ws-sync-badge" class="pill pill-muted">Chờ video</span>
+                <button id="ws-open-results" class="secondary small" type="button" hidden>Mở duyệt chi tiết (02) →</button>
+              </div>
+            </div>
+
+            <div class="dual-video-grid">
+              <article class="video-pane">
+                <header class="pane-head">
+                  <span class="pane-dot src" aria-hidden="true"></span>
+                  <strong>Video gốc</strong>
+                  <span id="ws-src-meta" class="pane-meta">Chưa có nguồn</span>
+                </header>
+                <div class="video-frame">
+                  <video id="ws-src-video" controls muted playsinline preload="metadata"></video>
+                  <div id="ws-src-empty" class="video-placeholder">
+                    <span class="placeholder-icon" aria-hidden="true">🎞</span>
+                    <strong>Chưa tải video gốc</strong>
+                    <small>Tải video ở cột trái để phát đồng thời tại đây</small>
+                  </div>
+                </div>
+              </article>
+
+              <article class="video-pane">
+                <header class="pane-head">
+                  <span class="pane-dot out" aria-hidden="true"></span>
+                  <strong>Video nhận diện vi phạm</strong>
+                  <span id="ws-out-meta" class="pane-meta">Chưa xử lý</span>
+                </header>
+                <div class="video-frame">
+                  <video id="ws-out-video" controls muted playsinline preload="metadata"></video>
+                  <div id="ws-out-empty" class="video-placeholder">
+                    <span class="placeholder-icon" aria-hidden="true">🎯</span>
+                    <strong id="ws-out-title">Sẵn sàng nhận diện AI</strong>
+                    <small id="ws-out-hint">Bấm "Phân tích &amp; Phát song song" để xem khung bao, vạch dừng và cảnh báo vi phạm chạy cùng lúc</small>
+                    <div id="ws-out-progress-wrap" class="live-scan" hidden>
+                      <div class="scan-bar"><div id="ws-out-scan-fill" class="scan-fill"></div></div>
+                      <span id="ws-out-scan-text" class="mono">0%</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="sync-transport" aria-label="Điều khiển phát đồng bộ hai video">
+              <button id="ws-play" class="primary small sync-play-btn" type="button" disabled>▶ Phát đồng bộ</button>
+              <div class="seek-group">
+                <input id="ws-seek" type="range" min="0" max="100" step="0.05" value="0" disabled aria-label="Tua đồng thời hai video">
+                <span id="ws-time" class="mono time-readout">00:00.0 / 00:00.0</span>
+              </div>
+              <div class="transport-options">
+                <label class="inline-select">
+                  <span>Tốc độ</span>
+                  <select id="ws-rate" disabled>
+                    <option value="0.5">0.5×</option>
+                    <option value="1" selected>1.0×</option>
+                    <option value="1.5">1.5×</option>
+                    <option value="2">2.0×</option>
+                  </select>
+                </label>
+                <button id="ws-sync" class="secondary small" type="button" disabled title="Kéo video nhận diện về đúng khung thời gian video gốc">Đồng bộ lại</button>
+                <button id="ws-loop" class="secondary small toggle-btn active" type="button" aria-pressed="true" title="Tự phát lặp lại">Lặp</button>
+                <span id="ws-drift" class="drift-pill mono" title="Độ lệch thời gian giữa hai khung hình">±0.00s</span>
+              </div>
+            </div>
+
+            <div id="ws-events-strip" class="timeline-events" hidden></div>
+          </section>
+
+          <!-- CAMERA CALIBRATION SECTION -->
+          <section class="panel calibration">
+            <div class="section-heading">
+              <div>
+                <div class="section-kicker">CẤU HÌNH THEO GÓC CAMERA</div>
+                <h2>Vùng đường, vạch dừng và đèn tín hiệu</h2>
+              </div>
+              <button id="save-config" class="secondary small">Lưu cấu hình</button>
+            </div>
+
+            <p id="calibration-notice" class="muted">Cấu hình mẫu minh họa xe đi từ trái sang phải. Hiệu chỉnh theo video trước khi chạy.</p>
+
+            <div class="canvas-wrap">
+              <canvas id="scene" width="960" height="540"></canvas>
+              <div id="canvas-empty">Tải video để xem khung hình đầu tiên<br><small>Hoặc chỉnh tọa độ trong cấu hình bên dưới</small></div>
+            </div>
+
+            <div class="draw-tools">
+              <label>Vùng<select id="zone-select"></select></label>
+              <label>Đèn<select id="signal-select"></select></label>
+              <button data-draw="polygon">Vẽ vùng đường</button>
+              <button data-draw="line">Vẽ vạch dừng</button>
+              <button data-draw="direction">Vẽ hướng hợp lệ</button>
+              <button data-draw="roi">Vẽ vùng đèn</button>
+            </div>
+
+            <figure id="signal-detail" hidden>
+              <canvas id="signal-crop" aria-label="Ảnh phóng vùng đèn đã chọn"></canvas>
+              <figcaption id="signal-caption"></figcaption>
+            </figure>
+
+            <p id="draw-hint" class="muted">Vùng đường: bấm các đỉnh, bấm đúp để kết thúc. Các công cụ khác: bấm hai điểm.</p>
+
+            <details class="config-accordion">
+              <summary>Chỉnh cấu hình JSON · thêm vùng hoặc đèn</summary>
+              <textarea id="config" spellcheck="false" rows="12" aria-label="Cấu hình camera JSON"></textarea>
+              <div class="actions">
+                <button id="apply-config" class="secondary small">Áp dụng JSON lên hình</button>
+              </div>
+            </details>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: RESULTS & AUDIT -->
+    <section id="results" class="page" hidden>
+      <div class="section-heading">
+        <div>
+          <div class="section-kicker">NHẬT KÝ THỰC NGHIỆM &amp; PHÊ DUYỆT</div>
+          <h2>Kết quả đối chiếu &amp; minh chứng vi phạm</h2>
+        </div>
+        <div class="header-export-actions">
+          <a id="pred-json" class="secondary small" hidden>Xuất dự đoán JSON ↗</a>
+          <a id="csv" class="secondary small" href="/api/export.csv">Xuất CSV ↗</a>
+        </div>
+      </div>
+
+      <div class="result-select">
+        <label>Lần xử lý<select id="job-select"></select></label>
+        <label>Loại sự kiện
+          <select id="kind-filter">
+            <option value="">Tất cả</option>
+            <option value="red_light">Nghi vượt đèn đỏ</option>
+            <option value="wrong_way">Nghi đi ngược chiều</option>
+          </select>
+        </label>
+        <label>Trạng thái
+          <select id="review-filter">
+            <option value="">Tất cả</option>
+            <option value="pending">Chờ xem lại</option>
+            <option value="confirmed">Đã xác nhận</option>
+            <option value="rejected">Đã bác bỏ</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="result-notice" class="notice"></div>
+      <div id="metrics" class="metrics"></div>
+
+      <!-- DUAL SYNCHRONIZED VIDEO COMPARISON ON RESULTS PAGE -->
+      <section id="res-compare-card" class="panel compare-stage results-compare">
+        <div class="section-heading">
+          <div>
+            <div class="section-kicker">SO SÁNH ĐỒNG BỘ KẾT QUẢ</div>
+            <h3>Video gốc bên trái · Video nhận diện bên phải</h3>
+          </div>
+          <div class="stage-badges">
+            <span id="res-sync-badge" class="pill pill-muted">Chưa chọn tác vụ</span>
+            <a id="download-source-video" class="secondary small" hidden>Tải video gốc ↗</a>
+            <a id="download-video" class="secondary small" hidden>Tải video nhận diện ↗</a>
+          </div>
+        </div>
+
+        <div class="dual-video-grid">
+          <article class="video-pane">
+            <header class="pane-head">
+              <span class="pane-dot src" aria-hidden="true"></span>
+              <strong>Video gốc</strong>
+              <span id="res-src-meta" class="pane-meta">—</span>
+            </header>
+            <div class="video-frame">
+              <video id="res-src-video" controls muted playsinline preload="metadata"></video>
+              <div id="res-src-empty" class="video-placeholder">
+                <span class="placeholder-icon" aria-hidden="true">🎞</span>
+                <strong>Không có video gốc</strong>
+                <small>Tác vụ cũ trước khi nâng cấp hoặc chưa lưu nguồn</small>
+              </div>
+            </div>
+          </article>
+
+          <article class="video-pane">
+            <header class="pane-head">
+              <span class="pane-dot out" aria-hidden="true"></span>
+              <strong>Video nhận diện vi phạm</strong>
+              <span id="res-out-meta" class="pane-meta">—</span>
+            </header>
+            <div class="video-frame">
+              <video id="res-out-video" controls muted playsinline preload="metadata"></video>
+              <div id="res-out-empty" class="video-placeholder">
+                <span class="placeholder-icon" aria-hidden="true">📊</span>
+                <strong id="res-out-title">Chưa có video đầu ra</strong>
+                <small id="res-out-hint">Chọn tác vụ đã hoàn tất để phát đối chiếu</small>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="sync-transport">
+          <button id="res-play" class="primary small sync-play-btn" type="button" disabled>▶ Phát đồng bộ</button>
+          <div class="seek-group">
+            <input id="res-seek" type="range" min="0" max="100" step="0.05" value="0" disabled aria-label="Tua đồng thời kết quả">
+            <span id="res-time" class="mono time-readout">00:00.0 / 00:00.0</span>
+          </div>
+          <div class="transport-options">
+            <label class="inline-select">
+              <span>Tốc độ</span>
+              <select id="res-rate" disabled>
+                <option value="0.5">0.5×</option>
+                <option value="1" selected>1.0×</option>
+                <option value="1.5">1.5×</option>
+                <option value="2">2.0×</option>
+              </select>
+            </label>
+            <button id="res-sync" class="secondary small" type="button" disabled>Đồng bộ lại</button>
+            <button id="res-loop" class="secondary small toggle-btn active" type="button" aria-pressed="true">Lặp</button>
+            <span id="res-drift" class="drift-pill mono">±0.00s</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="results-grid">
+        <div>
+          <h3 class="sub-section-title">Danh sách tình huống phát hiện (bấm để tua đồng thời cả 2 video)</h3>
+          <div id="events" class="event-list"></div>
+        </div>
+        <aside class="panel evidence">
+          <h3>Chi tiết minh chứng &amp; xác nhận</h3>
+          <div id="evidence-detail">
+            <p class="muted">Chọn một thẻ sự kiện bên trái để xem ảnh cận cảnh, clip cắt riêng và ghi chú xác nhận/bác bỏ.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PAGE 3: TECHNICAL WALKTHROUGH -->
+    <section id="learn" class="page" hidden>
+      <div class="section-kicker">KIẾN TRÚC XỬ LÝ ĐỒ ÁN H02</div>
+      <h2>Từ khung hình video gốc đến kết luận sự kiện</h2>
+      <div class="learning-grid">
+        <article class="panel step-card">
+          <span class="step">01</span>
+          <h3>Phát hiện phương tiện</h3>
+          <p>YOLOv8 trả về khung bao, loại xe (ô tô / xe máy) và điểm tin cậy trên từng khung hình. Tự nó chưa đủ để kết luận vi phạm.</p>
+        </article>
+        <article class="panel step-card">
+          <span class="step">02</span>
+          <h3>Theo dõi quỹ đạo</h3>
+          <p>ByteTrack liên kết phát hiện qua thời gian thành chuỗi quỹ đạo theo từng ID xe, chuẩn hóa theo bước thời gian nguồn.</p>
+        </article>
+        <article class="panel step-card">
+          <span class="step">03</span>
+          <h3>Kiểm tra quy tắc không gian-thời gian</h3>
+          <p>Vượt đèn đỏ chỉ ghi nhận khi đèn gắn đúng vùng đường đã chuyển đỏ ổn định và đáy xe cắt vạch dừng theo hướng đi tới. Ngược chiều kiểm tra độ lệch hướng tích lũy.</p>
+        </article>
+        <article class="panel step-card">
+          <span class="step">04</span>
+          <h3>Hậu kiểm minh chứng</h3>
+          <p>Người dùng đối chiếu trực tiếp hai video song song, xem ảnh/clip sự kiện để xác nhận hoặc bác bỏ trước khi chấm Precision, Recall, F1.</p>
+        </article>
+      </div>
+      <div class="panel reading">
+        <h3>Tài liệu &amp; tiêu chuẩn đánh giá</h3>
+        <p>Tài liệu khóa trong workspace: <code>docs/STUDY_GUIDE.md</code>, <code>docs/OUTLINE_TRACEABILITY.md</code>, <code>docs/QUALITY_REPORT.md</code> và <code>docs/DATASETS.md</code>.</p>
+        <p>Chế độ mô phỏng dùng quỹ đạo cho sẵn để kiểm chứng luồng phần mềm. Chỉ số mô hình phải được đo trên video thực có gán nhãn độc lập.</p>
+      </div>
+    </section>
+
+    <footer>
+      <span>ĐỒ ÁN TỐT NGHIỆP · CN CNTTK22A · ĐH CNTT&amp;TT THÁI NGUYÊN</span>
+      <span>GVHD: ThS. Nguyễn Văn Việt</span>
+    </footer>
+  </main>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

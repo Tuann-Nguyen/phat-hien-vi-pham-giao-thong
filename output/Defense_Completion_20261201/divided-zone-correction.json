@@ -1,0 +1,41 @@
+{
+  "reason": "v1 polygon crossed median and included legal opposing-carriageway white car #1 and dark car #2. Move left/top boundary to actual median; retain full video, thresholds and all v1 outcomes. Dark SUV #3 is target, not the two legal opposing cars.",
+  "old_polygon": [
+    [
+      0.3,
+      0.95
+    ],
+    [
+      1,
+      0.95
+    ],
+    [
+      0.72,
+      0.38
+    ],
+    [
+      0.59,
+      0.38
+    ]
+  ],
+  "new_polygon": [
+    [
+      0.36,
+      0.95
+    ],
+    [
+      1,
+      0.95
+    ],
+    [
+      0.72,
+      0.43
+    ],
+    [
+      0.66,
+      0.43
+    ]
+  ],
+  "config_sha256": "318c8f0802c6298ac22bae4aa821a74eab99b88133cb38636130120c4cb04729",
+  "declared_before_v2_inference": true
+}

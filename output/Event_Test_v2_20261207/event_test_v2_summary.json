@@ -1,0 +1,314 @@
+{
+  "manifest": "data/event-test-v2/manifest.json",
+  "manifest_locked": true,
+  "human_adjudication": "verified",
+  "accepted_clips": [
+    "boynton-red",
+    "ninghai-wrong",
+    "canmore-normal-60s"
+  ],
+  "rejected_audit_clip": "aurora-red-0010",
+  "total_accepted_frames": 2088,
+  "runs": {
+    "yolov8s_v2_blind": {
+      "label": "YOLOv8s_run35_v2 (pre-inference frozen v1 config)",
+      "model": "yolov8s_trafficcam_run35_v2_best.pt",
+      "config_mode": "blind_pre_inference_freeze_v1",
+      "total_frames": 2088,
+      "total_elapsed_seconds": 521.629,
+      "aggregate_cpu_fps": 4.003,
+      "predictions": [
+        {
+          "video_id": "canmore-normal-60s",
+          "kind": "red_light",
+          "timestamp": 18.666666666666668,
+          "position": [
+            0.7492517232894897,
+            0.6467105150222778
+          ],
+          "track_id": 8,
+          "class_name": "car",
+          "confidence": 0.8990364670753479
+        },
+        {
+          "video_id": "boynton-red",
+          "kind": "red_light",
+          "timestamp": 1.234566665406879,
+          "position": [
+            0.5280591398477554,
+            0.6321554780006409
+          ],
+          "track_id": 12,
+          "class_name": "car",
+          "confidence": 0.8720616698265076
+        },
+        {
+          "video_id": "ninghai-wrong",
+          "kind": "wrong_way",
+          "timestamp": 2.0020000000000002,
+          "position": [
+            0.552289605140686,
+            0.5948079228401184
+          ],
+          "track_id": 1,
+          "class_name": "car",
+          "confidence": 0.8558785915374756
+        }
+      ],
+      "event_metrics": {
+        "red_light": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666,
+          "predicted": 2,
+          "ground_truth": 1
+        },
+        "wrong_way": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "predicted": 1,
+          "ground_truth": 1
+        }
+      },
+      "reviewed_videos": {
+        "boynton-red": {
+          "duration_seconds": 4.9049,
+          "annotator": "Nguyễn Đắc Tuấn (sinh viên H02; xác nhận qua /annotate.html & lưới tọa độ gốc ngày 07/12/2026)",
+          "events": 1
+        },
+        "ninghai-wrong": {
+          "duration_seconds": 4.7047,
+          "annotator": "Nguyễn Đắc Tuấn (sinh viên H02; xác nhận qua /annotate.html & lưới tọa độ gốc ngày 07/12/2026)",
+          "events": 1
+        },
+        "canmore-normal-60s": {
+          "duration_seconds": 60.0,
+          "annotator": "Nguyễn Đắc Tuấn (sinh viên H02; xác nhận qua /annotate.html ngày 07/12/2026)",
+          "events": 0
+        }
+      },
+      "disputed_videos": [],
+      "official_metrics_withdrawn": false
+    },
+    "yolov8n_v2_blind": {
+      "label": "YOLOv8n_run35_v2 (pre-inference frozen v1 config)",
+      "model": "yolov8n_trafficcam_run35_v2_best.pt",
+      "config_mode": "blind_pre_inference_freeze_v1",
+      "total_frames": 2088,
+      "total_elapsed_seconds": 273.121,
+      "aggregate_cpu_fps": 7.645,
+      "predictions": [
+        {
+          "video_id": "canmore-normal-60s",
+          "kind": "red_light",
+          "timestamp": 19.1,
+          "position": [
+            0.7487044334411621,
+            0.6464034914970398
+          ],
+          "track_id": 5,
+          "class_name": "car",
+          "confidence": 0.7416509985923767
+        },
+        {
+          "video_id": "boynton-red",
+          "kind": "red_light",
+          "timestamp": 1.234566665406879,
+          "position": [
+            0.526860699057579,
+            0.6386030316352844
+          ],
+          "track_id": 10,
+          "class_name": "car",
+          "confidence": 0.8907022476196289
+        }
+      ],
+      "event_metrics": {
+        "red_light": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666,
+          "predicted": 2,
+          "ground_truth": 1
+        },
+        "wrong_way": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "predicted": 0,
+          "ground_truth": 1
+        }
+      },
+      "reviewed_videos": {
+        "boynton-red": {
+          "duration_seconds": 4.9049,
+          "annotator": "Nguyễn Đắc Tuấn (sinh viên H02; xác nhận qua /annotate.html & lưới tọa độ gốc ngày 07/12/2026)",
+          "events": 1
+        },
+        "ninghai-wrong": {
+          "duration_seconds": 4.7047,
+          "annotator": "Nguyễn Đắc Tuấn (sinh viên H02; xác nhận qua /annotate.html & lưới tọa độ gốc ngày 07/12/2026)",
+          "events": 1
+        },
+        "canmore-normal-60s": {
+          "duration_seconds": 60.0,
+          "annotator": "Nguyễn Đắc Tuấn (sinh viên H02; xác nhận qua /annotate.html ngày 07/12/2026)",
+          "events": 0
+        }
+      },
+      "disputed_videos": [],
+      "official_metrics_withdrawn": false
+    },
+    "yolov8s_v2_curb_sensitivity": {
+      "label": "YOLOv8s_run35_v2 (Canmore curb stop_line v2 sensitivity)",
+      "model": "yolov8s_trafficcam_run35_v2_best.pt",
+      "config_mode": "canmore_curb_sensitivity_v2",
+      "total_frames": 2088,
+      "total_elapsed_seconds": 528.797,
+      "aggregate_cpu_fps": 3.949,
+      "predictions": [
+        {
+          "video_id": "boynton-red",
+          "kind": "red_light",
+          "timestamp": 1.234566665406879,
+          "position": [
+            0.5280591398477554,
+            0.6321554780006409
+          ],
+          "track_id": 12,
+          "class_name": "car",
+          "confidence": 0.8720616698265076
+        },
+        {
+          "video_id": "ninghai-wrong",
+          "kind": "wrong_way",
+          "timestamp": 2.0020000000000002,
+          "position": [
+            0.552289605140686,
+            0.5948079228401184
+          ],
+          "track_id": 1,
+          "class_name": "car",
+          "confidence": 0.8558785915374756
+        }
+      ],
+      "event_metrics": {
+        "red_light": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "predicted": 1,
+          "ground_truth": 1
+        },
+        "wrong_way": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "predicted": 1,
+          "ground_truth": 1
+        }
+      },
+      "reviewed_videos": {
+        "boynton-red": {
+          "duration_seconds": 4.9049,
+          "annotator": "Nguyễn Đắc Tuấn (sinh viên H02; xác nhận qua /annotate.html & lưới tọa độ gốc ngày 07/12/2026)",
+          "events": 1
+        },
+        "ninghai-wrong": {
+          "duration_seconds": 4.7047,
+          "annotator": "Nguyễn Đắc Tuấn (sinh viên H02; xác nhận qua /annotate.html & lưới tọa độ gốc ngày 07/12/2026)",
+          "events": 1
+        },
+        "canmore-normal-60s": {
+          "duration_seconds": 60.0,
+          "annotator": "Nguyễn Đắc Tuấn (sinh viên H02; xác nhận qua /annotate.html ngày 07/12/2026)",
+          "events": 0
+        }
+      },
+      "disputed_videos": [],
+      "official_metrics_withdrawn": false
+    },
+    "yolov8n_v2_curb_sensitivity": {
+      "label": "YOLOv8n_run35_v2 (Canmore curb stop_line v2 sensitivity)",
+      "model": "yolov8n_trafficcam_run35_v2_best.pt",
+      "config_mode": "canmore_curb_sensitivity_v2",
+      "total_frames": 2088,
+      "total_elapsed_seconds": 300.851,
+      "aggregate_cpu_fps": 6.94,
+      "predictions": [
+        {
+          "video_id": "boynton-red",
+          "kind": "red_light",
+          "timestamp": 1.234566665406879,
+          "position": [
+            0.526860699057579,
+            0.6386030316352844
+          ],
+          "track_id": 10,
+          "class_name": "car",
+          "confidence": 0.8907022476196289
+        }
+      ],
+      "event_metrics": {
+        "red_light": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "predicted": 1,
+          "ground_truth": 1
+        },
+        "wrong_way": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "predicted": 0,
+          "ground_truth": 1
+        }
+      },
+      "reviewed_videos": {
+        "boynton-red": {
+          "duration_seconds": 4.9049,
+          "annotator": "Nguyễn Đắc Tuấn (sinh viên H02; xác nhận qua /annotate.html & lưới tọa độ gốc ngày 07/12/2026)",
+          "events": 1
+        },
+        "ninghai-wrong": {
+          "duration_seconds": 4.7047,
+          "annotator": "Nguyễn Đắc Tuấn (sinh viên H02; xác nhận qua /annotate.html & lưới tọa độ gốc ngày 07/12/2026)",
+          "events": 1
+        },
+        "canmore-normal-60s": {
+          "duration_seconds": 60.0,
+          "annotator": "Nguyễn Đắc Tuấn (sinh viên H02; xác nhận qua /annotate.html ngày 07/12/2026)",
+          "events": 0
+        }
+      },
+      "disputed_videos": [],
+      "official_metrics_withdrawn": false
+    }
+  }
+}

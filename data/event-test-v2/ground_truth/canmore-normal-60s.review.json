@@ -1,0 +1,28 @@
+{
+  "video_id": "canmore-normal-60s",
+  "source": {
+    "video_id": "canmore-normal-60s",
+    "filename": "canmore-normal-60s.mp4",
+    "prepared_sha256": "c0debbab07af45a1c79dfbad285628a1f8883802ec3a4895badb586baae24a0f",
+    "size": 30673149,
+    "source_sha256": "98d7fd2b53497153e0eb2adeeadc4253f990d7cd4a5db7e68492d9f33490fd7f",
+    "source_url": "https://zenodo.org/records/14041920",
+    "frame_interval": [1620, 3420],
+    "source_time_offset_seconds": 54.0
+  },
+  "reviewed_full_video": true,
+  "position_convention": "normalized_bottom_center",
+  "duration_seconds": 60.0,
+  "annotator": "Nguyễn Đắc Tuấn (sinh viên H02; xác nhận qua /annotate.html ngày 07/12/2026)",
+  "human_adjudication": "verified",
+  "review_notes": "Sinh viên xem trực tiếp toàn bộ 60,0 giây (1.800 khung hình) qua /annotate.html: không có sự kiện vi phạm vượt đèn đỏ hoặc đi ngược chiều; các xe dừng khi đèn đỏ và lưu thông hợp lệ khi đèn xanh.",
+  "events": [],
+  "normal_intervals": [
+    {
+      "start": 0.0,
+      "end": 60.0,
+      "kinds": ["red_light", "wrong_way"],
+      "basis": "Chu kỳ xanh-vàng-đỏ-xanh đầy đủ; không quan sát thấy xe vượt đèn đỏ hoặc đi ngược chiều."
+    }
+  ]
+}

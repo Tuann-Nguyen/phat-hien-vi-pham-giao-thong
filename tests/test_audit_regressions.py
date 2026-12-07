@@ -496,11 +496,11 @@ class AuditRegressionTests(unittest.TestCase):
             (proj / 'scripts').mkdir(parents=True)
             (proj / 'traffic_violation').mkdir(parents=True)
             (proj / 'notebooks').mkdir(parents=True)
-            (proj / 'docs').mkdir(parents=True)
+            (proj / 'docs' / 'history').mkdir(parents=True)
             (proj / 'scripts' / 'train_colab.py').write_text('# script\n', encoding='utf-8')
             (proj / 'traffic_violation' / '__init__.py').write_text('', encoding='utf-8')
             (proj / 'pyproject.toml').write_text('[project]\nname="x"\n', encoding='utf-8')
-            (proj / 'docs' / 'COLAB_PILOT_20261119.md').write_text('# doc\n', encoding='utf-8')
+            (proj / 'docs' / 'history' / 'COLAB_PILOT_20261119.md').write_text('# doc\n', encoding='utf-8')
             (proj / 'notebooks' / 'train_colab.ipynb').write_text(
                 json.dumps({'cells': [{'cell_type': 'code', 'outputs': [], 'execution_count': None, 'source': []}]}),
                 encoding='utf-8',

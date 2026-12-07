@@ -43,4 +43,4 @@ FETV: gói tải thực tế chỉ có 200 MP4, thiếu JSON nhãn mà README nh
 
 ## Kiểm kê tuần 1 chốt ngày 18/11/2026
 
-Đã kiểm kê 205 tệp video tải về, 1988,75 giây clip danh nghĩa (33 phút 09 giây làm tròn), cùng 30 ảnh VnTraffic cho nhãn thủ công. CSV/JSON và báo cáo tại output/Tuan1_DuLieu. Không phải bộ test độc lập: hai bản ghi Traffic Evaluation là cảnh đêm/chạng vạng và đã loại khỏi phạm vi; video3.mp4 trùng phần đầu rlr_occasions.mp4. Không suy ra địa điểm/ban ngày từ tên tệp hoặc cơ quan tác giả. Chưa có nhãn sự kiện test đã duyệt. Xem Nguon_va_cach_su_dung.md để biết đường dẫn, nguồn, giấy phép khai báo và trạng thái sàng lọc.
+Đã kiểm kê 205 tệp video tải về, 1988,75 giây clip danh nghĩa (33 phút 09 giây làm tròn), cùng 30 ảnh VnTraffic cho nhãn thủ công. CSV/JSON và báo cáo tại output/archive/Tuan1_DuLieu. Không phải bộ test độc lập: hai bản ghi Traffic Evaluation là cảnh đêm/chạng vạng và đã loại khỏi phạm vi; video3.mp4 trùng phần đầu rlr_occasions.mp4. Không suy ra địa điểm/ban ngày từ tên tệp hoặc cơ quan tác giả. Chưa có nhãn sự kiện test đã duyệt. Xem Nguon_va_cach_su_dung.md để biết đường dẫn, nguồn, giấy phép khai báo và trạng thái sàng lọc.

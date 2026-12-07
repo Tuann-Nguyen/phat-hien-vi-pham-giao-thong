@@ -1,0 +1,38 @@
+[
+  {
+    "video_id": "canmore-normal-60s",
+    "kind": "red_light",
+    "timestamp": 18.666666666666668,
+    "position": [
+      0.7492517232894897,
+      0.6467105150222778
+    ],
+    "track_id": 8,
+    "class_name": "car",
+    "confidence": 0.8990364670753479
+  },
+  {
+    "video_id": "boynton-red",
+    "kind": "red_light",
+    "timestamp": 1.234566665406879,
+    "position": [
+      0.5280591398477554,
+      0.6321554780006409
+    ],
+    "track_id": 12,
+    "class_name": "car",
+    "confidence": 0.8720616698265076
+  },
+  {
+    "video_id": "ninghai-wrong",
+    "kind": "wrong_way",
+    "timestamp": 2.0020000000000002,
+    "position": [
+      0.552289605140686,
+      0.5948079228401184
+    ],
+    "track_id": 1,
+    "class_name": "car",
+    "confidence": 0.8558785915374756
+  }
+]

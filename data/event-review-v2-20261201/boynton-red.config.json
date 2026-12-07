@@ -1,0 +1,74 @@
+{
+  "name": "Boynton Beach FL red light pre-inference review v2",
+  "signals": [
+    {
+      "id": "approach_signal",
+      "roi": [
+        0.811,
+        0.158,
+        0.828,
+        0.196
+      ]
+    }
+  ],
+  "zones": [
+    {
+      "id": "near-through-approach",
+      "polygon": [
+        [
+          0.11,
+          0.96
+        ],
+        [
+          0.11,
+          0.48
+        ],
+        [
+          0.89,
+          0.52
+        ],
+        [
+          0.89,
+          0.96
+        ]
+      ],
+      "allowed_direction": [
+        0.6,
+        -0.8
+      ],
+      "signal_id": "approach_signal",
+      "stop_line": [
+        [
+          0.11,
+          0.61
+        ],
+        [
+          0.88,
+          0.69
+        ]
+      ],
+      "crossing_direction": [
+        0.6,
+        -0.8
+      ]
+    }
+  ],
+  "vehicle_classes": [
+    "car",
+    "motorcycle"
+  ],
+  "tracker_type": "bytetrack",
+  "confidence_threshold": null,
+  "signal_smoothing_window": 5,
+  "max_track_gap": 1.0,
+  "wrong_way": {
+    "min_duration": 0.6,
+    "min_displacement": 0.03,
+    "cosine_threshold": -0.5
+  },
+  "red_light": {
+    "min_red_duration": 0.2,
+    "max_unknown_gap": 0.15,
+    "line_margin": 0.01
+  }
+}

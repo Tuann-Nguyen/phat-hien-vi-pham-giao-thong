@@ -1,0 +1,74 @@
+{
+  "name": "Aurora CO camera 0010 red light pre-inference review v2",
+  "signals": [
+    {
+      "id": "approach_signal",
+      "roi": [
+        0.811,
+        0.11,
+        0.821,
+        0.13
+      ]
+    }
+  ],
+  "zones": [
+    {
+      "id": "near-through-lanes",
+      "polygon": [
+        [
+          0.02,
+          0.84
+        ],
+        [
+          0.3,
+          0.25
+        ],
+        [
+          0.95,
+          0.26
+        ],
+        [
+          0.76,
+          0.84
+        ]
+      ],
+      "allowed_direction": [
+        0.65,
+        -0.76
+      ],
+      "signal_id": "approach_signal",
+      "stop_line": [
+        [
+          0.35,
+          0.3
+        ],
+        [
+          0.92,
+          0.37
+        ]
+      ],
+      "crossing_direction": [
+        0.65,
+        -0.76
+      ]
+    }
+  ],
+  "vehicle_classes": [
+    "car",
+    "motorcycle"
+  ],
+  "tracker_type": "bytetrack",
+  "confidence_threshold": null,
+  "signal_smoothing_window": 5,
+  "max_track_gap": 1.0,
+  "wrong_way": {
+    "min_duration": 0.6,
+    "min_displacement": 0.03,
+    "cosine_threshold": -0.5
+  },
+  "red_light": {
+    "min_red_duration": 0.2,
+    "max_unknown_gap": 0.15,
+    "line_margin": 0.01
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "video_id": "ninghai-wrong",
+  "duration_seconds": 4.7047,
+  "annotator": "Antigravity visual pre-inference draft; pending student/independent human adjudication",
+  "reviewed_full_video": true,
+  "position_convention": "normalized_bottom_center",
+  "source": {
+    "video_id": "ninghai-wrong",
+    "prepared_sha256": "94a79e3696762441817b5ae66851672340c35e98ed6a1c8bedf041ef9f20ace4",
+    "source_sha256": "cb019121ea2d9cae3553d2a796a7d3dfc5d19ac4db3a1d41b37ba8b56e61a451",
+    "source_url": "https://www.newsflare.com/video/163010/",
+    "frame_interval": [
+      155,
+      296
+    ],
+    "source_time_offset_seconds": 5.1718
+  },
+  "events": [
+    {
+      "kind": "wrong_way",
+      "timestamp": 1.4,
+      "window_seconds": [
+        0.6,
+        2.2
+      ],
+      "class_name": "car",
+      "position": [
+        0.56,
+        0.52
+      ],
+      "uncertain": false,
+      "description": "White SUV travels forward toward camera in the away-bound fast lane beside the median divider."
+    }
+  ],
+  "normal_intervals": [],
+  "human_adjudication": "pending",
+  "labels_prepared_before_model_output": true
+}

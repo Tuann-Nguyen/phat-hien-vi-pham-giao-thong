@@ -1,0 +1,53 @@
+{
+  "video_id": "aurora-red-0010",
+  "duration_seconds": 11.0,
+  "annotator": "Antigravity visual pre-inference draft; pending student/independent human adjudication",
+  "reviewed_full_video": true,
+  "position_convention": "normalized_bottom_center",
+  "source": {
+    "video_id": "aurora-red-0010",
+    "prepared_sha256": "6ef8259c6d531e9d2b966816e796a0e0462e4d4765363ec7978e7a7fa61ca7fc",
+    "source_sha256": "f7f03800519a03e37075ddfc114238f719f54b577696a97a7ccc1b205399264a",
+    "source_url": "https://www.youtube.com/watch?v=ALFF5620ljk",
+    "frame_interval": [
+      1470,
+      1800
+    ],
+    "source_time_offset_seconds": 49.0
+  },
+  "events": [
+    {
+      "kind": "red_light",
+      "timestamp": 4.2,
+      "window_seconds": [
+        3.6,
+        4.9
+      ],
+      "class_name": "car",
+      "position": [
+        0.83,
+        0.36
+      ],
+      "uncertain": false,
+      "description": "Dark SUV in right lane passes queued pickup trucks across stop line under overcast washed-out red signals."
+    },
+    {
+      "kind": "red_light",
+      "timestamp": 7.1,
+      "window_seconds": [
+        6.5,
+        7.8
+      ],
+      "class_name": "car",
+      "position": [
+        0.83,
+        0.36
+      ],
+      "uncertain": false,
+      "description": "White SUV in right lane follows past queued white pickup truck across stop line while signals remain red."
+    }
+  ],
+  "normal_intervals": [],
+  "human_adjudication": "pending",
+  "labels_prepared_before_model_output": true
+}

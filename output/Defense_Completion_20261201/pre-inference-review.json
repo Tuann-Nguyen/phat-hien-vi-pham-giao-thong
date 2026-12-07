@@ -1,0 +1,38 @@
+[
+  {
+    "id": "defense-west-miami",
+    "source_clip": "red-02-west-miami",
+    "visual_review_before_inference": "Silver sedan in through lane passes stopped black vehicle and crosses under red; target enters around 3.2s and crosses around 4.4-4.9s.",
+    "source_sha256": "a3f4237847ac81eccc66ed882ba2e3b3405fa147de052ce4683a413380111e1f",
+    "config_sha256": "eaad3a48101516f8ac16a2413df9a45ce4016a18da2c7de2d713ce0d2242fc4d",
+    "evidence_level": "development_demo_not_independent_test",
+    "thresholds_unchanged": true
+  },
+  {
+    "id": "defense-aventura",
+    "source_clip": "red-03-aventura",
+    "visual_review_before_inference": "Maroon sedan in right through lane crosses beside stopped vehicles; visible through signals red. Cross traffic is outside approach direction.",
+    "source_sha256": "97c573cab008240317109b8d383cd189803a87e7844093745e5f68702875f61c",
+    "config_sha256": "1b5887410705d52c70b90e6c79ccda7ed85238b46f806090e35491953ec0f38c",
+    "evidence_level": "development_demo_not_independent_test",
+    "thresholds_unchanged": true
+  },
+  {
+    "id": "defense-sarasota",
+    "source_clip": "red-04-sarasota",
+    "visual_review_before_inference": "Gray SUV from bottom crosses near stop line under approach red around 5.0-5.6s; white pickup crosses laterally.",
+    "source_sha256": "a98da0c221f9c07c53d5877087744fb9c5c46e2eca7e560edb3537a6d94bca05",
+    "config_sha256": "c0e8a1e85178fb417952dcb1e15c081045a8ef2575c395be233ba688985a480c",
+    "evidence_level": "development_demo_not_independent_test",
+    "thresholds_unchanged": true
+  },
+  {
+    "id": "defense-divided-road",
+    "source_clip": "wrong-02-divided-road",
+    "visual_review_before_inference": "Dark SUV drives toward camera in right carriageway against painted arrows; other cars/trucks proceed away on same carriageway. Keep legal opposite carriageway excluded. Short visibility before collision.",
+    "source_sha256": "346d517ceb39624e519b8e75713eb0ba3fb4ee9a1242817a4240e2dd3201dd8e",
+    "config_sha256": "5b914969447550646950ef1a872fc457b64627f8fa7b8623056957ef727b7121",
+    "evidence_level": "development_demo_not_independent_test",
+    "thresholds_unchanged": true
+  }
+]

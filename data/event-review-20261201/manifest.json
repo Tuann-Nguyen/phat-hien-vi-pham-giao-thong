@@ -1,0 +1,132 @@
+{
+  "manifest_version": "2-draft-20261201",
+  "purpose": "Previously unused sources; blind AI visual annotation draft before inference, pending independent human review",
+  "locked": false,
+  "split": "unseen_source_review_draft",
+  "thresholds": {
+    "time_tolerance_seconds": 1.0,
+    "spatial_tolerance_normalized": 0.1
+  },
+  "human_adjudication": "pending",
+  "labels_not_counted_as_student_labels": true,
+  "videos": [
+    {
+      "video_id": "kingsport-red",
+      "file_path": "data/event-review-20261201/kingsport-red.mp4",
+      "source_url": "https://www.kingsporttn.gov/city-services/police-department/operations_bureau/traffic_unit/red_light_examples/",
+      "license": "Publicly accessible police/city footage; local academic review, no redistribution permission inferred",
+      "source_group": "kingsport-redflex-fhle",
+      "camera_group": "kingsport-redflex-fhle-camera",
+      "sha256": "96cfa7edd3e6b185b407bc5a75855bcdcf108ae67d85a95c2f537a99712339ec",
+      "fps": 29.97002997002997,
+      "reported_frames": 392,
+      "daylight": "accepted",
+      "fixed_camera": "accepted",
+      "continuous_motion": "accepted",
+      "red_light_suitability": "candidate",
+      "wrong_way_suitability": "uncertain",
+      "normal_suitability": "rejected",
+      "review_status": "candidate",
+      "ground_truth_path": "kingsport-red.review.json",
+      "config_path": "data/event-review-20261201/kingsport-red.config.json",
+      "config_sha256": "9cf3ccf4b57c90ebb54757c8730408a232dd4e40557900f7b9d93d2f639d55ac",
+      "source_file": "data/raw/event-independent-20261201/kingsport-EcvuixCLwfU.mp4",
+      "source_sha256": "dc423975cb3cd5114f18cdbbc118a705de247f0b5aac4ce50bb50a60d09738b3",
+      "source_frame_interval": [
+        0,
+        392
+      ],
+      "source_time_offset_seconds": 0.0
+    },
+    {
+      "video_id": "m25-wrong",
+      "file_path": "data/event-review-20261201/m25-wrong.mp4",
+      "source_url": "https://www.youtube.com/watch?v=V5wnUoQvETY",
+      "license": "Publicly accessible police/city footage; local academic review, no redistribution permission inferred",
+      "source_group": "kent-police-m25-locke-2014",
+      "camera_group": "kent-police-m25-locke-2014-camera",
+      "sha256": "7d55cf6e2838840c256d8960144aa49fe28c0ed76610cddf857fe61c7802c2c6",
+      "fps": 25.0,
+      "reported_frames": 212,
+      "daylight": "accepted",
+      "fixed_camera": "accepted",
+      "continuous_motion": "accepted",
+      "red_light_suitability": "rejected",
+      "wrong_way_suitability": "candidate",
+      "normal_suitability": "rejected",
+      "review_status": "candidate",
+      "ground_truth_path": "m25-wrong.review.json",
+      "config_path": "data/event-review-20261201/m25-wrong.config.json",
+      "config_sha256": "1a73765caafffcfdaf1ede9d0d0fe9fe432c7312820efd8a12c0f358138fd904",
+      "source_file": "data/raw/event-independent-20261201/m25-V5wnUoQvETY.mp4",
+      "source_sha256": "89b20ecdbf95e8ddb330198f6f02c7301e4a3d2cf114b926a3919de2b9afd403",
+      "source_frame_interval": [
+        1800,
+        2012
+      ],
+      "source_time_offset_seconds": 72.0
+    },
+    {
+      "video_id": "kingsport-normal-a",
+      "file_path": "data/event-review-20261201/kingsport-normal-a.mp4",
+      "source_url": "https://www.kingsporttn.gov/city-services/police-department/operations_bureau/traffic_unit/red_light_examples/",
+      "license": "Publicly accessible police/city footage; local academic review, no redistribution permission inferred",
+      "source_group": "kingsport-redflex-fhle",
+      "camera_group": "kingsport-redflex-fhle-camera",
+      "sha256": "802f04b5410778074bb4733689224f08bbb5ccc58a088047481e6edf7c868693",
+      "fps": 29.97002997002997,
+      "reported_frames": 90,
+      "daylight": "accepted",
+      "fixed_camera": "accepted",
+      "continuous_motion": "accepted",
+      "red_light_suitability": "candidate",
+      "wrong_way_suitability": "uncertain",
+      "normal_suitability": "candidate",
+      "review_status": "candidate",
+      "ground_truth_path": "kingsport-normal-a.review.json",
+      "config_path": "data/event-review-20261201/kingsport-normal-a.config.json",
+      "config_sha256": "9cf3ccf4b57c90ebb54757c8730408a232dd4e40557900f7b9d93d2f639d55ac",
+      "source_file": "data/raw/event-independent-20261201/kingsport-EcvuixCLwfU.mp4",
+      "source_sha256": "dc423975cb3cd5114f18cdbbc118a705de247f0b5aac4ce50bb50a60d09738b3",
+      "source_frame_interval": [
+        0,
+        90
+      ],
+      "source_time_offset_seconds": 0.0
+    },
+    {
+      "video_id": "kingsport-normal-b",
+      "file_path": "data/event-review-20261201/kingsport-normal-b.mp4",
+      "source_url": "https://www.kingsporttn.gov/city-services/police-department/operations_bureau/traffic_unit/red_light_examples/",
+      "license": "Publicly accessible police/city footage; local academic review, no redistribution permission inferred",
+      "source_group": "kingsport-redflex-fhle",
+      "camera_group": "kingsport-redflex-fhle-camera",
+      "sha256": "87663213d7918028f2d11bcc694d690590b31dd5049f242442db52800fcde722",
+      "fps": 29.97002997002997,
+      "reported_frames": 90,
+      "daylight": "accepted",
+      "fixed_camera": "accepted",
+      "continuous_motion": "accepted",
+      "red_light_suitability": "candidate",
+      "wrong_way_suitability": "uncertain",
+      "normal_suitability": "candidate",
+      "review_status": "candidate",
+      "ground_truth_path": "kingsport-normal-b.review.json",
+      "config_path": "data/event-review-20261201/kingsport-normal-b.config.json",
+      "config_sha256": "9cf3ccf4b57c90ebb54757c8730408a232dd4e40557900f7b9d93d2f639d55ac",
+      "source_file": "data/raw/event-independent-20261201/kingsport-diPRyuwp14w.mp4",
+      "source_sha256": "b42c93900c4fab6b58d8c4f7c97f1a32f0c816984c9d774ade694ceef7c34418",
+      "source_frame_interval": [
+        0,
+        90
+      ],
+      "source_time_offset_seconds": 0.0
+    }
+  ],
+  "limitations": [
+    "M25 target small; Kingsport only 320x240",
+    "Two negative crops overlap the positive source camera/session; source groups retained and negatives must not be counted as independent sources",
+    "Only 6 seconds of candidate normal traffic, inadequate for broad false-positive-rate claims",
+    "No human confirmation or official event F1 implied"
+  ]
+}

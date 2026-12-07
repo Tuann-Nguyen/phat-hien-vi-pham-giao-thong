@@ -116,6 +116,26 @@ def summarize_coverage(truth, coverage):
     }
 
 
+def load_adjudications(paths):
+    """Read adjudication sidecars and return disputed records keyed by video_id."""
+    disputed = {}
+    for raw in paths or ():
+        path = Path(raw)
+        payload = json.loads(path.read_text(encoding='utf-8-sig'))
+        if not isinstance(payload, dict):
+            continue
+        vid = str(payload.get('video_id', '')).strip()
+        status = str(payload.get('status', '')).strip()
+        if vid and status.lower().startswith('disputed'):
+            disputed[vid] = {
+                'video_id': vid,
+                'status': status,
+                'sidecar': str(path),
+                'affected_claims': str(payload.get('affected_claims', '')).strip(),
+            }
+    return disputed
+
+
 if __name__=='__main__':
     if hasattr(sys.stdout, 'reconfigure'):
         sys.stdout.reconfigure(encoding='utf-8')
@@ -128,6 +148,8 @@ if __name__=='__main__':
     parser.add_argument('--coverage-only', action='store_true', help='Chỉ kiểm kê bản nháp, chưa tính F1')
     parser.add_argument('--output');parser.add_argument('--time-tolerance',type=float,default=1.)
     parser.add_argument('--spatial-tolerance',type=float,default=.1);parser.add_argument('--allow-synthetic',action='store_true')
+    parser.add_argument('--adjudication', nargs='*', default=[], help='Tệp sidecar phân xử tranh luận')
+    parser.add_argument('--manifest', help='Manifest tùy chọn để tự động phát hiện sidecar phân xử')
     args=parser.parse_args()
     if args.coverage_only:
         if not args.review_draft or args.pred:
@@ -146,8 +168,20 @@ if __name__=='__main__':
         parser.error('Cần danh sách sự kiện JSON cho --pred và --gt')
     synthetic=any(isinstance(e, dict) and e.get('evidence_mode')=='synthetic' for e in pred+gt)
     if synthetic and not args.allow_synthetic: raise SystemExit('Có dữ liệu mô phỏng. Dùng --allow-synthetic chỉ để kiểm tra công cụ, không báo cáo chất lượng thực.')
+    adjudication_paths = list(args.adjudication or [])
+    if args.manifest:
+        adjudication_paths.extend(str(p) for p in sorted(Path(args.manifest).resolve().parent.glob('*adjudication*.json')))
+    disputed_map = load_adjudications(adjudication_paths)
+    gt_video_ids = {e.get('video_id') for e in gt if isinstance(e, dict)}
+    active_disputed = [disputed_map[vid] for vid in sorted(gt_video_ids & set(disputed_map))]
     result = {} if args.coverage_only else evaluate(pred,gt,args.time_tolerance,args.spatial_tolerance)
     result['evidence_mode']='synthetic' if synthetic else 'requires_verified_real_annotations'
+    if active_disputed:
+        result['disputed_videos'] = active_disputed
+        result['official_metrics_withdrawn'] = True
+        result['adjudication_warnings'] = [
+            f"Kết quả chứa nhãn đang tranh luận ({', '.join(d['video_id'] for d in active_disputed)}); không công bố thành F1 xác nhận."
+        ]
     if args.review_draft:
         result['reviewed_videos'] = coverage
         result['coverage'] = summarize_coverage(gt, coverage)

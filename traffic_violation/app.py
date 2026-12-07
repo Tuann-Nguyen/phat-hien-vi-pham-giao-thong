@@ -21,7 +21,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from .demo import create_demo
 from .engine import CameraConfig
-from .pipeline import process_video, video_info, write_jpeg
+from .pipeline import ensure_browser_video, process_video, video_info, write_jpeg
 from .store import Store
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -79,6 +79,8 @@ def create_app(data_dir=None):
     (runtime/'jobs').mkdir(exist_ok=True)
     store = Store(runtime/'research.sqlite3')
     queue_lock = threading.RLock()
+    transcode_guard = threading.Lock()
+    transcode_locks = {}
 
     @asynccontextmanager
     async def lifespan(app):
@@ -99,11 +101,72 @@ def create_app(data_dir=None):
         except (ValueError, TypeError, KeyError) as exc:
             raise HTTPException(400, f'Cấu hình không hợp lệ: {exc}') from exc
 
+    def _serve_browser_video(source: Path, cache_path: Path):
+        key = str(cache_path.resolve())
+        with transcode_guard:
+            lock = transcode_locks.setdefault(key, threading.Lock())
+        with lock:
+            served = ensure_browser_video(source, cache_path)
+        return FileResponse(served, media_type='video/mp4') if served.suffix.lower() == '.mp4' else FileResponse(served)
+
+    def _resolve_upload(upload_dir: Path):
+        if not upload_dir.is_dir():
+            return None, None
+        source = None
+        job_meta = None
+        meta_path = upload_dir / 'metadata.json'
+        if meta_path.is_file():
+            try:
+                loaded_meta = json.loads(meta_path.read_text(encoding='utf-8'))
+            except (json.JSONDecodeError, OSError):
+                loaded_meta = {}
+            stored_name = Path(str(loaded_meta.get('filename', ''))).name
+            if stored_name and (upload_dir / stored_name).is_file():
+                source = upload_dir / stored_name
+            if isinstance(loaded_meta.get('name'), str) and loaded_meta['name'].strip():
+                job_meta = {'name': loaded_meta['name'].strip()}
+        if source is None:
+            source = next((upload_dir / f'source{ext}' for ext in _UPLOAD_EXTENSIONS if (upload_dir / f'source{ext}').is_file()), None)
+        if source is None or not source.is_file():
+            return None, job_meta
+        return source, job_meta
+
+    def _pilot_cache_path(source: Path):
+        stat = source.stat()
+        key = hashlib.sha256(f'{source.resolve()}:{stat.st_size}:{stat.st_mtime_ns}'.encode('utf-8')).hexdigest()
+        return runtime / 'pilot_videos' / f'{key}.browser.mp4'
+
+    def _job_source_pair(job: dict):
+        video_id = str(job.get('video_id', ''))
+        if job.get('pilot'):
+            try:
+                _, source, _ = pilot_files(video_id)
+                return source, _pilot_cache_path(source)
+            except HTTPException:
+                return None
+        if video_id == 'synthetic-demo' or job.get('mode') == 'synthetic':
+            demo_id = str(job.get('demo_id', ''))
+            if _valid_id(demo_id):
+                demo_dir = runtime / 'demo' / demo_id
+                source = demo_dir / 'synthetic.mp4'
+                if source.is_file():
+                    return source, demo_dir / 'synthetic.browser.mp4'
+            return None
+        if _valid_id(video_id):
+            upload_dir = runtime / 'uploads' / video_id
+            source, _ = _resolve_upload(upload_dir)
+            if source is not None:
+                return source, upload_dir / 'source.browser.mp4'
+        return None
+
+    def _decorate_job(job: dict):
+        return {**job, 'source_video_url': f"/api/jobs/{job['id']}/source-video" if _job_source_pair(job) else None}
+
     def get_job(job_id):
         job = store.job(job_id)
         if not job:
             raise HTTPException(404, 'Không tìm thấy tác vụ.')
-        return job
+        return _decorate_job(job)
 
     def queue_job(source, video_id, raw, mode, weights=None, replay=None, metadata=None):
         config_valid(raw)
@@ -120,7 +183,7 @@ def create_app(data_dir=None):
                 job.update(metadata)
             store.save_job(job)
             app.state.executor.submit(process_video, job_id, source, out, raw, mode, weights, store, replay)
-        return job
+        return _decorate_job(job)
 
     @app.get('/api/health')
     def health():
@@ -150,6 +213,7 @@ def create_app(data_dir=None):
             'filename': source.name,
             **info,
             'preview_url': f'/api/videos/{video_id}/preview',
+            'video_url': f'/api/videos/{video_id}/video',
         }
         (folder / 'metadata.json').write_text(json.dumps(metadata, ensure_ascii=False), encoding='utf-8')
         return metadata
@@ -205,29 +269,23 @@ def create_app(data_dir=None):
             raise HTTPException(404)
         return FileResponse(path)
 
+    @app.get('/api/videos/{video_id}/video')
+    async def upload_video(video_id:str):
+        if not _valid_id(video_id):
+            raise HTTPException(404)
+        upload_dir = runtime/'uploads'/video_id
+        source, _ = _resolve_upload(upload_dir)
+        if source is None:
+            raise HTTPException(404)
+        return await run_in_threadpool(_serve_browser_video, source, upload_dir/'source.browser.mp4')
+
     @app.post('/api/jobs')
     def start_job(request:JobRequest):
         if not _valid_id(request.video_id):
             raise HTTPException(404,'Video không tồn tại.')
         upload_dir = runtime/'uploads'/request.video_id
-        if not upload_dir.is_dir():
-            raise HTTPException(404,'Video không tồn tại.')
-        source = None
-        job_meta = None
-        meta_path = upload_dir/'metadata.json'
-        if meta_path.is_file():
-            try:
-                loaded_meta = json.loads(meta_path.read_text(encoding='utf-8'))
-            except (json.JSONDecodeError, OSError):
-                loaded_meta = {}
-            stored_name = Path(str(loaded_meta.get('filename', ''))).name
-            if stored_name and (upload_dir/stored_name).is_file():
-                source = upload_dir/stored_name
-            if isinstance(loaded_meta.get('name'), str) and loaded_meta['name'].strip():
-                job_meta = {'name': loaded_meta['name'].strip()}
+        source, job_meta = _resolve_upload(upload_dir)
         if source is None:
-            source = next((upload_dir/f'source{ext}' for ext in _UPLOAD_EXTENSIONS if (upload_dir/f'source{ext}').is_file()), None)
-        if source is None or not source.is_file():
             raise HTTPException(404,'Video không tồn tại.')
         config_valid(request.config)
         model_name = _default_model() if request.model is None else request.model
@@ -243,9 +301,10 @@ def create_app(data_dir=None):
         with queue_lock:
             if any(j['status'] in ['queued','running'] for j in store.jobs()):
                 raise HTTPException(409, 'Đang có tác vụ xử lý. Chờ hoàn tất trước khi chạy tiếp.')
-            source,replay=create_demo(runtime/'demo'/uuid.uuid4().hex)
+            demo_id = uuid.uuid4().hex
+            source,replay=create_demo(runtime/'demo'/demo_id)
             raw=json.loads(_default_config_path().read_text(encoding='utf-8'))
-            return queue_job(source,'synthetic-demo',raw,'synthetic',replay=replay)
+            return queue_job(source,'synthetic-demo',raw,'synthetic',replay=replay,metadata={'demo_id':demo_id})
 
     def available_pilots():
         manifest = ROOT/'data'/'real-pilots'/'manifest.json'
@@ -278,9 +337,9 @@ def create_app(data_dir=None):
         return result
 
     @app.get('/api/pilots/{pilot_id}/video')
-    def pilot_video(pilot_id:str):
+    async def pilot_video(pilot_id:str):
         _,source,_=pilot_files(pilot_id)
-        return FileResponse(source)
+        return await run_in_threadpool(_serve_browser_video, source, _pilot_cache_path(source))
 
     @app.get('/api/pilots/{pilot_id}/preview')
     def pilot_preview(pilot_id:str):
@@ -313,11 +372,19 @@ def create_app(data_dir=None):
 
     @app.get('/api/jobs')
     def list_jobs():
-        return store.jobs()
+        return [_decorate_job(j) for j in store.jobs()]
 
     @app.get('/api/jobs/{job_id}')
     def job(job_id:str):
         return get_job(job_id)
+
+    @app.get('/api/jobs/{job_id}/source-video')
+    async def job_source_video(job_id:str):
+        pair = _job_source_pair(get_job(job_id))
+        if pair is None:
+            raise HTTPException(404,'Không tìm thấy video gốc của tác vụ.')
+        source, cache_path = pair
+        return await run_in_threadpool(_serve_browser_video, source, cache_path)
 
     @app.get('/api/events')
     def events(job_id:str|None=None):

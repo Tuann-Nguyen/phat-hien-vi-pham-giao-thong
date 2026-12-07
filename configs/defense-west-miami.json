@@ -1,0 +1,74 @@
+{
+  "name": "West Miami development v2 - lamp location corrected",
+  "signals": [
+    {
+      "id": "approach",
+      "roi": [
+        0.685,
+        0.08,
+        0.711,
+        0.12
+      ]
+    }
+  ],
+  "zones": [
+    {
+      "id": "approach",
+      "polygon": [
+        [
+          0.12,
+          0.48
+        ],
+        [
+          0.96,
+          0.5
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "allowed_direction": [
+        0.55,
+        -0.83
+      ],
+      "signal_id": "approach",
+      "stop_line": [
+        [
+          0.24,
+          0.625
+        ],
+        [
+          0.98,
+          0.72
+        ]
+      ],
+      "crossing_direction": [
+        0.55,
+        -0.83
+      ]
+    }
+  ],
+  "vehicle_classes": [
+    "car",
+    "motorcycle"
+  ],
+  "tracker_type": "bytetrack",
+  "confidence_threshold": null,
+  "signal_smoothing_window": 5,
+  "max_track_gap": 1.0,
+  "wrong_way": {
+    "min_duration": 0.6,
+    "min_displacement": 0.03,
+    "cosine_threshold": -0.5
+  },
+  "red_light": {
+    "min_red_duration": 0.2,
+    "max_unknown_gap": 0.15,
+    "line_margin": 0.01
+  }
+}

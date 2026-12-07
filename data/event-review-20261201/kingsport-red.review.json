@@ -1,0 +1,41 @@
+{
+  "video_id": "kingsport-red",
+  "duration_seconds": 13.079733333333333,
+  "annotator": "Codex AI visual reviewer; not student-created or independently human-adjudicated labels",
+  "reviewed_full_video": false,
+  "position_convention": "normalized_bottom_center",
+  "source": {
+    "video_id": "kingsport-red",
+    "prepared_sha256": "96cfa7edd3e6b185b407bc5a75855bcdcf108ae67d85a95c2f537a99712339ec",
+    "source_sha256": "dc423975cb3cd5114f18cdbbc118a705de247f0b5aac4ce50bb50a60d09738b3",
+    "source_url": "https://www.kingsporttn.gov/city-services/police-department/operations_bureau/traffic_unit/red_light_examples/",
+    "frame_interval": [
+      0,
+      392
+    ],
+    "source_time_offset_seconds": 0.0
+  },
+  "events": [
+    {
+      "kind": "red_light",
+      "timestamp": 5.6056,
+      "position": [
+        0.778,
+        0.475
+      ],
+      "class_name": "car",
+      "target_description": "Silver sedan approaching from bottom left in near through lane",
+      "uncertainty_seconds": [
+        5.3,
+        5.9
+      ],
+      "note": "Silver sedan passes near white stop bar under red through head, while lateral traffic proceeds. City source identifies a violation at Fort Henry/Lebanon. Bottom-center is a visual estimate at source frame 168, independent of H02 boxes.",
+      "video_id": "kingsport-red",
+      "certainty": "uncertain",
+      "review_basis": "AI visual review before H02 inference; pending independent human adjudication"
+    }
+  ],
+  "normal_intervals": [],
+  "human_adjudication": "pending",
+  "labels_prepared_before_model_output": true
+}

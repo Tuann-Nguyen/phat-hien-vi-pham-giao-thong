@@ -5,8 +5,8 @@ Ngày thực hiện: 18/11/2026. Phục vụ PI 1.2 (nguồn và chất lượng
 ## Kết quả đã thực hiện
 
 - `scripts/screen_videos.py`: kiểm tra lại SHA256, giải mã toàn bộ khung hình, đối chiếu số khung khai báo, ghi timestamp decoder và sai lệch so với chỉ số frame/FPS; tạo ảnh ghép sáu thời điểm và phiếu rà soát nguồn.
-- Đã chạy trên **205/205 video** trong danh mục tuần 1. **205 khớp hash và giải mã đủ số khung khai báo; 0 lỗi kỹ thuật được ghi nhận trong lần chạy**. Kết quả mới ở `output/Video_Audit_All_20261118/technical-report.json`.
-- Thư mục này có **205 ảnh ghép** và `review.csv` để rà soát; bản khảo sát nhanh 11 video/11 nhóm nằm ở `output/Video_Review_20261118/`.
+- Đã chạy trên **205/205 video** trong danh mục tuần 1. **205 khớp hash và giải mã đủ số khung khai báo; 0 lỗi kỹ thuật được ghi nhận trong lần chạy**. Kết quả mới ở `output/archive/Video_Audit_All_20261118/technical-report.json`.
+- Thư mục này có **205 ảnh ghép** và `review.csv` để rà soát; bản khảo sát nhanh 11 video/11 nhóm nằm ở `output/archive/Video_Review_20261118/`.
 - Đây là kiểm tra kỹ thuật mới, bổ sung cho kiểm kê tuần 1 trước đây chỉ đọc khung đầu. Báo cáo tuần 1 đã bàn giao vẫn là bản chốt tại thời điểm đó.
 - Chưa có video được công cụ phê duyệt cho sự kiện; chưa khóa split, chưa huấn luyện và chưa đo mAP/F1 thực.
 
@@ -31,7 +31,7 @@ Ngày thực hiện: 18/11/2026. Phục vụ PI 1.2 (nguồn và chất lượng
 Từ thư mục dự án, dùng một thư mục kết quả **chưa tồn tại**:
 
 ```powershell
-.\.venv\Scripts\python.exe scripts/screen_videos.py --inventory output/Tuan1_DuLieu/Danh_muc_video.csv --output output/Video_Audit_All_20261118
+.\.venv\Scripts\python.exe scripts/screen_videos.py --inventory output/archive/Tuan1_DuLieu/Danh_muc_video.csv --output output/archive/Video_Audit_All_20261118
 ```
 
 Lệnh trên đã chạy; muốn chạy lại, đổi tên thư mục đích. Thêm `--representatives` để chỉ lấy clip không bị đánh dấu EXCLUDED đầu tiên của mỗi nhóm nguồn khai báo. Đây là cách giảm công rà soát ban đầu, không phải chọn mẫu đại diện thống kê.

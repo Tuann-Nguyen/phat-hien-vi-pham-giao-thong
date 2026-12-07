@@ -1,0 +1,13 @@
+{
+  "file": "D:\\\u0110ATN-K22\\output\\Source_Release_20261201\\traffic-lab-source-20261201T041404764923Z.zip",
+  "sha256": "055b8b751bfb5ee0155b2e5efc8c42d77547645f6c12e9ce5e1f69c0be1f249a",
+  "bytes": 9437044,
+  "source_files": 252,
+  "includes_media_or_weights": false,
+  "verification": "passed",
+  "crc_valid": true,
+  "test_log": "D:\\\u0110ATN-K22\\output\\Source_Release_20261201\\extracted-tests.log",
+  "extracted_source_import_verified": true,
+  "extracted_hashes_verified": true,
+  "test_exit_code": 0
+}

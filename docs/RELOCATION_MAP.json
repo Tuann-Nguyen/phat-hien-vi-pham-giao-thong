@@ -1,0 +1,796 @@
+{
+  "date": "2026-11-30",
+  "policy": "Keep active and transitively referenced output from locked test/model/pilot manifests unchanged; archive history without deleting evidence",
+  "moves": [
+    {
+      "old": "docs/AGENT_REVIEW_AND_ROADMAP.md",
+      "new": "docs/history/AGENT_REVIEW_AND_ROADMAP.md"
+    },
+    {
+      "old": "docs/ANNOTATION_REVIEW_20261118.md",
+      "new": "docs/history/ANNOTATION_REVIEW_20261118.md"
+    },
+    {
+      "old": "docs/COLAB_PILOT_20261119.md",
+      "new": "docs/history/COLAB_PILOT_20261119.md"
+    },
+    {
+      "old": "docs/COLAB_RUN30_REVIEW_20261125.md",
+      "new": "docs/history/COLAB_RUN30_REVIEW_20261125.md"
+    },
+    {
+      "old": "docs/COLAB_RUN35_REVIEW_20261127.md",
+      "new": "docs/history/COLAB_RUN35_REVIEW_20261127.md"
+    },
+    {
+      "old": "docs/COLAB_RUN35_V2_REVIEW_20261129.md",
+      "new": "docs/history/COLAB_RUN35_V2_REVIEW_20261129.md"
+    },
+    {
+      "old": "docs/CONTEXT_FOLLOWUP_20261125.md",
+      "new": "docs/history/CONTEXT_FOLLOWUP_20261125.md"
+    },
+    {
+      "old": "docs/DATA_SOURCE_ACTION_20261119.md",
+      "new": "docs/history/DATA_SOURCE_ACTION_20261119.md"
+    },
+    {
+      "old": "docs/EVENT_CANDIDATES_20261119.md",
+      "new": "docs/history/EVENT_CANDIDATES_20261119.md"
+    },
+    {
+      "old": "docs/FETV_001_DIRECTION_20261121.md",
+      "new": "docs/history/FETV_001_DIRECTION_20261121.md"
+    },
+    {
+      "old": "docs/FETV_DIRECTION_FOLLOWUP.md",
+      "new": "docs/history/FETV_DIRECTION_FOLLOWUP.md"
+    },
+    {
+      "old": "docs/FETV_MEDIAN_20261120.md",
+      "new": "docs/history/FETV_MEDIAN_20261120.md"
+    },
+    {
+      "old": "docs/FRIANT_PIPELINE_20261124.md",
+      "new": "docs/history/FRIANT_PIPELINE_20261124.md"
+    },
+    {
+      "old": "docs/IDIAP_TRAFFIC_JUNCTION_20261123.md",
+      "new": "docs/history/IDIAP_TRAFFIC_JUNCTION_20261123.md"
+    },
+    {
+      "old": "docs/IIHS_TEMPORAL_REVIEW_20261125.md",
+      "new": "docs/history/IIHS_TEMPORAL_REVIEW_20261125.md"
+    },
+    {
+      "old": "docs/MEDICAL_DIAGNOSTIC_20261124.md",
+      "new": "docs/history/MEDICAL_DIAGNOSTIC_20261124.md"
+    },
+    {
+      "old": "docs/MODEL_DATA_BUG_AUDIT_20261125.md",
+      "new": "docs/history/MODEL_DATA_BUG_AUDIT_20261125.md"
+    },
+    {
+      "old": "docs/NJIT_TEMPORAL_REVIEW_20261125.md",
+      "new": "docs/history/NJIT_TEMPORAL_REVIEW_20261125.md"
+    },
+    {
+      "old": "docs/PROJECT_REVIEW_20261119.md",
+      "new": "docs/history/PROJECT_REVIEW_20261119.md"
+    },
+    {
+      "old": "docs/PROJECT_REVIEW_20261124.md",
+      "new": "docs/history/PROJECT_REVIEW_20261124.md"
+    },
+    {
+      "old": "docs/PROJECT_REVIEW_20261125.md",
+      "new": "docs/history/PROJECT_REVIEW_20261125.md"
+    },
+    {
+      "old": "docs/PROJECT_REVIEW_20261126.md",
+      "new": "docs/history/PROJECT_REVIEW_20261126.md"
+    },
+    {
+      "old": "docs/PROJECT_REVIEW_20261128.md",
+      "new": "docs/history/PROJECT_REVIEW_20261128.md"
+    },
+    {
+      "old": "docs/PUBLIC_DATA_ACQUISITION_20261118.md",
+      "new": "docs/history/PUBLIC_DATA_ACQUISITION_20261118.md"
+    },
+    {
+      "old": "docs/QUANGTRUNG_TRACKING_PILOT.md",
+      "new": "docs/history/QUANGTRUNG_TRACKING_PILOT.md"
+    },
+    {
+      "old": "docs/REFERENCE_REVIEW.md",
+      "new": "docs/history/REFERENCE_REVIEW.md"
+    },
+    {
+      "old": "docs/RESEARCH_OPTIMIZATION_PLAN_20261126.md",
+      "new": "docs/history/RESEARCH_OPTIMIZATION_PLAN_20261126.md"
+    },
+    {
+      "old": "docs/REVIEWED_CLIPS_BASELINE_20261125.md",
+      "new": "docs/history/REVIEWED_CLIPS_BASELINE_20261125.md"
+    },
+    {
+      "old": "docs/ROBOFLOW_IMPORT.md",
+      "new": "docs/history/ROBOFLOW_IMPORT.md"
+    },
+    {
+      "old": "docs/RUNTIME_SOURCE_REVIEW_20261123.md",
+      "new": "docs/history/RUNTIME_SOURCE_REVIEW_20261123.md"
+    },
+    {
+      "old": "docs/SENIOR_AI_DATA_REVIEW.md",
+      "new": "docs/history/SENIOR_AI_DATA_REVIEW.md"
+    },
+    {
+      "old": "docs/SENIOR_DATA_REVIEW.md",
+      "new": "docs/history/SENIOR_DATA_REVIEW.md"
+    },
+    {
+      "old": "docs/SENIOR_DEV_CAMERA_REVIEW.md",
+      "new": "docs/history/SENIOR_DEV_CAMERA_REVIEW.md"
+    },
+    {
+      "old": "docs/SIGNAL_PHASE_COMPARISON_20261122.md",
+      "new": "docs/history/SIGNAL_PHASE_COMPARISON_20261122.md"
+    },
+    {
+      "old": "docs/SIGNAL_POSITION_PILOT_20261122.md",
+      "new": "docs/history/SIGNAL_POSITION_PILOT_20261122.md"
+    },
+    {
+      "old": "docs/TEST_VIDEO_CANDIDATES_20261124.md",
+      "new": "docs/history/TEST_VIDEO_CANDIDATES_20261124.md"
+    },
+    {
+      "old": "docs/TRAFFICCAM_ACCEPTANCE_REVIEW_20261119.md",
+      "new": "docs/history/TRAFFICCAM_ACCEPTANCE_REVIEW_20261119.md"
+    },
+    {
+      "old": "docs/TRAFFICCAM_ALIAS_REVIEW_20261119.md",
+      "new": "docs/history/TRAFFICCAM_ALIAS_REVIEW_20261119.md"
+    },
+    {
+      "old": "docs/TRAFFICCAM_BBOX_RECOVERY_REVIEW_20261119.md",
+      "new": "docs/history/TRAFFICCAM_BBOX_RECOVERY_REVIEW_20261119.md"
+    },
+    {
+      "old": "docs/TRAFFICCAM_DIAGNOSTIC_20261119.md",
+      "new": "docs/history/TRAFFICCAM_DIAGNOSTIC_20261119.md"
+    },
+    {
+      "old": "docs/TRAFFICCAM_DIVERSE_REVIEW_20261119.md",
+      "new": "docs/history/TRAFFICCAM_DIVERSE_REVIEW_20261119.md"
+    },
+    {
+      "old": "docs/TRAFFICCAM_EXPANDED_REVIEW_20261119.md",
+      "new": "docs/history/TRAFFICCAM_EXPANDED_REVIEW_20261119.md"
+    },
+    {
+      "old": "docs/TRAFFICCAM_FIRSTFRAME_REVIEW_20261119.md",
+      "new": "docs/history/TRAFFICCAM_FIRSTFRAME_REVIEW_20261119.md"
+    },
+    {
+      "old": "docs/TRAFFICCAM_FULL_REVIEW_20261119.md",
+      "new": "docs/history/TRAFFICCAM_FULL_REVIEW_20261119.md"
+    },
+    {
+      "old": "docs/TRAFFICCAM_SAMPLE_REVIEW_20261119.md",
+      "new": "docs/history/TRAFFICCAM_SAMPLE_REVIEW_20261119.md"
+    },
+    {
+      "old": "docs/TRAFFICCAM_SPLIT_DECISION_20261119.md",
+      "new": "docs/history/TRAFFICCAM_SPLIT_DECISION_20261119.md"
+    },
+    {
+      "old": "docs/UPLOADED_VIDEO_REVIEW_20261118.md",
+      "new": "docs/history/UPLOADED_VIDEO_REVIEW_20261118.md"
+    },
+    {
+      "old": "docs/VIDEO_REVIEW_20261124.md",
+      "new": "docs/history/VIDEO_REVIEW_20261124.md"
+    },
+    {
+      "old": "docs/VIETNAM_SOURCE_REVIEW.md",
+      "new": "docs/history/VIETNAM_SOURCE_REVIEW.md"
+    },
+    {
+      "old": "docs/VNLP_SOURCE_REVIEW.md",
+      "new": "docs/history/VNLP_SOURCE_REVIEW.md"
+    },
+    {
+      "old": "docs/WRONG_WAY_SOURCE_REVIEW_20261121.md",
+      "new": "docs/history/WRONG_WAY_SOURCE_REVIEW_20261121.md"
+    },
+    {
+      "old": "output/AAU_Daylight_Train_V2_Review_20261127",
+      "new": "output/archive/AAU_Daylight_Train_V2_Review_20261127"
+    },
+    {
+      "old": "output/ClipReview_20261124",
+      "new": "output/archive/ClipReview_20261124"
+    },
+    {
+      "old": "output/Colab_Run30_20261125",
+      "new": "output/archive/Colab_Run30_20261125"
+    },
+    {
+      "old": "output/Context_followup_20261125_090333",
+      "new": "output/archive/Context_followup_20261125_090333"
+    },
+    {
+      "old": "output/Defense_Search_20261130",
+      "new": "output/archive/Defense_Search_20261130"
+    },
+    {
+      "old": "output/Defense_Video_Selection_20261129",
+      "new": "output/archive/Defense_Video_Selection_20261129"
+    },
+    {
+      "old": "output/Detector_Eval_Run30_DiagTest_20261125",
+      "new": "output/archive/Detector_Eval_Run30_DiagTest_20261125"
+    },
+    {
+      "old": "output/Detector_Eval_Run30_Val_20261125",
+      "new": "output/archive/Detector_Eval_Run30_Val_20261125"
+    },
+    {
+      "old": "output/Event_Benchmark_NS_20261125_130849",
+      "new": "output/archive/Event_Benchmark_NS_20261125_130849"
+    },
+    {
+      "old": "output/Event_Candidates_20261119",
+      "new": "output/archive/Event_Candidates_20261119"
+    },
+    {
+      "old": "output/FETV_001_Direction_20261121",
+      "new": "output/archive/FETV_001_Direction_20261121"
+    },
+    {
+      "old": "output/FETV_002_014_Review",
+      "new": "output/archive/FETV_002_014_Review"
+    },
+    {
+      "old": "output/FETV_Direction_Followup",
+      "new": "output/archive/FETV_Direction_Followup"
+    },
+    {
+      "old": "output/FETV_Median_20261120",
+      "new": "output/archive/FETV_Median_20261120"
+    },
+    {
+      "old": "output/FETV_groups_20261123",
+      "new": "output/archive/FETV_groups_20261123"
+    },
+    {
+      "old": "output/Friant_pipeline_20261124_143333",
+      "new": "output/archive/Friant_pipeline_20261124_143333"
+    },
+    {
+      "old": "output/Friant_transfer_20261122",
+      "new": "output/archive/Friant_transfer_20261122"
+    },
+    {
+      "old": "output/Full_Review_Sheets_20261125",
+      "new": "output/archive/Full_Review_Sheets_20261125"
+    },
+    {
+      "old": "output/H02_event_figures",
+      "new": "output/archive/H02_event_figures"
+    },
+    {
+      "old": "output/IIHS_temporal_20261125",
+      "new": "output/archive/IIHS_temporal_20261125"
+    },
+    {
+      "old": "output/Idiap_event_D_20261123",
+      "new": "output/archive/Idiap_event_D_20261123"
+    },
+    {
+      "old": "output/Idiap_runtime_20261123_114243",
+      "new": "output/archive/Idiap_runtime_20261123_114243"
+    },
+    {
+      "old": "output/Idiap_runtime_run30_s_20261125",
+      "new": "output/archive/Idiap_runtime_run30_s_20261125"
+    },
+    {
+      "old": "output/Medical_far_20261124_142350",
+      "new": "output/archive/Medical_far_20261124_142350"
+    },
+    {
+      "old": "output/Medical_pipeline_20261124_141321",
+      "new": "output/archive/Medical_pipeline_20261124_141321"
+    },
+    {
+      "old": "output/NJIT_review_20261124",
+      "new": "output/archive/NJIT_review_20261124"
+    },
+    {
+      "old": "output/NJIT_temporal_20261125",
+      "new": "output/archive/NJIT_temporal_20261125"
+    },
+    {
+      "old": "output/New_weights_followup_20261125_120154",
+      "new": "output/archive/New_weights_followup_20261125_120154"
+    },
+    {
+      "old": "output/OTA_Medical_review_5234",
+      "new": "output/archive/OTA_Medical_review_5234"
+    },
+    {
+      "old": "output/OTA_Medical_review_b951",
+      "new": "output/archive/OTA_Medical_review_b951"
+    },
+    {
+      "old": "output/OTA_Monon_User_Review_20261129",
+      "new": "output/archive/OTA_Monon_User_Review_20261129"
+    },
+    {
+      "old": "output/OTA_holdout_plan_20261124",
+      "new": "output/archive/OTA_holdout_plan_20261124"
+    },
+    {
+      "old": "output/Plate_source_review",
+      "new": "output/archive/Plate_source_review"
+    },
+    {
+      "old": "output/QuangTrung_Detail_20261118",
+      "new": "output/archive/QuangTrung_Detail_20261118"
+    },
+    {
+      "old": "output/QuangTrung_student_local_v1",
+      "new": "output/archive/QuangTrung_student_local_v1"
+    },
+    {
+      "old": "output/QuangTrung_tracking_20261121_082627",
+      "new": "output/archive/QuangTrung_tracking_20261121_082627"
+    },
+    {
+      "old": "output/QuangTrung_tracking_20261121_095955",
+      "new": "output/archive/QuangTrung_tracking_20261121_095955"
+    },
+    {
+      "old": "output/QuangTrung_tracking_20261125_120805",
+      "new": "output/archive/QuangTrung_tracking_20261125_120805"
+    },
+    {
+      "old": "output/QuangTrung_tracking_20261125_120902",
+      "new": "output/archive/QuangTrung_tracking_20261125_120902"
+    },
+    {
+      "old": "output/Reviewed_clips_baseline_20261125_081012",
+      "new": "output/archive/Reviewed_clips_baseline_20261125_081012"
+    },
+    {
+      "old": "output/Signal_Comparison_20261122",
+      "new": "output/archive/Signal_Comparison_20261122"
+    },
+    {
+      "old": "output/Signal_Phases_Jackson_20261122",
+      "new": "output/archive/Signal_Phases_Jackson_20261122"
+    },
+    {
+      "old": "output/Signal_Phases_QT_20261122",
+      "new": "output/archive/Signal_Phases_QT_20261122"
+    },
+    {
+      "old": "output/Signal_Position_Pilot_20261122",
+      "new": "output/archive/Signal_Position_Pilot_20261122"
+    },
+    {
+      "old": "output/Step3_verify_20261125_122736",
+      "new": "output/archive/Step3_verify_20261125_122736"
+    },
+    {
+      "old": "output/TE03_signal_review_20261122",
+      "new": "output/archive/TE03_signal_review_20261122"
+    },
+    {
+      "old": "output/TrafficCAM_Alias_Review_20261119",
+      "new": "output/archive/TrafficCAM_Alias_Review_20261119"
+    },
+    {
+      "old": "output/TrafficCAM_Colab_801010_20261125",
+      "new": "output/archive/TrafficCAM_Colab_801010_20261125"
+    },
+    {
+      "old": "output/TrafficCAM_Colab_Pilot_20261119",
+      "new": "output/archive/TrafficCAM_Colab_Pilot_20261119"
+    },
+    {
+      "old": "output/TrafficCAM_Diagnostic_20261119",
+      "new": "output/archive/TrafficCAM_Diagnostic_20261119"
+    },
+    {
+      "old": "output/TrafficCAM_Diagnostic_Validation_20261119",
+      "new": "output/archive/TrafficCAM_Diagnostic_Validation_20261119"
+    },
+    {
+      "old": "output/TrafficCAM_Diverse_Review_20261119",
+      "new": "output/archive/TrafficCAM_Diverse_Review_20261119"
+    },
+    {
+      "old": "output/TrafficCAM_Expanded_Review_20261119",
+      "new": "output/archive/TrafficCAM_Expanded_Review_20261119"
+    },
+    {
+      "old": "output/TrafficCAM_FirstFrame_Review_20261119",
+      "new": "output/archive/TrafficCAM_FirstFrame_Review_20261119"
+    },
+    {
+      "old": "output/TrafficCAM_Full_Review_20261119",
+      "new": "output/archive/TrafficCAM_Full_Review_20261119"
+    },
+    {
+      "old": "output/TrafficCAM_Six_Review_20261119",
+      "new": "output/archive/TrafficCAM_Six_Review_20261119"
+    },
+    {
+      "old": "output/TrafficCAM_Split_Review_20261119",
+      "new": "output/archive/TrafficCAM_Split_Review_20261119"
+    },
+    {
+      "old": "output/Training_Plots_20261124",
+      "new": "output/archive/Training_Plots_20261124"
+    },
+    {
+      "old": "output/Tuan1_DuLieu",
+      "new": "output/archive/Tuan1_DuLieu"
+    },
+    {
+      "old": "output/Tuned_API_smoke_20261124_083200",
+      "new": "output/archive/Tuned_API_smoke_20261124_083200"
+    },
+    {
+      "old": "output/Uploaded_Video_Review_20261118",
+      "new": "output/archive/Uploaded_Video_Review_20261118"
+    },
+    {
+      "old": "output/Usmankhujaev_inspect",
+      "new": "output/archive/Usmankhujaev_inspect"
+    },
+    {
+      "old": "output/Val_Conf_Ablation_20261125",
+      "new": "output/archive/Val_Conf_Ablation_20261125"
+    },
+    {
+      "old": "output/Video_Audit_All_20261118",
+      "new": "output/archive/Video_Audit_All_20261118"
+    },
+    {
+      "old": "output/Video_Review_20261118",
+      "new": "output/archive/Video_Review_20261118"
+    },
+    {
+      "old": "output/VnTraffic_runtime_20261123_110842",
+      "new": "output/archive/VnTraffic_runtime_20261123_110842"
+    },
+    {
+      "old": "output/WrongWay_Sources_Review",
+      "new": "output/archive/WrongWay_Sources_Review"
+    },
+    {
+      "old": "output/Wrong_Way_Source_Review_20261121",
+      "new": "output/archive/Wrong_Way_Source_Review_20261121"
+    },
+    {
+      "old": "output/Zenodo_Traffic_Followup_20261121",
+      "new": "output/archive/Zenodo_Traffic_Followup_20261121"
+    },
+    {
+      "old": "output/Zenodo_video1_20261124",
+      "new": "output/archive/Zenodo_video1_20261124"
+    },
+    {
+      "old": "output/images",
+      "new": "output/archive/images"
+    },
+    {
+      "old": "output/trafficcam-local30-20261121-083433",
+      "new": "output/archive/trafficcam-local30-20261121-083433"
+    },
+    {
+      "old": "output/ultralytics",
+      "new": "output/archive/ultralytics"
+    },
+    {
+      "old": "work/context-followup.log",
+      "new": "work/logs/context-followup.log"
+    },
+    {
+      "old": "work/defense-pair-20261130.log",
+      "new": "work/logs/defense-pair-20261130.log"
+    },
+    {
+      "old": "work/friant-pipeline.log",
+      "new": "work/logs/friant-pipeline.log"
+    },
+    {
+      "old": "work/idiap-runtime-20261123.log",
+      "new": "work/logs/idiap-runtime-20261123.log"
+    },
+    {
+      "old": "work/medical-far.log",
+      "new": "work/logs/medical-far.log"
+    },
+    {
+      "old": "work/medical-pipeline.log",
+      "new": "work/logs/medical-pipeline.log"
+    },
+    {
+      "old": "work/ota-holdout-samples.log",
+      "new": "work/logs/ota-holdout-samples.log"
+    },
+    {
+      "old": "work/project-review-probes-20261126.log",
+      "new": "work/logs/project-review-probes-20261126.log"
+    },
+    {
+      "old": "work/quangtrung-s-run.log",
+      "new": "work/logs/quangtrung-s-run.log"
+    },
+    {
+      "old": "work/reviewed-clips-baseline.log",
+      "new": "work/logs/reviewed-clips-baseline.log"
+    },
+    {
+      "old": "work/smoke-tuned-api.log",
+      "new": "work/logs/smoke-tuned-api.log"
+    },
+    {
+      "old": "work/tests-20261121-chapter3.log",
+      "new": "work/logs/tests-20261121-chapter3.log"
+    },
+    {
+      "old": "work/tests-20261121-continue.log",
+      "new": "work/logs/tests-20261121-continue.log"
+    },
+    {
+      "old": "work/tests-20261121-event-acceptance.log",
+      "new": "work/logs/tests-20261121-event-acceptance.log"
+    },
+    {
+      "old": "work/tests-20261121-tracking-compare.log",
+      "new": "work/logs/tests-20261121-tracking-compare.log"
+    },
+    {
+      "old": "work/tests-20261122-friant-transfer.log",
+      "new": "work/logs/tests-20261122-friant-transfer.log"
+    },
+    {
+      "old": "work/tests-20261122-signal-position.log",
+      "new": "work/logs/tests-20261122-signal-position.log"
+    },
+    {
+      "old": "work/tests-20261122-signal-safety.log",
+      "new": "work/logs/tests-20261122-signal-safety.log"
+    },
+    {
+      "old": "work/tests-20261122-te03.log",
+      "new": "work/logs/tests-20261122-te03.log"
+    },
+    {
+      "old": "work/tests-20261123-idiap.log",
+      "new": "work/logs/tests-20261123-idiap.log"
+    },
+    {
+      "old": "work/tests-20261123-reviewed-events.log",
+      "new": "work/logs/tests-20261123-reviewed-events.log"
+    },
+    {
+      "old": "work/tests-20261123-runtime.log",
+      "new": "work/logs/tests-20261123-runtime.log"
+    },
+    {
+      "old": "work/tests-20261124-alignment.log",
+      "new": "work/logs/tests-20261124-alignment.log"
+    },
+    {
+      "old": "work/tests-20261124-annotation-node.log",
+      "new": "work/logs/tests-20261124-annotation-node.log"
+    },
+    {
+      "old": "work/tests-20261124-colab30-preparation.log",
+      "new": "work/logs/tests-20261124-colab30-preparation.log"
+    },
+    {
+      "old": "work/tests-20261124-extracted-source.log",
+      "new": "work/logs/tests-20261124-extracted-source.log"
+    },
+    {
+      "old": "work/tests-20261124-friant.log",
+      "new": "work/logs/tests-20261124-friant.log"
+    },
+    {
+      "old": "work/tests-20261124-holdout-screen.log",
+      "new": "work/logs/tests-20261124-holdout-screen.log"
+    },
+    {
+      "old": "work/tests-20261124-medical-far.log",
+      "new": "work/logs/tests-20261124-medical-far.log"
+    },
+    {
+      "old": "work/tests-20261124-medical.log",
+      "new": "work/logs/tests-20261124-medical.log"
+    },
+    {
+      "old": "work/tests-20261124-newvideos.log",
+      "new": "work/logs/tests-20261124-newvideos.log"
+    },
+    {
+      "old": "work/tests-20261124-project-review.log",
+      "new": "work/logs/tests-20261124-project-review.log"
+    },
+    {
+      "old": "work/tests-20261124-training-plots.log",
+      "new": "work/logs/tests-20261124-training-plots.log"
+    },
+    {
+      "old": "work/tests-20261125-context-and-patience.log",
+      "new": "work/logs/tests-20261125-context-and-patience.log"
+    },
+    {
+      "old": "work/tests-20261125-extracted-source.log",
+      "new": "work/logs/tests-20261125-extracted-source.log"
+    },
+    {
+      "old": "work/tests-20261125-final-verified.log",
+      "new": "work/logs/tests-20261125-final-verified.log"
+    },
+    {
+      "old": "work/tests-20261125-final.log",
+      "new": "work/logs/tests-20261125-final.log"
+    },
+    {
+      "old": "work/tests-20261125-iihs-label.log",
+      "new": "work/logs/tests-20261125-iihs-label.log"
+    },
+    {
+      "old": "work/tests-20261125-njit-label.log",
+      "new": "work/logs/tests-20261125-njit-label.log"
+    },
+    {
+      "old": "work/tests-20261125-patience.log",
+      "new": "work/logs/tests-20261125-patience.log"
+    },
+    {
+      "old": "work/tests-20261125-polish-step1.log",
+      "new": "work/logs/tests-20261125-polish-step1.log"
+    },
+    {
+      "old": "work/tests-20261125-project-review.log",
+      "new": "work/logs/tests-20261125-project-review.log"
+    },
+    {
+      "old": "work/tests-20261125-reviewed-baseline.log",
+      "new": "work/logs/tests-20261125-reviewed-baseline.log"
+    },
+    {
+      "old": "work/tests-20261125-step2.log",
+      "new": "work/logs/tests-20261125-step2.log"
+    },
+    {
+      "old": "work/tests-20261125-step3.log",
+      "new": "work/logs/tests-20261125-step3.log"
+    },
+    {
+      "old": "work/tests-20261125-step5.log",
+      "new": "work/logs/tests-20261125-step5.log"
+    },
+    {
+      "old": "work/tests-20261125-step6.log",
+      "new": "work/logs/tests-20261125-step6.log"
+    },
+    {
+      "old": "work/tests-20261126-full-review.log",
+      "new": "work/logs/tests-20261126-full-review.log"
+    },
+    {
+      "old": "work/tests-20261127-extracted-source.log",
+      "new": "work/logs/tests-20261127-extracted-source.log"
+    },
+    {
+      "old": "work/tests-defense-pack-20261130.log",
+      "new": "work/logs/tests-defense-pack-20261130.log"
+    },
+    {
+      "old": "work/tests-defense-pair-20261130.log",
+      "new": "work/logs/tests-defense-pair-20261130.log"
+    },
+    {
+      "old": "work/tests-defense-video-20261129.log",
+      "new": "work/logs/tests-defense-video-20261129.log"
+    },
+    {
+      "old": "work/tests-defense-video-final-20261129.log",
+      "new": "work/logs/tests-defense-video-final-20261129.log"
+    },
+    {
+      "old": "work/tests-latest.log",
+      "new": "work/logs/tests-latest.log"
+    },
+    {
+      "old": "work/tests-phase2-20261127.log",
+      "new": "work/logs/tests-phase2-20261127.log"
+    },
+    {
+      "old": "work/tests-plate-proposal-20261121.log",
+      "new": "work/logs/tests-plate-proposal-20261121.log"
+    },
+    {
+      "old": "work/tests-signal-preview-20261122.log",
+      "new": "work/logs/tests-signal-preview-20261122.log"
+    },
+    {
+      "old": "work/vntraffic-runtime-20261123.log",
+      "new": "work/logs/vntraffic-runtime-20261123.log"
+    },
+    {
+      "old": "output/Bao_cao_tien_do_Nguyen_Dac_Tuan_2026-11-21.docx",
+      "new": "output/archive/Bao_cao_tien_do_Nguyen_Dac_Tuan_2026-11-21.docx"
+    },
+    {
+      "old": "output/H02_Ban_thao_bao_cao_20261125.docx",
+      "new": "output/archive/H02_Ban_thao_bao_cao_20261125.docx"
+    },
+    {
+      "old": "output/H02_Colab_30_epoch.ipynb",
+      "new": "output/archive/H02_Colab_30_epoch.ipynb"
+    },
+    {
+      "old": "output/H02_Colab_801010_30_epoch.ipynb",
+      "new": "output/archive/H02_Colab_801010_30_epoch.ipynb"
+    },
+    {
+      "old": "output/Minh_chung_Tuan1_Nguyen_Dac_Tuan.zip",
+      "new": "output/archive/Minh_chung_Tuan1_Nguyen_Dac_Tuan.zip"
+    },
+    {
+      "old": "output/QuangTrung_student_local_v1.zip",
+      "new": "output/archive/QuangTrung_student_local_v1.zip"
+    },
+    {
+      "old": "output/run35-v2-results.zip",
+      "new": "output/archive/run35-v2-results.zip"
+    },
+    {
+      "old": "output/TrafficLab_Source_20261124.zip",
+      "new": "output/archive/TrafficLab_Source_20261124.zip"
+    },
+    {
+      "old": "output/VnTraffic_Manual_Label_Batch01.zip",
+      "new": "output/archive/VnTraffic_Manual_Label_Batch01.zip"
+    },
+    {
+      "old": "output/TrafficLab_Source_20261125.zip",
+      "new": "output/archive/TrafficLab_Source_20261125.zip"
+    },
+    {
+      "old": "output/TrafficLab_Source_20261127.zip",
+      "new": "output/archive/TrafficLab_Source_20261127.zip"
+    }
+  ],
+  "retained_due_to_access": [],
+  "protected_outputs": [
+    "Colab_Run35_801010_20261127",
+    "Colab_Run35_v2_20261129",
+    "Defense_Demo_20261129",
+    "Defense_Pair_20261130",
+    "Defense_QuangTrung_Clean_20261129",
+    "Defense_Videos_20261130",
+    "Detector_Eval_Test_Viaduct_20261129",
+    "Event_Benchmark_PostR1_20261127",
+    "Event_Benchmark_Run35_v2_20261129",
+    "Event_Test_Run35_v2_20261129",
+    "IIHS_review_20261124",
+    "Idiap_runtime_run35_v2_s_20261129",
+    "Idiap_source_20261123",
+    "OTA_Monon_review",
+    "TrafficCAM_Colab_801010_v2_20261127"
+  ]
+}

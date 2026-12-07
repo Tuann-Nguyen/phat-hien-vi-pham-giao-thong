@@ -1,0 +1,74 @@
+{
+  "name": "aventura development v1",
+  "signals": [
+    {
+      "id": "approach",
+      "roi": [
+        0.307,
+        0.016,
+        0.34,
+        0.06
+      ]
+    }
+  ],
+  "zones": [
+    {
+      "id": "approach",
+      "polygon": [
+        [
+          0.32,
+          0.47
+        ],
+        [
+          0.97,
+          0.5
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0.6,
+          1
+        ]
+      ],
+      "allowed_direction": [
+        -0.55,
+        -0.83
+      ],
+      "signal_id": "approach",
+      "stop_line": [
+        [
+          0.37,
+          0.6
+        ],
+        [
+          0.99,
+          0.7
+        ]
+      ],
+      "crossing_direction": [
+        -0.55,
+        -0.83
+      ]
+    }
+  ],
+  "vehicle_classes": [
+    "car",
+    "motorcycle"
+  ],
+  "tracker_type": "bytetrack",
+  "confidence_threshold": null,
+  "signal_smoothing_window": 5,
+  "max_track_gap": 1.0,
+  "wrong_way": {
+    "min_duration": 0.6,
+    "min_displacement": 0.03,
+    "cosine_threshold": -0.5
+  },
+  "red_light": {
+    "min_red_duration": 0.2,
+    "max_unknown_gap": 0.15,
+    "line_margin": 0.01
+  }
+}

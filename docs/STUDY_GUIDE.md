@@ -1,6 +1,6 @@
 # Hướng dẫn học và giải thích đồ án
 
-Tài liệu này giúp Nguyễn Đắc Tuấn hiểu, chạy thử và tự giải thích hệ thống theo đề cương H02. Đề tài tập trung vào **vượt đèn đỏ và đi ngược chiều**, từ video ghi sẵn, camera cố định, ban ngày. Kết quả tự động là sự kiện nghi vi phạm để người dùng xem lại. Nhận dạng biển số, đo tốc độ, xử phạt và triển khai trực tiếp camera nằm ngoài yêu cầu bắt buộc.
+Tài liệu này giúp Nguyễn Đắc Tuấn hiểu, chạy thử và tự giải thích hệ thống theo đề cương H02. Để ôn tập nhanh toàn bộ công thức, số liệu chốt `run35-v2`, kịch bản diễn luyện 7 phút và 20 câu hỏi phản biện hội đồng, xem thêm [Cẩm nang Ôn tập & Diễn luyện Bảo vệ](DEFENSE_REHEARSAL_GUIDE.md). Đề tài tập trung vào **vượt đèn đỏ và đi ngược chiều**, từ video ghi sẵn, camera cố định, ban ngày. Kết quả tự động là sự kiện nghi vi phạm để người dùng xem lại. Nhận dạng biển số, đo tốc độ, xử phạt và triển khai trực tiếp camera nằm ngoài yêu cầu bắt buộc.
 
 ## Luồng xử lý cần hiểu trước
 

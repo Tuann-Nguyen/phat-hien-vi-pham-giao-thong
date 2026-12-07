@@ -1,0 +1,32 @@
+{
+  "video_id": "kingsport-normal-a",
+  "duration_seconds": 3.003,
+  "annotator": "Codex AI visual reviewer; not student-created or independently human-adjudicated labels",
+  "reviewed_full_video": false,
+  "position_convention": "normalized_bottom_center",
+  "source": {
+    "video_id": "kingsport-normal-a",
+    "prepared_sha256": "802f04b5410778074bb4733689224f08bbb5ccc58a088047481e6edf7c868693",
+    "source_sha256": "dc423975cb3cd5114f18cdbbc118a705de247f0b5aac4ce50bb50a60d09738b3",
+    "source_url": "https://www.kingsporttn.gov/city-services/police-department/operations_bureau/traffic_unit/red_light_examples/",
+    "frame_interval": [
+      0,
+      90
+    ],
+    "source_time_offset_seconds": 0.0
+  },
+  "events": [],
+  "normal_intervals": [
+    {
+      "start": 0,
+      "end": 3.003,
+      "kinds": [
+        "red_light",
+        "wrong_way"
+      ],
+      "basis": "Near approach empty; no target vehicle crosses during selected first three seconds"
+    }
+  ],
+  "human_adjudication": "pending",
+  "labels_prepared_before_model_output": true
+}

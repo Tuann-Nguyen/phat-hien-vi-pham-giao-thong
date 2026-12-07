@@ -39,12 +39,52 @@ def sha256(path):
     return digest.hexdigest()
 
 
-def validate(manifest_path):
+def _discover_adjudications(manifest_path, root, candidates):
+    """Load explicit and directory-level adjudication sidecars keyed by video_id."""
+    sidecars = {}
+    candidate_ids = {str(v.get("video_id", "")).strip() for v in candidates if isinstance(v, dict)}
+    search_files = sorted(manifest_path.parent.glob("*adjudication*.json"))
+    for video in candidates:
+        if not isinstance(video, dict):
+            continue
+        rel = str(video.get("adjudication_path", "")).strip()
+        if rel:
+            p = (manifest_path.parent / rel).resolve()
+            if not p.is_file():
+                p = (root / rel).resolve()
+            if p.is_file() and p not in search_files:
+                search_files.append(p)
+    for sc_path in search_files:
+        try:
+            payload = json.loads(sc_path.read_text(encoding="utf-8-sig"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        if not isinstance(payload, dict):
+            continue
+        vid = str(payload.get("video_id", "")).strip()
+        if not vid or (candidate_ids and vid not in candidate_ids):
+            continue
+        status = str(payload.get("status", "")).strip()
+        try:
+            rel_sc = sc_path.resolve().relative_to(root).as_posix()
+        except ValueError:
+            rel_sc = sc_path.name
+        sidecars[vid] = {
+            "video_id": vid,
+            "status": status,
+            "sidecar": rel_sc,
+            "affected_claims": str(payload.get("affected_claims", "")).strip(),
+        }
+    return sidecars
+
+
+def validate(manifest_path, *, strict_adjudication=False):
     manifest_path = Path(manifest_path)
     parents = manifest_path.resolve().parents
     root = parents[2] if len(parents) > 2 else parents[-1]
     data = json.loads(manifest_path.read_text(encoding="utf-8-sig"))
     errors = []
+    warnings = []
     if not isinstance(data, dict):
         return {"valid": False, "locked": False, "errors": ["Manifest phải là object JSON"]}
 
@@ -53,6 +93,7 @@ def validate(manifest_path):
     if not isinstance(candidates, list):
         return {"valid": False, "locked": locked, "errors": ["Thiếu danh sách videos"]}
 
+    sidecars = _discover_adjudications(manifest_path, root, candidates)
     accepted = []
     seen_video_ids = set()
     seen_paths = {}
@@ -61,6 +102,9 @@ def validate(manifest_path):
     source_groups = set()
     camera_groups = set()
     class_counts = {"red_light": 0, "wrong_way": 0}
+    effective_class_counts = {"red_light": 0, "wrong_way": 0}
+    disputed_videos = []
+    pending_adjudication_videos = []
     normal_count = 0
     pilot_sha256 = set()
     pilots_manifest = root / "data" / "real-pilots" / "manifest.json"
@@ -217,6 +261,13 @@ def validate(manifest_path):
                 errors.append(
                     f"{video_id}: duration_seconds ({duration}) không khớp thời lượng video ({expected_duration:.3f}s)"
                 )
+            sc_info = sidecars.get(video_id)
+            is_disputed = bool(sc_info and sc_info["status"].lower().startswith("disputed"))
+            if is_disputed:
+                disputed_videos.append(sc_info)
+            if (data.get("human_adjudication") == "pending"
+                    or review.get("human_adjudication") == "pending"):
+                pending_adjudication_videos.append(video_id)
             max_ts = min(duration, expected_duration + 0.5 / fps_val) if expected_duration is not None else duration
             for event in events:
                 if not isinstance(event, dict):
@@ -237,8 +288,25 @@ def validate(manifest_path):
                     errors.append(f"{video_id}: tồn tại event chưa verified")
                 else:
                     class_counts[event["kind"]] += 1
+                    if not is_disputed:
+                        effective_class_counts[event["kind"]] += 1
             if video["normal_suitability"] == "accepted" and not events:
                 normal_count += 1
+
+    if disputed_videos:
+        names = ", ".join(item["video_id"] for item in disputed_videos)
+        warnings.append(
+            f"Cảnh báo phân xử: tồn tại video đang disputed ({names}); "
+            "không dùng các chỉ số TP/Recall/F1 phụ thuộc ca này làm kết quả xác nhận."
+        )
+    if pending_adjudication_videos or data.get("human_adjudication") == "pending":
+        warnings.append("Cảnh báo phân xử: còn nhãn ở trạng thái human_adjudication=pending.")
+
+    adjudicated_clean = (
+        not disputed_videos
+        and not pending_adjudication_videos
+        and data.get("human_adjudication") != "pending"
+    )
 
     if locked:
         if not accepted:
@@ -251,6 +319,16 @@ def validate(manifest_path):
             errors.append("Tập locked thiếu ít nhất một video bình thường đã duyệt")
         if len(source_groups) < 2:
             errors.append("Tập locked cần ít nhất hai source_group độc lập")
+        if strict_adjudication:
+            if disputed_videos:
+                names = ", ".join(item["video_id"] for item in disputed_videos)
+                errors.append(f"Strict adjudication: tồn tại video disputed ({names})")
+            if pending_adjudication_videos or data.get("human_adjudication") == "pending":
+                errors.append("Strict adjudication: còn nhãn chưa được người độc lập phân xử (pending)")
+            if effective_class_counts["red_light"] < 1:
+                errors.append("Strict adjudication: thiếu ground truth vượt đèn đỏ không tranh luận")
+            if effective_class_counts["wrong_way"] < 1:
+                errors.append("Strict adjudication: thiếu ground truth đi ngược chiều không tranh luận")
     else:
         if accepted:
             errors.append("Còn video accepted nhưng manifest chưa được khóa")
@@ -263,7 +341,12 @@ def validate(manifest_path):
         "source_groups": sorted(source_groups),
         "camera_groups": sorted(camera_groups),
         "event_ground_truth": class_counts,
+        "effective_event_ground_truth": effective_class_counts,
         "normal_video_count": normal_count,
+        "adjudicated_clean": adjudicated_clean,
+        "disputed_videos": disputed_videos,
+        "pending_adjudication_videos": sorted(set(pending_adjudication_videos)),
+        "warnings": warnings,
         "errors": errors,
         "limitations": [
             "Không tự xác minh quyền media, đèn–làn, hướng hợp lệ hoặc full-video review.",
@@ -281,8 +364,10 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("manifest")
     parser.add_argument("--csv-output")
+    parser.add_argument("--strict-adjudication", action="store_true",
+                        help="Từ chối manifest nếu có sidecar disputed hoặc human_adjudication=pending")
     args = parser.parse_args()
-    result = validate(args.manifest)
+    result = validate(args.manifest, strict_adjudication=args.strict_adjudication)
     if args.csv_output:
         out = Path(args.csv_output)
         out.parent.mkdir(parents=True, exist_ok=True)

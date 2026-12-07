@@ -6,7 +6,7 @@
 
 ## Lô đầu tiên
 
-Đã chuẩn bị 30 ảnh chưa gán nhãn tại `data/annotation/vn-batch01/images/train/`, lấy từ video VnTraffic 17 giây ở nút giao Quang Trung – Lê Trọng Tấn, Hà Nội. Gói `output/VnTraffic_Manual_Label_Batch01.zip` chỉ gồm ảnh gốc trích video và thông tin nguồn, không có nhãn dự đoán. Nguồn Zenodo cấp CC BY 4.0; giữ phần ghi công khi sử dụng. Toàn bộ lô cùng một video nên chỉ là một nhóm nguồn train/pilot, chưa phải bộ train/val/test hoàn chỉnh.
+Đã chuẩn bị 30 ảnh chưa gán nhãn tại `data/annotation/vn-batch01/images/train/`, lấy từ video VnTraffic 17 giây ở nút giao Quang Trung – Lê Trọng Tấn, Hà Nội. Gói `output/archive/VnTraffic_Manual_Label_Batch01.zip` chỉ gồm ảnh gốc trích video và thông tin nguồn, không có nhãn dự đoán. Nguồn Zenodo cấp CC BY 4.0; giữ phần ghi công khi sử dụng. Toàn bộ lô cùng một video nên chỉ là một nhóm nguồn train/pilot, chưa phải bộ train/val/test hoàn chỉnh.
 
 Bắt đầu 30–50 ảnh từ nguồn Việt Nam đã kiểm tra, không phải số lượng bắt buộc để nghiệm thu. Gán 5 ảnh đầu trước để thống nhất quy ước, rồi mới làm tiếp. Bộ dữ liệu huấn luyện cuối cần đa dạng cảnh và đủ mẫu; 30–50 ảnh chỉ là lô học quy trình.
 
@@ -53,4 +53,4 @@ Nguồn để học phát hiện xe chưa chắc có cảnh vi phạm hoặc đ�
 
 ## Nhập nhãn và kiểm chứng sự kiện
 
-Đọc [ROBOFLOW_IMPORT.md](ROBOFLOW_IMPORT.md) trước khi tạo version ZIP: giữ ảnh gốc, không resize/crop/letterbox/rotation/augmentation khi nhập lần đầu. Script gắn nhãn vào nguồn gốc và bỏ split ngẫu nhiên của Roboflow. Đọc [EVENT_ANNOTATION.md](EVENT_ANNOTATION.md) để dùng trang nhãn sự kiện; nhãn xe không thay nhãn vi phạm.
+Đọc [ROBOFLOW_IMPORT.md](history/ROBOFLOW_IMPORT.md) trước khi tạo version ZIP: giữ ảnh gốc, không resize/crop/letterbox/rotation/augmentation khi nhập lần đầu. Script gắn nhãn vào nguồn gốc và bỏ split ngẫu nhiên của Roboflow. Đọc [EVENT_ANNOTATION.md](EVENT_ANNOTATION.md) để dùng trang nhãn sự kiện; nhãn xe không thay nhãn vi phạm.

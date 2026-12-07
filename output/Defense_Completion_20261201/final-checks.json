@@ -1,0 +1,14 @@
+{
+  "index_local_links_valid": true,
+  "docs_links_valid": true,
+  "freeze_tamper_test": {
+    "rejected": true,
+    "reason": "Frozen review input changed",
+    "exit_code": 1
+  },
+  "strict_disputed_gate": {
+    "blocked": true,
+    "exit_code": 1
+  },
+  "proposal_unchanged_from_git_head": true
+}

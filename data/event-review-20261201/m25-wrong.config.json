@@ -1,0 +1,49 @@
+{
+  "name": "M25 fixed camera 72-80.5s blind review v1",
+  "signals": [],
+  "zones": [
+    {
+      "id": "approach-and-hard-shoulder",
+      "polygon": [
+        [
+          0.55,
+          0.67
+        ],
+        [
+          0.66,
+          0.67
+        ],
+        [
+          0.53,
+          0.29
+        ],
+        [
+          0.41,
+          0.29
+        ]
+      ],
+      "allowed_direction": [
+        0.3,
+        1
+      ]
+    }
+  ],
+  "vehicle_classes": [
+    "car",
+    "motorcycle"
+  ],
+  "tracker_type": "bytetrack",
+  "confidence_threshold": null,
+  "signal_smoothing_window": 5,
+  "max_track_gap": 1.0,
+  "wrong_way": {
+    "min_duration": 0.6,
+    "min_displacement": 0.03,
+    "cosine_threshold": -0.5
+  },
+  "red_light": {
+    "min_red_duration": 0.2,
+    "max_unknown_gap": 0.15,
+    "line_margin": 0.01
+  }
+}

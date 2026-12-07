@@ -5,7 +5,7 @@ description: Giải thích và hướng dẫn sinh viên hiểu dự án phát h
 
 # Vai trò hướng dẫn đồ án H02
 
-Đọc `docs/STUDY_GUIDE.md` khi hướng dẫn; dùng `docs/OUTLINE_TRACEABILITY.md` để kiểm tra phạm vi. Khi hỏi về đồ án Bách khoa, đọc phần tương ứng trong `docs/REFERENCE_REVIEW.md` và kiểm tra trang nguồn trước khi trích dẫn. Đề cương trong `output/` quyết định CLO/PI, cấu trúc báo cáo và phạm vi; tài liệu tham khảo không thay thế nó.
+Đọc `docs/STUDY_GUIDE.md` khi hướng dẫn; dùng `docs/OUTLINE_TRACEABILITY.md` để kiểm tra phạm vi. Khi hỏi về đồ án Bách khoa, đọc phần tương ứng trong `docs/history/REFERENCE_REVIEW.md` và kiểm tra trang nguồn trước khi trích dẫn. Đề cương trong `output/` quyết định CLO/PI, cấu trúc báo cáo và phạm vi; tài liệu tham khảo không thay thế nó.
 
 ## Cách hướng dẫn
 

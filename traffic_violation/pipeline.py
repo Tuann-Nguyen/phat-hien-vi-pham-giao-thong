@@ -7,6 +7,7 @@ import math
 import time
 import os
 import subprocess
+import threading
 import cv2
 
 from .engine import CameraConfig, TrackObservation, ViolationEngine
@@ -21,21 +22,60 @@ def write_jpeg(path, frame):
     Path(path).write_bytes(encoded.tobytes())
 
 
+def transcode_h264(source, target):
+    """Transcode a video to browser-compatible H264 MP4 atomically at target."""
+    import imageio_ffmpeg
+    source = Path(source)
+    target = Path(target)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    temp = target.with_name(f'{target.stem}.{os.getpid()}.{threading.get_ident()}.tmp.mp4')
+    command = [imageio_ffmpeg.get_ffmpeg_exe(), '-hide_banner', '-loglevel', 'error', '-y',
+               '-i', str(source), '-an', '-vf', 'pad=ceil(iw/2)*2:ceil(ih/2)*2',
+               '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '24', '-pix_fmt', 'yuv420p',
+               '-movflags', '+faststart', str(temp)]
+    flags = getattr(subprocess, 'CREATE_NO_WINDOW', 0)
+    result = subprocess.run(command, capture_output=True, timeout=600, creationflags=flags)
+    if result.returncode or not temp.is_file():
+        temp.unlink(missing_ok=True)
+        raise ValueError('Không chuyển được video sang H264: ' + result.stderr.decode(errors='replace')[-300:])
+    temp.replace(target)
+    return target
+
+
 def browser_video(path):
     """Transcode fallback mp4v into browser-compatible H264 with bundled ffmpeg."""
-    import imageio_ffmpeg
     path = Path(path)
-    target = path.with_name(path.stem+'.browser.mp4')
-    command = [imageio_ffmpeg.get_ffmpeg_exe(),'-hide_banner','-loglevel','error','-y',
-               '-i',str(path),'-an','-vf','pad=ceil(iw/2)*2:ceil(ih/2)*2',
-               '-c:v','libx264','-preset','veryfast','-crf','24','-pix_fmt','yuv420p',
-               '-movflags','+faststart',str(target)]
-    flags = getattr(subprocess,'CREATE_NO_WINDOW',0)
-    result = subprocess.run(command,capture_output=True,timeout=600,creationflags=flags)
-    if result.returncode or not target.is_file():
-        target.unlink(missing_ok=True)
-        raise ValueError('Không chuyển được video sang H264: '+result.stderr.decode(errors='replace')[-300:])
-    target.replace(path)
+    return transcode_h264(path, path)
+
+
+def is_browser_h264_mp4(path):
+    """Return True only for MP4 files already using an H264 video stream."""
+    path = Path(path)
+    if path.suffix.lower() != '.mp4' or not path.is_file():
+        return False
+    cap = cv2.VideoCapture(str(path))
+    try:
+        if not cap.isOpened():
+            return False
+        code = int(cap.get(cv2.CAP_PROP_FOURCC))
+        fourcc = ''.join(chr((code >> (8 * idx)) & 0xFF) for idx in range(4)).lower()
+        return fourcc in {'avc1', 'h264', 'x264'}
+    finally:
+        cap.release()
+
+
+def ensure_browser_video(source, cache_path):
+    """Return a browser-playable video path, caching H264 MP4 outside raw uploads."""
+    source = Path(source)
+    if is_browser_h264_mp4(source):
+        return source
+    cache_path = Path(cache_path)
+    if cache_path.is_file() and cache_path.stat().st_mtime_ns >= source.stat().st_mtime_ns:
+        return cache_path
+    try:
+        return transcode_h264(source, cache_path)
+    except (OSError, ValueError, ImportError, subprocess.SubprocessError):
+        return source
 
 
 def video_info(path):

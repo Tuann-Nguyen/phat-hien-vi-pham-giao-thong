@@ -1,0 +1,24 @@
+{
+  "created_utc": "2026-12-01T00:40:56.061615+00:00",
+  "files": {
+    "kingsport-normal-a.config.json": "9cf3ccf4b57c90ebb54757c8730408a232dd4e40557900f7b9d93d2f639d55ac",
+    "kingsport-normal-a.mp4": "802f04b5410778074bb4733689224f08bbb5ccc58a088047481e6edf7c868693",
+    "kingsport-normal-a.review.json": "6d052b38c8724a6dfaafeb006ba0800c89577dd8c61b88cf9460f237ccc2ae48",
+    "kingsport-normal-b.config.json": "9cf3ccf4b57c90ebb54757c8730408a232dd4e40557900f7b9d93d2f639d55ac",
+    "kingsport-normal-b.mp4": "87663213d7918028f2d11bcc694d690590b31dd5049f242442db52800fcde722",
+    "kingsport-normal-b.review.json": "19e527f9515266014696412542777251f3640c329fdfc12f1c81b2db32a35665",
+    "kingsport-red.config.json": "9cf3ccf4b57c90ebb54757c8730408a232dd4e40557900f7b9d93d2f639d55ac",
+    "kingsport-red.mp4": "96cfa7edd3e6b185b407bc5a75855bcdcf108ae67d85a95c2f537a99712339ec",
+    "kingsport-red.review.json": "2cc6e4c9941c9e4522b7d2e45a94342ba2236dc688137515e5db20e26af18d18",
+    "m25-wrong.config.json": "1a73765caafffcfdaf1ede9d0d0fe9fe432c7312820efd8a12c0f358138fd904",
+    "m25-wrong.mp4": "7d55cf6e2838840c256d8960144aa49fe28c0ed76610cddf857fe61c7802c2c6",
+    "m25-wrong.review.json": "84c8d7a45398c7914d4a9f1dd3d6ab9b594b93107f0fa6e877937f2db0b6700c",
+    "manifest.json": "8ddcd009a5131b1f9e0d3a37b3b51fc63952a42fa7efd2dfa9b20bf6406ebc10"
+  },
+  "checkpoints": {
+    "s": "40cde1dc8f7f1257e2c38f882e53e863cd514d549e66e9327e83da05fd91c5ee",
+    "n": "be7f04ec0634d7096bf654cf9d11acc55187275fcb805c8ff576196ca456d09d"
+  },
+  "engine_thresholds_unchanged": true,
+  "official_test_locked": false
+}

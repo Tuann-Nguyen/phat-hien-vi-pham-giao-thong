@@ -1,0 +1,15 @@
+{
+  "created_utc": "2026-12-01T01:26:52.092390+00:00",
+  "files": {
+    "manifest.json": "50c24dfa60194a988ef05182a93dc43ce9dc3cb9b0bcbf4e6c3d27d0fa2d1465",
+    "ninghai-wrong.config.json": "f87cf15990f6caa17454af3148cc18822c7a6942ec429c1dd4116c7ef1a555cc",
+    "ninghai-wrong.mp4": "94a79e3696762441817b5ae66851672340c35e98ed6a1c8bedf041ef9f20ace4",
+    "ninghai-wrong.review.json": "430f3baf5d439105bf1f7224dcaf7a823dc80a4ce08adf19c33c9df959641b53"
+  },
+  "checkpoints": {
+    "s": "40cde1dc8f7f1257e2c38f882e53e863cd514d549e66e9327e83da05fd91c5ee",
+    "n": "be7f04ec0634d7096bf654cf9d11acc55187275fcb805c8ff576196ca456d09d"
+  },
+  "engine_thresholds_unchanged": true,
+  "official_test_locked": false
+}

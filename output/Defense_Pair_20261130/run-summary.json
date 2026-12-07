@@ -1,0 +1,309 @@
+[
+  {
+    "job": {
+      "id": "red-01-north-miami-s-v1",
+      "video_id": "red-01-north-miami",
+      "source": "D:\\ĐATN-K22\\output\\Defense_Videos_20261130\\red-01-north-miami.mp4",
+      "mode": "yolo",
+      "status": "completed",
+      "progress": 1.0,
+      "info": {
+        "width": 1280,
+        "height": 720,
+        "fps": 29.97002997002997,
+        "frames": 225
+      },
+      "processed_frames": 225,
+      "decode_audit": {
+        "reported_frames": 225,
+        "decoded_frames": 225,
+        "frame_delta": 0,
+        "count_status": "matched",
+        "decoded_duration_seconds": 7.5075,
+        "last_frame_timestamp_seconds": 7.4741333333333335,
+        "timing_basis": "frame_index_over_declared_fps"
+      },
+      "output": "annotated.mp4",
+      "elapsed_seconds": 70.323,
+      "processing_fps": 3.199,
+      "unknown_signal_frames": {
+        "approach": 10
+      },
+      "unknown_raw_signal_frames": {
+        "approach": 6
+      },
+      "codec": "h264-transcoded",
+      "detected_frames": 192,
+      "track_observations": 271,
+      "tracks": "tracks.jsonl"
+    },
+    "events": [
+      {
+        "id": "red-01-north-miami-s-v1-event-000001",
+        "track_id": 38,
+        "kind": "red_light",
+        "timestamp": 4.7047,
+        "class_name": "car",
+        "confidence": 0.6620280742645264,
+        "position": [
+          0.731086403131485,
+          0.8096187114715576
+        ],
+        "zone_id": "right-through-approach",
+        "details": {
+          "anchor": "bbox_bottom_center",
+          "confidence_type": "detector_score",
+          "signal_id": "approach",
+          "signal_state": "red",
+          "red_duration": 4.637966666666666
+        },
+        "image": "event-000001.jpg",
+        "clip": "event-000001.mp4",
+        "evidence_mode": "yolo",
+        "pre_roll_seconds": 1.1678333333333333,
+        "requested_post_roll_seconds": 2.0,
+        "confidence_meaning": "detector_score_not_event_probability",
+        "job_id": "red-01-north-miami-s-v1",
+        "review": "pending",
+        "review_note": "",
+        "video_id": "red-01-north-miami"
+      }
+    ],
+    "source": "D:\\ĐATN-K22\\output\\Defense_Videos_20261130\\red-01-north-miami.mp4",
+    "source_sha256": "b68437b86e1e4124fa314cb752492e46e8ad4403614965488724780f3f0bb46c",
+    "weights": "D:\\ĐATN-K22\\models\\yolov8s_trafficcam_run35_v2_best.pt",
+    "weights_sha256": "40cde1dc8f7f1257e2c38f882e53e863cd514d549e66e9327e83da05fd91c5ee",
+    "config": "D:\\ĐATN-K22\\output\\Defense_Pair_20261130\\red-01-north-miami\\camera-v1.json",
+    "config_sha256": "265beb0235efff8f1f6a5731b2d79d94a9ffb23f3180be395f0af79fce9977fd",
+    "output": "D:\\ĐATN-K22\\output\\Defense_Pair_20261130\\red-01-north-miami\\red-01-north-miami-s-v1\\annotated.mp4",
+    "output_frames_decoded": 225,
+    "evidence_level": "real_video_development_demo_not_independent_test",
+    "versions": {
+      "ultralytics": "8.4.215",
+      "torch": "2.15.0+cpu",
+      "opencv-python": "4.14.0.94"
+    }
+  },
+  {
+    "job": {
+      "id": "red-01-north-miami-n-v1",
+      "video_id": "red-01-north-miami",
+      "source": "D:\\ĐATN-K22\\output\\Defense_Videos_20261130\\red-01-north-miami.mp4",
+      "mode": "yolo",
+      "status": "completed",
+      "progress": 1.0,
+      "info": {
+        "width": 1280,
+        "height": 720,
+        "fps": 29.97002997002997,
+        "frames": 225
+      },
+      "processed_frames": 225,
+      "decode_audit": {
+        "reported_frames": 225,
+        "decoded_frames": 225,
+        "frame_delta": 0,
+        "count_status": "matched",
+        "decoded_duration_seconds": 7.5075,
+        "last_frame_timestamp_seconds": 7.4741333333333335,
+        "timing_basis": "frame_index_over_declared_fps"
+      },
+      "output": "annotated.mp4",
+      "elapsed_seconds": 28.864,
+      "processing_fps": 7.795,
+      "unknown_signal_frames": {
+        "approach": 10
+      },
+      "unknown_raw_signal_frames": {
+        "approach": 6
+      },
+      "codec": "h264-transcoded",
+      "detected_frames": 225,
+      "track_observations": 300,
+      "tracks": "tracks.jsonl"
+    },
+    "events": [],
+    "source": "D:\\ĐATN-K22\\output\\Defense_Videos_20261130\\red-01-north-miami.mp4",
+    "source_sha256": "b68437b86e1e4124fa314cb752492e46e8ad4403614965488724780f3f0bb46c",
+    "weights": "D:\\ĐATN-K22\\models\\yolov8n_trafficcam_run35_v2_best.pt",
+    "weights_sha256": "be7f04ec0634d7096bf654cf9d11acc55187275fcb805c8ff576196ca456d09d",
+    "config": "D:\\ĐATN-K22\\output\\Defense_Pair_20261130\\red-01-north-miami\\camera-v1.json",
+    "config_sha256": "265beb0235efff8f1f6a5731b2d79d94a9ffb23f3180be395f0af79fce9977fd",
+    "output": "D:\\ĐATN-K22\\output\\Defense_Pair_20261130\\red-01-north-miami\\red-01-north-miami-n-v1\\annotated.mp4",
+    "output_frames_decoded": 225,
+    "evidence_level": "real_video_development_demo_not_independent_test",
+    "versions": {
+      "ultralytics": "8.4.215",
+      "torch": "2.15.0+cpu",
+      "opencv-python": "4.14.0.94"
+    }
+  },
+  {
+    "job": {
+      "id": "wrong-01-m4-s-v1",
+      "video_id": "wrong-01-m4",
+      "source": "D:\\ĐATN-K22\\output\\Defense_Videos_20261130\\wrong-01-m4.mp4",
+      "mode": "yolo",
+      "status": "completed",
+      "progress": 1.0,
+      "info": {
+        "width": 854,
+        "height": 480,
+        "fps": 25.0,
+        "frames": 205
+      },
+      "processed_frames": 205,
+      "decode_audit": {
+        "reported_frames": 205,
+        "decoded_frames": 205,
+        "frame_delta": 0,
+        "count_status": "matched",
+        "decoded_duration_seconds": 8.2,
+        "last_frame_timestamp_seconds": 8.16,
+        "timing_basis": "frame_index_over_declared_fps"
+      },
+      "output": "annotated.mp4",
+      "elapsed_seconds": 45.305,
+      "processing_fps": 4.525,
+      "unknown_signal_frames": {},
+      "unknown_raw_signal_frames": {},
+      "codec": "h264-transcoded",
+      "detected_frames": 205,
+      "track_observations": 987,
+      "tracks": "tracks.jsonl"
+    },
+    "events": [
+      {
+        "id": "wrong-01-m4-s-v1-event-000001",
+        "track_id": 4,
+        "kind": "wrong_way",
+        "timestamp": 3.52,
+        "class_name": "car",
+        "confidence": 0.7053162455558777,
+        "position": [
+          0.6342119872570038,
+          0.3435674011707306
+        ],
+        "zone_id": "away-carriageway",
+        "details": {
+          "anchor": "bbox_bottom_center",
+          "confidence_type": "detector_score",
+          "duration": 0.8399999999999999,
+          "displacement": 0.030490924407239557,
+          "allowed_direction": [
+            0.04993761694389223,
+            -0.9987523388778446
+          ]
+        },
+        "image": "event-000001.jpg",
+        "clip": "event-000001.mp4",
+        "evidence_mode": "yolo",
+        "pre_roll_seconds": 1.96,
+        "requested_post_roll_seconds": 2.0,
+        "confidence_meaning": "detector_score_not_event_probability",
+        "job_id": "wrong-01-m4-s-v1",
+        "review": "pending",
+        "review_note": "",
+        "video_id": "wrong-01-m4"
+      }
+    ],
+    "source": "D:\\ĐATN-K22\\output\\Defense_Videos_20261130\\wrong-01-m4.mp4",
+    "source_sha256": "c553af84831577c78d8570c1b04127aa658e21ba39d2764482fad55ca9fd12d2",
+    "weights": "D:\\ĐATN-K22\\models\\yolov8s_trafficcam_run35_v2_best.pt",
+    "weights_sha256": "40cde1dc8f7f1257e2c38f882e53e863cd514d549e66e9327e83da05fd91c5ee",
+    "config": "D:\\ĐATN-K22\\output\\Defense_Pair_20261130\\wrong-01-m4\\camera-v1.json",
+    "config_sha256": "36351e1a52d3f9a99119c17735c6ad2edafe7e501b4ebd33534f0a19cd8bce40",
+    "output": "D:\\ĐATN-K22\\output\\Defense_Pair_20261130\\wrong-01-m4\\wrong-01-m4-s-v1\\annotated.mp4",
+    "output_frames_decoded": 205,
+    "evidence_level": "real_video_development_demo_not_independent_test",
+    "versions": {
+      "ultralytics": "8.4.215",
+      "torch": "2.15.0+cpu",
+      "opencv-python": "4.14.0.94"
+    }
+  },
+  {
+    "job": {
+      "id": "wrong-01-m4-n-v1",
+      "video_id": "wrong-01-m4",
+      "source": "D:\\ĐATN-K22\\output\\Defense_Videos_20261130\\wrong-01-m4.mp4",
+      "mode": "yolo",
+      "status": "completed",
+      "progress": 1.0,
+      "info": {
+        "width": 854,
+        "height": 480,
+        "fps": 25.0,
+        "frames": 205
+      },
+      "processed_frames": 205,
+      "decode_audit": {
+        "reported_frames": 205,
+        "decoded_frames": 205,
+        "frame_delta": 0,
+        "count_status": "matched",
+        "decoded_duration_seconds": 8.2,
+        "last_frame_timestamp_seconds": 8.16,
+        "timing_basis": "frame_index_over_declared_fps"
+      },
+      "output": "annotated.mp4",
+      "elapsed_seconds": 27.46,
+      "processing_fps": 7.465,
+      "unknown_signal_frames": {},
+      "unknown_raw_signal_frames": {},
+      "codec": "h264-transcoded",
+      "detected_frames": 205,
+      "track_observations": 701,
+      "tracks": "tracks.jsonl"
+    },
+    "events": [
+      {
+        "id": "wrong-01-m4-n-v1-event-000001",
+        "track_id": 5,
+        "kind": "wrong_way",
+        "timestamp": 2.28,
+        "class_name": "car",
+        "confidence": 0.41127505898475647,
+        "position": [
+          0.6239787638187408,
+          0.3027312159538269
+        ],
+        "zone_id": "away-carriageway",
+        "details": {
+          "anchor": "bbox_bottom_center",
+          "confidence_type": "detector_score",
+          "duration": 1.2399999999999998,
+          "displacement": 0.03038727668393733,
+          "allowed_direction": [
+            0.04993761694389223,
+            -0.9987523388778446
+          ]
+        },
+        "image": "event-000001.jpg",
+        "clip": "event-000001.mp4",
+        "evidence_mode": "yolo",
+        "pre_roll_seconds": 1.96,
+        "requested_post_roll_seconds": 2.0,
+        "confidence_meaning": "detector_score_not_event_probability",
+        "job_id": "wrong-01-m4-n-v1",
+        "review": "pending",
+        "review_note": "",
+        "video_id": "wrong-01-m4"
+      }
+    ],
+    "source": "D:\\ĐATN-K22\\output\\Defense_Videos_20261130\\wrong-01-m4.mp4",
+    "source_sha256": "c553af84831577c78d8570c1b04127aa658e21ba39d2764482fad55ca9fd12d2",
+    "weights": "D:\\ĐATN-K22\\models\\yolov8n_trafficcam_run35_v2_best.pt",
+    "weights_sha256": "be7f04ec0634d7096bf654cf9d11acc55187275fcb805c8ff576196ca456d09d",
+    "config": "D:\\ĐATN-K22\\output\\Defense_Pair_20261130\\wrong-01-m4\\camera-v1.json",
+    "config_sha256": "36351e1a52d3f9a99119c17735c6ad2edafe7e501b4ebd33534f0a19cd8bce40",
+    "output": "D:\\ĐATN-K22\\output\\Defense_Pair_20261130\\wrong-01-m4\\wrong-01-m4-n-v1\\annotated.mp4",
+    "output_frames_decoded": 205,
+    "evidence_level": "real_video_development_demo_not_independent_test",
+    "versions": {
+      "ultralytics": "8.4.215",
+      "torch": "2.15.0+cpu",
+      "opencv-python": "4.14.0.94"
+    }
+  }
+]

@@ -30,10 +30,29 @@ class EventTestManifestTests(unittest.TestCase):
         result = validate(project / "data/event-test/manifest.json")
         self.assertTrue(result["valid"])
         self.assertTrue(result["locked"])
+        self.assertFalse(result["adjudicated_clean"])
+        self.assertEqual(result["effective_event_ground_truth"], {"red_light": 1, "wrong_way": 0})
+        self.assertTrue(any(d["video_id"] == "ota-monon-wrong-way" for d in result["disputed_videos"]))
         self.assertGreaterEqual(result["accepted_count"], 4)
         self.assertGreaterEqual(result["event_ground_truth"]["red_light"], 1)
         self.assertGreaterEqual(result["event_ground_truth"]["wrong_way"], 1)
         self.assertGreaterEqual(result["normal_video_count"], 2)
+        self.assertGreaterEqual(len(result["source_groups"]), 3)
+        strict_result = validate(project / "data/event-test/manifest.json", strict_adjudication=True)
+        self.assertFalse(strict_result["valid"])
+        self.assertTrue(any("Strict adjudication" in e for e in strict_result["errors"]))
+
+    def test_real_locked_event_test_v2_manifest_passes_strict_adjudication(self):
+        project = Path(__file__).resolve().parents[1]
+        if not (project / "data/event-review-v2-20261201/boynton-red.mp4").exists():
+            self.skipTest("Local review v2 media not present in source-only package")
+        result = validate(project / "data/event-test-v2/manifest.json", strict_adjudication=True)
+        self.assertTrue(result["valid"], result["errors"])
+        self.assertTrue(result["locked"])
+        self.assertTrue(result["adjudicated_clean"])
+        self.assertEqual(result["accepted_count"], 3)
+        self.assertEqual(result["effective_event_ground_truth"], {"red_light": 1, "wrong_way": 1})
+        self.assertGreaterEqual(result["normal_video_count"], 1)
         self.assertGreaterEqual(len(result["source_groups"]), 3)
 
     def make_manifest(self, directory, locked=False, accepted=True):
@@ -154,9 +173,28 @@ class EventTestManifestTests(unittest.TestCase):
     def test_locked_manifest_requires_complete_coverage(self):
         with tempfile.TemporaryDirectory() as directory:
             path = self.make_manifest(directory, locked=True)
-            result = validate(path)
+            result = validate(path, strict_adjudication=True)
             self.assertTrue(result["valid"])
             self.assertTrue(result["locked"])
+            self.assertTrue(result["adjudicated_clean"])
+
+    def test_disputed_sidecar_and_pending_adjudication_gated_under_strict_mode(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = self.make_manifest(directory, locked=True)
+            sidecar = Path(directory) / "candidate-b-adjudication.json"
+            sidecar.write_text(json.dumps({
+                "video_id": "candidate-b",
+                "status": "disputed_reverse_ambiguity",
+                "affected_claims": "wrong_way F1 withdrawn",
+            }), encoding="utf-8")
+            non_strict = validate(path)
+            self.assertTrue(non_strict["valid"])
+            self.assertFalse(non_strict["adjudicated_clean"])
+            self.assertEqual(non_strict["effective_event_ground_truth"], {"red_light": 1, "wrong_way": 0})
+            self.assertEqual(len(non_strict["warnings"]), 1)
+            strict = validate(path, strict_adjudication=True)
+            self.assertFalse(strict["valid"])
+            self.assertTrue(any("disputed" in e for e in strict["errors"]))
 
     def test_locked_manifest_rejects_missing_normal_review(self):
         with tempfile.TemporaryDirectory() as directory:

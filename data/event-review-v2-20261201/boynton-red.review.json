@@ -1,0 +1,38 @@
+{
+  "video_id": "boynton-red",
+  "duration_seconds": 4.9049,
+  "annotator": "Antigravity visual pre-inference draft; pending student/independent human adjudication",
+  "reviewed_full_video": true,
+  "position_convention": "normalized_bottom_center",
+  "source": {
+    "video_id": "boynton-red",
+    "prepared_sha256": "9fc640182bd6a61e6c1643eaebf933c63132550fccf2acc0b489e99b9c05c677",
+    "source_sha256": "5815c5f9a7ad8db391061e5b4652638adaa0baef85fbc3a45b5da7f06ce6d7a4",
+    "source_url": "https://www.youtube.com/watch?v=vrG1MstXlGg",
+    "frame_interval": [
+      348,
+      495
+    ],
+    "source_time_offset_seconds": 11.6116
+  },
+  "events": [
+    {
+      "kind": "red_light",
+      "timestamp": 0.85,
+      "window_seconds": [
+        0.55,
+        1.15
+      ],
+      "class_name": "car",
+      "position": [
+        0.4,
+        0.65
+      ],
+      "uncertain": false,
+      "description": "Maroon SUV enters bottom-left and crosses stop bar against illuminated red signals while two adjacent sedans remain stopped."
+    }
+  ],
+  "normal_intervals": [],
+  "human_adjudication": "pending",
+  "labels_prepared_before_model_output": true
+}

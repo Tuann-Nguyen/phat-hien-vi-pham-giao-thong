@@ -1,0 +1,49 @@
+{
+  "name": "Divided road development v2 - median boundary corrected",
+  "signals": [],
+  "zones": [
+    {
+      "id": "away-carriageway",
+      "polygon": [
+        [
+          0.36,
+          0.95
+        ],
+        [
+          1,
+          0.95
+        ],
+        [
+          0.72,
+          0.43
+        ],
+        [
+          0.66,
+          0.43
+        ]
+      ],
+      "allowed_direction": [
+        0.45,
+        -1
+      ]
+    }
+  ],
+  "vehicle_classes": [
+    "car",
+    "motorcycle"
+  ],
+  "tracker_type": "bytetrack",
+  "confidence_threshold": null,
+  "signal_smoothing_window": 5,
+  "max_track_gap": 1.0,
+  "wrong_way": {
+    "min_duration": 0.6,
+    "min_displacement": 0.03,
+    "cosine_threshold": -0.5
+  },
+  "red_light": {
+    "min_red_duration": 0.2,
+    "max_unknown_gap": 0.15,
+    "line_margin": 0.01
+  }
+}

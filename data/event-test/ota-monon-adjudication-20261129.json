@@ -1,0 +1,14 @@
+{
+  "video_id": "ota-monon-wrong-way",
+  "status": "disputed_do_not_present_as_verified_wrong_way",
+  "trigger": "Student review: SUV may be reversing to enter the main road rather than forward wrong-way driving.",
+  "review_evidence": "Source frames sampled again at 0, 2, 4, 6, 8 and 10 seconds; 320x180 frames do not resolve heading and reversing ambiguity sufficiently.",
+  "previous_claim_withdrawn": "Correctly detected a verified wrong-way SUV at 4.30 seconds.",
+  "not_relabelled_as_normal": true,
+  "historical_manifest_and_ground_truth_preserved": true,
+  "historical_predictions_preserved": true,
+  "affected_claims": "Wrong-way TP/Recall/F1 on the locked event-test depend on this sole positive and must not be presented as confirmed quality until adjudicated.",
+  "validator_limitation": "Current validator does not read this sidecar or verify semantic correctness; structural valid=true does not settle this dispute.",
+  "replacement_requirement": "Clear lane/carriageway legal direction from divider/arrows/signs; sustained forward wrong-way driving, distinguish reverse parking/exit, legal opposing traffic, turns and U-turns.",
+  "next_evaluation": "Preserve old results; adjudicate and version a replacement protocol before any new independent evaluation. Do not tune against the old test."
+}

@@ -1,0 +1,24 @@
+{
+  "created_utc": "2026-12-01T02:54:39.816529+00:00",
+  "files": {
+    "aurora-red-0010.config.json": "9875d711f3b19cd5129355653d5d81ecebc38422898309b93100e4533e580e83",
+    "aurora-red-0010.mp4": "6ef8259c6d531e9d2b966816e796a0e0462e4d4765363ec7978e7a7fa61ca7fc",
+    "aurora-red-0010.review.json": "964ac960fc6e2f44ff266e0e491e2bb95701411ec84b10fe2db9ceb5bc7730a3",
+    "boynton-red.config.json": "b60a7a6a2123a89d001e9e963346a01aa701ad26ff093599cef8dd92790e3da1",
+    "boynton-red.mp4": "9fc640182bd6a61e6c1643eaebf933c63132550fccf2acc0b489e99b9c05c677",
+    "boynton-red.review.json": "7d03e6f1cbcef61a1f232081f8ad5720f05813525315a39afb3859d0ac9870c0",
+    "canmore-normal-60s.config.json": "8fbe92def868b5f81379b9847ec549b7036964d5791d0b06ca994596441bb3ef",
+    "canmore-normal-60s.mp4": "c0debbab07af45a1c79dfbad285628a1f8883802ec3a4895badb586baae24a0f",
+    "canmore-normal-60s.review.json": "1d6981214019d9a23c8038033af0b9197224666a47aa4a005bd8ed638669d66c",
+    "manifest.json": "5a44d30e2bf65cbdbb8ecf4f7bde96cf39b8af1f73b1995e552a79f20c07f405",
+    "ninghai-wrong.config.json": "d7e095757348f49d4bee806bf8a90b09c3374e32f0dc82c00cd9624dc4c50473",
+    "ninghai-wrong.mp4": "94a79e3696762441817b5ae66851672340c35e98ed6a1c8bedf041ef9f20ace4",
+    "ninghai-wrong.review.json": "7cf1e410fca1b7833511ea988b7ce5119bb996f9498c84de184026491adf85b3"
+  },
+  "checkpoints": {
+    "s": "40cde1dc8f7f1257e2c38f882e53e863cd514d549e66e9327e83da05fd91c5ee",
+    "n": "be7f04ec0634d7096bf654cf9d11acc55187275fcb805c8ff576196ca456d09d"
+  },
+  "engine_thresholds_unchanged": true,
+  "official_test_locked": false
+}

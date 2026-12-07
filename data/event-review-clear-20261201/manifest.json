@@ -1,0 +1,47 @@
+{
+  "manifest_version": "2-draft-20261201",
+  "purpose": "Previously unused sources; blind AI visual annotation draft before inference, pending independent human review",
+  "locked": false,
+  "split": "unseen_source_review_draft",
+  "thresholds": {
+    "time_tolerance_seconds": 1.0,
+    "spatial_tolerance_normalized": 0.1
+  },
+  "human_adjudication": "pending",
+  "labels_not_counted_as_student_labels": true,
+  "videos": [
+    {
+      "video_id": "ninghai-wrong",
+      "file_path": "data/event-review-clear-20261201/ninghai-wrong.mp4",
+      "source_url": "https://www.dailymotion.com/video/x5x6iy6",
+      "license": "Publicly accessible police/city footage; local academic review, no redistribution permission inferred",
+      "source_group": "newsflare-ninghai-20170806-incident",
+      "camera_group": "newsflare-ninghai-20170806-incident-camera",
+      "sha256": "94a79e3696762441817b5ae66851672340c35e98ed6a1c8bedf041ef9f20ace4",
+      "fps": 29.97000314201646,
+      "reported_frames": 141,
+      "daylight": "accepted",
+      "fixed_camera": "accepted",
+      "continuous_motion": "accepted",
+      "red_light_suitability": "rejected",
+      "wrong_way_suitability": "candidate",
+      "normal_suitability": "rejected",
+      "review_status": "candidate",
+      "ground_truth_path": "ninghai-wrong.review.json",
+      "config_path": "data/event-review-clear-20261201/ninghai-wrong.config.json",
+      "config_sha256": "f87cf15990f6caa17454af3148cc18822c7a6942ec429c1dd4116c7ef1a555cc",
+      "source_file": "data/raw/event-independent-20261201/newsflare-x5x6iy6.mp4",
+      "source_sha256": "cb019121ea2d9cae3553d2a796a7d3dfc5d19ac4db3a1d41b37ba8b56e61a451",
+      "source_frame_interval": [
+        90,
+        231
+      ],
+      "source_time_offset_seconds": 3.003002688172043
+    }
+  ],
+  "limitations": [
+    "One incident and one camera; no normal-only sample in this cohort",
+    "Original Newsflare watermark and CCTV clock retained; public access does not imply redistribution permission",
+    "Provisional AI visual timing and position need independent review; no official event F1 implied"
+  ]
+}

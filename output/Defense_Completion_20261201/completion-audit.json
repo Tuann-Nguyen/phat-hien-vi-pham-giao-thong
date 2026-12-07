@@ -1,0 +1,538 @@
+{
+  "date": "2026-12-01",
+  "defense_machine": "Current machine, confirmed by student",
+  "runs": [
+    {
+      "audit": "output/Defense_Pair_20261130/red-01-north-miami/red-01-north-miami-n-v1/run-audit.json",
+      "job_id": "red-01-north-miami-n-v1",
+      "processed": 225,
+      "decoded": 225,
+      "events": [],
+      "annotated": "output/Defense_Pair_20261130/red-01-north-miami/red-01-north-miami-n-v1/annotated.mp4",
+      "evidence_level": "real_video_development_demo_not_independent_test"
+    },
+    {
+      "audit": "output/Defense_Pair_20261130/red-01-north-miami/red-01-north-miami-s-v1/run-audit.json",
+      "job_id": "red-01-north-miami-s-v1",
+      "processed": 225,
+      "decoded": 225,
+      "events": [
+        {
+          "kind": "red_light",
+          "track_id": 38,
+          "timestamp": 4.7047,
+          "class_name": "car"
+        }
+      ],
+      "annotated": "output/Defense_Pair_20261130/red-01-north-miami/red-01-north-miami-s-v1/annotated.mp4",
+      "evidence_level": "real_video_development_demo_not_independent_test"
+    },
+    {
+      "audit": "output/Defense_Pair_20261130/wrong-01-m4/wrong-01-m4-n-v1/run-audit.json",
+      "job_id": "wrong-01-m4-n-v1",
+      "processed": 205,
+      "decoded": 205,
+      "events": [
+        {
+          "kind": "wrong_way",
+          "track_id": 5,
+          "timestamp": 2.28,
+          "class_name": "car"
+        }
+      ],
+      "annotated": "output/Defense_Pair_20261130/wrong-01-m4/wrong-01-m4-n-v1/annotated.mp4",
+      "evidence_level": "real_video_development_demo_not_independent_test"
+    },
+    {
+      "audit": "output/Defense_Pair_20261130/wrong-01-m4/wrong-01-m4-s-v1/run-audit.json",
+      "job_id": "wrong-01-m4-s-v1",
+      "processed": 205,
+      "decoded": 205,
+      "events": [
+        {
+          "kind": "wrong_way",
+          "track_id": 4,
+          "timestamp": 3.52,
+          "class_name": "car"
+        }
+      ],
+      "annotated": "output/Defense_Pair_20261130/wrong-01-m4/wrong-01-m4-s-v1/annotated.mp4",
+      "evidence_level": "real_video_development_demo_not_independent_test"
+    },
+    {
+      "audit": "output/Defense_Completion_20261201/runs/defense-aventura-n/run-audit.json",
+      "job_id": "defense-aventura-n",
+      "processed": 239,
+      "decoded": 239,
+      "events": [],
+      "annotated": "output/Defense_Completion_20261201/runs/defense-aventura-n/annotated.mp4",
+      "evidence_level": "development_demo_not_independent_test"
+    },
+    {
+      "audit": "output/Defense_Completion_20261201/runs/defense-aventura-s/run-audit.json",
+      "job_id": "defense-aventura-s",
+      "processed": 239,
+      "decoded": 239,
+      "events": [
+        {
+          "kind": "red_light",
+          "track_id": 44,
+          "timestamp": 4.637966666666666,
+          "class_name": "car"
+        }
+      ],
+      "annotated": "output/Defense_Completion_20261201/runs/defense-aventura-s/annotated.mp4",
+      "evidence_level": "development_demo_not_independent_test"
+    },
+    {
+      "audit": "output/Defense_Completion_20261201/runs/defense-divided-road-n/run-audit.json",
+      "job_id": "defense-divided-road-n",
+      "processed": 137,
+      "decoded": 137,
+      "events": [
+        {
+          "kind": "wrong_way",
+          "track_id": 2,
+          "timestamp": 0.6,
+          "class_name": "car"
+        },
+        {
+          "kind": "wrong_way",
+          "track_id": 3,
+          "timestamp": 0.68,
+          "class_name": "car"
+        },
+        {
+          "kind": "wrong_way",
+          "track_id": 34,
+          "timestamp": 3.92,
+          "class_name": "car"
+        }
+      ],
+      "annotated": "output/Defense_Completion_20261201/runs/defense-divided-road-n/annotated.mp4",
+      "evidence_level": "development_demo_not_independent_test"
+    },
+    {
+      "audit": "output/Defense_Completion_20261201/runs/defense-divided-road-s/run-audit.json",
+      "job_id": "defense-divided-road-s",
+      "processed": 137,
+      "decoded": 137,
+      "events": [
+        {
+          "kind": "wrong_way",
+          "track_id": 1,
+          "timestamp": 0.6,
+          "class_name": "car"
+        },
+        {
+          "kind": "wrong_way",
+          "track_id": 2,
+          "timestamp": 0.6,
+          "class_name": "car"
+        },
+        {
+          "kind": "wrong_way",
+          "track_id": 3,
+          "timestamp": 0.6,
+          "class_name": "car"
+        },
+        {
+          "kind": "wrong_way",
+          "track_id": 26,
+          "timestamp": 3.16,
+          "class_name": "car"
+        },
+        {
+          "kind": "wrong_way",
+          "track_id": 22,
+          "timestamp": 3.24,
+          "class_name": "car"
+        },
+        {
+          "kind": "wrong_way",
+          "track_id": 28,
+          "timestamp": 3.64,
+          "class_name": "car"
+        }
+      ],
+      "annotated": "output/Defense_Completion_20261201/runs/defense-divided-road-s/annotated.mp4",
+      "evidence_level": "development_demo_not_independent_test"
+    },
+    {
+      "audit": "output/Defense_Completion_20261201/runs/defense-sarasota-n/run-audit.json",
+      "job_id": "defense-sarasota-n",
+      "processed": 270,
+      "decoded": 270,
+      "events": [
+        {
+          "kind": "red_light",
+          "track_id": 18,
+          "timestamp": 5.271933333333333,
+          "class_name": "car"
+        }
+      ],
+      "annotated": "output/Defense_Completion_20261201/runs/defense-sarasota-n/annotated.mp4",
+      "evidence_level": "development_demo_not_independent_test"
+    },
+    {
+      "audit": "output/Defense_Completion_20261201/runs/defense-sarasota-s/run-audit.json",
+      "job_id": "defense-sarasota-s",
+      "processed": 270,
+      "decoded": 270,
+      "events": [
+        {
+          "kind": "red_light",
+          "track_id": 92,
+          "timestamp": 5.2052000000000005,
+          "class_name": "car"
+        }
+      ],
+      "annotated": "output/Defense_Completion_20261201/runs/defense-sarasota-s/annotated.mp4",
+      "evidence_level": "development_demo_not_independent_test"
+    },
+    {
+      "audit": "output/Defense_Completion_20261201/runs/defense-west-miami-n/run-audit.json",
+      "job_id": "defense-west-miami-n",
+      "processed": 231,
+      "decoded": 231,
+      "events": [],
+      "annotated": "output/Defense_Completion_20261201/runs/defense-west-miami-n/annotated.mp4",
+      "evidence_level": "development_demo_not_independent_test"
+    },
+    {
+      "audit": "output/Defense_Completion_20261201/runs/defense-west-miami-s/run-audit.json",
+      "job_id": "defense-west-miami-s",
+      "processed": 231,
+      "decoded": 231,
+      "events": [],
+      "annotated": "output/Defense_Completion_20261201/runs/defense-west-miami-s/annotated.mp4",
+      "evidence_level": "development_demo_not_independent_test"
+    },
+    {
+      "audit": "output/Defense_Completion_20261201/west-roi-v2/defense-west-miami-n/run-audit.json",
+      "job_id": "defense-west-miami-n",
+      "processed": 231,
+      "decoded": 231,
+      "events": [
+        {
+          "kind": "red_light",
+          "track_id": 23,
+          "timestamp": 4.838166666666667,
+          "class_name": "car"
+        }
+      ],
+      "annotated": "output/Defense_Completion_20261201/west-roi-v2/defense-west-miami-n/annotated.mp4",
+      "evidence_level": "development_demo_not_independent_test"
+    },
+    {
+      "audit": "output/Defense_Completion_20261201/west-roi-v2/defense-west-miami-s/run-audit.json",
+      "job_id": "defense-west-miami-s",
+      "processed": 231,
+      "decoded": 231,
+      "events": [
+        {
+          "kind": "red_light",
+          "track_id": 66,
+          "timestamp": 4.8048,
+          "class_name": "car"
+        }
+      ],
+      "annotated": "output/Defense_Completion_20261201/west-roi-v2/defense-west-miami-s/annotated.mp4",
+      "evidence_level": "development_demo_not_independent_test"
+    },
+    {
+      "audit": "output/Defense_Completion_20261201/divided-zone-v2/defense-divided-road-n/run-audit.json",
+      "job_id": "defense-divided-road-n",
+      "processed": 137,
+      "decoded": 137,
+      "events": [
+        {
+          "kind": "wrong_way",
+          "track_id": 3,
+          "timestamp": 0.68,
+          "class_name": "car"
+        }
+      ],
+      "annotated": "output/Defense_Completion_20261201/divided-zone-v2/defense-divided-road-n/annotated.mp4",
+      "evidence_level": "development_demo_not_independent_test"
+    },
+    {
+      "audit": "output/Defense_Completion_20261201/divided-zone-v2/defense-divided-road-s/run-audit.json",
+      "job_id": "defense-divided-road-s",
+      "processed": 137,
+      "decoded": 137,
+      "events": [
+        {
+          "kind": "wrong_way",
+          "track_id": 3,
+          "timestamp": 0.6,
+          "class_name": "car"
+        }
+      ],
+      "annotated": "output/Defense_Completion_20261201/divided-zone-v2/defense-divided-road-s/annotated.mp4",
+      "evidence_level": "development_demo_not_independent_test"
+    },
+    {
+      "audit": "output/Defense_Completion_20261201/clear-source-runs/ninghai-wrong-n/run-audit.json",
+      "job_id": "ninghai-wrong-n",
+      "processed": 141,
+      "decoded": 141,
+      "events": [],
+      "annotated": "output/Defense_Completion_20261201/clear-source-runs/ninghai-wrong-n/annotated.mp4",
+      "evidence_level": "previously_unused_source_with_frozen_AI_review_draft_not_final_event_test"
+    },
+    {
+      "audit": "output/Defense_Completion_20261201/clear-source-runs/ninghai-wrong-s/run-audit.json",
+      "job_id": "ninghai-wrong-s",
+      "processed": 141,
+      "decoded": 141,
+      "events": [
+        {
+          "kind": "wrong_way",
+          "track_id": 1,
+          "timestamp": 2.0020000000000002,
+          "class_name": "car"
+        }
+      ],
+      "annotated": "output/Defense_Completion_20261201/clear-source-runs/ninghai-wrong-s/annotated.mp4",
+      "evidence_level": "previously_unused_source_with_frozen_AI_review_draft_not_final_event_test"
+    },
+    {
+      "audit": "output/Defense_Completion_20261201/blind-source-runs/kingsport-normal-a-n/run-audit.json",
+      "job_id": "kingsport-normal-a-n",
+      "processed": 90,
+      "decoded": 90,
+      "events": [],
+      "annotated": "output/Defense_Completion_20261201/blind-source-runs/kingsport-normal-a-n/annotated.mp4",
+      "evidence_level": "previously_unused_source_with_frozen_AI_review_draft_not_final_event_test"
+    },
+    {
+      "audit": "output/Defense_Completion_20261201/blind-source-runs/kingsport-normal-a-s/run-audit.json",
+      "job_id": "kingsport-normal-a-s",
+      "processed": 90,
+      "decoded": 90,
+      "events": [],
+      "annotated": "output/Defense_Completion_20261201/blind-source-runs/kingsport-normal-a-s/annotated.mp4",
+      "evidence_level": "previously_unused_source_with_frozen_AI_review_draft_not_final_event_test"
+    },
+    {
+      "audit": "output/Defense_Completion_20261201/blind-source-runs/kingsport-normal-b-n/run-audit.json",
+      "job_id": "kingsport-normal-b-n",
+      "processed": 90,
+      "decoded": 90,
+      "events": [],
+      "annotated": "output/Defense_Completion_20261201/blind-source-runs/kingsport-normal-b-n/annotated.mp4",
+      "evidence_level": "previously_unused_source_with_frozen_AI_review_draft_not_final_event_test"
+    },
+    {
+      "audit": "output/Defense_Completion_20261201/blind-source-runs/kingsport-normal-b-s/run-audit.json",
+      "job_id": "kingsport-normal-b-s",
+      "processed": 90,
+      "decoded": 90,
+      "events": [],
+      "annotated": "output/Defense_Completion_20261201/blind-source-runs/kingsport-normal-b-s/annotated.mp4",
+      "evidence_level": "previously_unused_source_with_frozen_AI_review_draft_not_final_event_test"
+    },
+    {
+      "audit": "output/Defense_Completion_20261201/blind-source-runs/kingsport-red-n/run-audit.json",
+      "job_id": "kingsport-red-n",
+      "processed": 392,
+      "decoded": 392,
+      "events": [],
+      "annotated": "output/Defense_Completion_20261201/blind-source-runs/kingsport-red-n/annotated.mp4",
+      "evidence_level": "previously_unused_source_with_frozen_AI_review_draft_not_final_event_test"
+    },
+    {
+      "audit": "output/Defense_Completion_20261201/blind-source-runs/kingsport-red-s/run-audit.json",
+      "job_id": "kingsport-red-s",
+      "processed": 392,
+      "decoded": 392,
+      "events": [],
+      "annotated": "output/Defense_Completion_20261201/blind-source-runs/kingsport-red-s/annotated.mp4",
+      "evidence_level": "previously_unused_source_with_frozen_AI_review_draft_not_final_event_test"
+    },
+    {
+      "audit": "output/Defense_Completion_20261201/blind-source-runs/m25-wrong-n/run-audit.json",
+      "job_id": "m25-wrong-n",
+      "processed": 212,
+      "decoded": 212,
+      "events": [],
+      "annotated": "output/Defense_Completion_20261201/blind-source-runs/m25-wrong-n/annotated.mp4",
+      "evidence_level": "previously_unused_source_with_frozen_AI_review_draft_not_final_event_test"
+    },
+    {
+      "audit": "output/Defense_Completion_20261201/blind-source-runs/m25-wrong-s/run-audit.json",
+      "job_id": "m25-wrong-s",
+      "processed": 212,
+      "decoded": 212,
+      "events": [],
+      "annotated": "output/Defense_Completion_20261201/blind-source-runs/m25-wrong-s/annotated.mp4",
+      "evidence_level": "previously_unused_source_with_frozen_AI_review_draft_not_final_event_test"
+    },
+    {
+      "audit": "output/Defense_Completion_20261201/clear-v2-runs/aurora-red-0010-n/run-audit.json",
+      "job_id": "aurora-red-0010-n",
+      "processed": 330,
+      "decoded": 330,
+      "events": [],
+      "annotated": "output/Defense_Completion_20261201/clear-v2-runs/aurora-red-0010-n/annotated.mp4",
+      "evidence_level": "previously_unused_source_with_frozen_AI_review_draft_not_final_event_test"
+    },
+    {
+      "audit": "output/Defense_Completion_20261201/clear-v2-runs/aurora-red-0010-s/run-audit.json",
+      "job_id": "aurora-red-0010-s",
+      "processed": 330,
+      "decoded": 330,
+      "events": [],
+      "annotated": "output/Defense_Completion_20261201/clear-v2-runs/aurora-red-0010-s/annotated.mp4",
+      "evidence_level": "previously_unused_source_with_frozen_AI_review_draft_not_final_event_test"
+    },
+    {
+      "audit": "output/Defense_Completion_20261201/clear-v2-runs/boynton-red-n/run-audit.json",
+      "job_id": "boynton-red-n",
+      "processed": 147,
+      "decoded": 147,
+      "events": [
+        {
+          "kind": "red_light",
+          "track_id": 10,
+          "timestamp": 1.234566665406879,
+          "class_name": "car"
+        }
+      ],
+      "annotated": "output/Defense_Completion_20261201/clear-v2-runs/boynton-red-n/annotated.mp4",
+      "evidence_level": "previously_unused_source_with_frozen_AI_review_draft_not_final_event_test"
+    },
+    {
+      "audit": "output/Defense_Completion_20261201/clear-v2-runs/boynton-red-s/run-audit.json",
+      "job_id": "boynton-red-s",
+      "processed": 147,
+      "decoded": 147,
+      "events": [
+        {
+          "kind": "red_light",
+          "track_id": 12,
+          "timestamp": 1.234566665406879,
+          "class_name": "car"
+        }
+      ],
+      "annotated": "output/Defense_Completion_20261201/clear-v2-runs/boynton-red-s/annotated.mp4",
+      "evidence_level": "previously_unused_source_with_frozen_AI_review_draft_not_final_event_test"
+    },
+    {
+      "audit": "output/Defense_Completion_20261201/clear-v2-runs/canmore-normal-60s-n/run-audit.json",
+      "job_id": "canmore-normal-60s-n",
+      "processed": 1800,
+      "decoded": 1800,
+      "events": [
+        {
+          "kind": "red_light",
+          "track_id": 5,
+          "timestamp": 19.1,
+          "class_name": "car"
+        }
+      ],
+      "annotated": "output/Defense_Completion_20261201/clear-v2-runs/canmore-normal-60s-n/annotated.mp4",
+      "evidence_level": "previously_unused_source_with_frozen_AI_review_draft_not_final_event_test"
+    },
+    {
+      "audit": "output/Defense_Completion_20261201/clear-v2-runs/canmore-normal-60s-s/run-audit.json",
+      "job_id": "canmore-normal-60s-s",
+      "processed": 1800,
+      "decoded": 1800,
+      "events": [
+        {
+          "kind": "red_light",
+          "track_id": 8,
+          "timestamp": 18.666666666666668,
+          "class_name": "car"
+        }
+      ],
+      "annotated": "output/Defense_Completion_20261201/clear-v2-runs/canmore-normal-60s-s/annotated.mp4",
+      "evidence_level": "previously_unused_source_with_frozen_AI_review_draft_not_final_event_test"
+    },
+    {
+      "audit": "output/Defense_Completion_20261201/clear-v2-runs/ninghai-wrong-n/run-audit.json",
+      "job_id": "ninghai-wrong-n",
+      "processed": 141,
+      "decoded": 141,
+      "events": [],
+      "annotated": "output/Defense_Completion_20261201/clear-v2-runs/ninghai-wrong-n/annotated.mp4",
+      "evidence_level": "previously_unused_source_with_frozen_AI_review_draft_not_final_event_test"
+    },
+    {
+      "audit": "output/Defense_Completion_20261201/clear-v2-runs/ninghai-wrong-s/run-audit.json",
+      "job_id": "ninghai-wrong-s",
+      "processed": 141,
+      "decoded": 141,
+      "events": [
+        {
+          "kind": "wrong_way",
+          "track_id": 1,
+          "timestamp": 2.0020000000000002,
+          "class_name": "car"
+        }
+      ],
+      "annotated": "output/Defense_Completion_20261201/clear-v2-runs/ninghai-wrong-s/annotated.mp4",
+      "evidence_level": "previously_unused_source_with_frozen_AI_review_draft_not_final_event_test"
+    },
+    {
+      "audit": "output/Defense_Completion_20261201/canmore-stopcurb-v2/canmore-stopcurb-v2-n/run-audit.json",
+      "job_id": "canmore-stopcurb-v2-n",
+      "processed": 1800,
+      "decoded": 1800,
+      "events": [],
+      "annotated": "output/Defense_Completion_20261201/canmore-stopcurb-v2/canmore-stopcurb-v2-n/annotated.mp4",
+      "evidence_level": "Curb-aligned stop_line sensitivity test following frozen v1 stationary-shadow FP at 18.667s/19.100s; threshold/engine/model unchanged."
+    },
+    {
+      "audit": "output/Defense_Completion_20261201/canmore-stopcurb-v2/canmore-stopcurb-v2-s/run-audit.json",
+      "job_id": "canmore-stopcurb-v2-s",
+      "processed": 1800,
+      "decoded": 1800,
+      "events": [],
+      "annotated": "output/Defense_Completion_20261201/canmore-stopcurb-v2/canmore-stopcurb-v2-s/annotated.mp4",
+      "evidence_level": "Curb-aligned stop_line sensitivity test following frozen v1 stationary-shadow FP at 18.667s/19.100s; threshold/engine/model unchanged."
+    }
+  ],
+  "frozen_review_inputs": [
+    {
+      "folder": "data/event-review-20261201",
+      "files": 13,
+      "all_unchanged": true,
+      "locked": false,
+      "human_adjudication": "pending"
+    },
+    {
+      "folder": "data/event-review-clear-20261201",
+      "files": 4,
+      "all_unchanged": true,
+      "locked": false,
+      "human_adjudication": "pending"
+    },
+    {
+      "folder": "data/event-review-v2-20261201",
+      "files": 13,
+      "all_unchanged": true,
+      "locked": false,
+      "human_adjudication": "pending"
+    }
+  ],
+  "python_tests": {
+    "passed": 289,
+    "total": 289,
+    "log": "work/logs/tests-final-20261201.log"
+  },
+  "js_tests": {
+    "passed": 5,
+    "total": 5,
+    "log": "work/logs/js-final-20261201.log"
+  },
+  "formal_event_f1": null,
+  "proposal_sha256": "969f0b61c3d867b27c85ade936ba1fbfb83c96a06d7cfc29235ac291ed8960e8",
+  "limitations": [
+    "AI visual labels remain provisional; pending human adjudication sign-off",
+    "Repeated source cameras/compilation are not independent datasets",
+    "Concurrent workloads: current run speed is not a controlled benchmark"
+  ]
+}

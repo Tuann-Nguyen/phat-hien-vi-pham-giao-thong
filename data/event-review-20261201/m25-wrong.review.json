@@ -1,0 +1,41 @@
+{
+  "video_id": "m25-wrong",
+  "duration_seconds": 8.48,
+  "annotator": "Codex AI visual reviewer; not student-created or independently human-adjudicated labels",
+  "reviewed_full_video": false,
+  "position_convention": "normalized_bottom_center",
+  "source": {
+    "video_id": "m25-wrong",
+    "prepared_sha256": "7d55cf6e2838840c256d8960144aa49fe28c0ed76610cddf857fe61c7802c2c6",
+    "source_sha256": "89b20ecdbf95e8ddb330198f6f02c7301e4a3d2cf114b926a3919de2b9afd403",
+    "source_url": "https://www.youtube.com/watch?v=V5wnUoQvETY",
+    "frame_interval": [
+      1800,
+      2012
+    ],
+    "source_time_offset_seconds": 72.0
+  },
+  "events": [
+    {
+      "kind": "wrong_way",
+      "timestamp": 1.0,
+      "position": [
+        0.535,
+        0.55
+      ],
+      "class_name": "car",
+      "target_description": "Small dark BMW on outer shoulder going away/up-left against approaching vehicles",
+      "uncertainty_seconds": [
+        0.6,
+        1.6
+      ],
+      "note": "Dark BMW moves up-left along shoulder on same carriageway where cars/lorries approach camera. Selected fixed shot excludes preceding PTZ pan and scene cuts. This timestamp is an observable sustained-motion reference, not onset of the entire incident. Pixel estimate requires independent second review.",
+      "video_id": "m25-wrong",
+      "certainty": "uncertain",
+      "review_basis": "AI visual review before H02 inference; pending independent human adjudication"
+    }
+  ],
+  "normal_intervals": [],
+  "human_adjudication": "pending",
+  "labels_prepared_before_model_output": true
+}

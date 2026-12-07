@@ -194,7 +194,7 @@ def package_training(dataset, output, project=ROOT, zip_name=ZIP_NAME):
     for folder in ('scripts', 'traffic_violation'):
         for source in sorted((project / folder).glob('*.py')):
             files[f'{folder}/{source.name}'] = (source, file_identity(source))
-    for name in ('pyproject.toml', 'notebooks/train_colab.ipynb', 'docs/COLAB_PILOT_20261119.md'):
+    for name in ('pyproject.toml', 'notebooks/train_colab.ipynb', 'docs/history/COLAB_PILOT_20261119.md'):
         source = local_file(project, name)
         files[name] = (source, file_identity(source))
     dataset_inputs = ['sources.csv', 'import-report.json', 'REVIEW_SCOPE.md']
@@ -245,7 +245,7 @@ def package_training(dataset, output, project=ROOT, zip_name=ZIP_NAME):
         'LOCAL_REFERENCE_HASHES.json': json_bytes(references),
         'ENVIRONMENT.json': json_bytes({'python': platform.python_version(), 'packages': versions,
                                        'note': 'Packaging host metadata, not Colab/GPU training environment; requirements in pyproject.toml'}),
-        'README.md': b'# TrafficCAM Colab diagnostic pilot\n\nRead docs/COLAB_PILOT_20261119.md before running the notebook.\n',
+        'README.md': b'# TrafficCAM Colab diagnostic pilot\n\nRead docs/history/COLAB_PILOT_20261119.md before running the notebook.\n',
     }
     inventory = {name: identity for name, (_, identity) in files.items()}
     inventory.update({name: {'sha256': hashlib.sha256(value).hexdigest(), 'bytes': len(value)} for name, value in generated.items()})

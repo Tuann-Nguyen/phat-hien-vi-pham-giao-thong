@@ -1,0 +1,41 @@
+{
+  "video_id": "ninghai-wrong",
+  "duration_seconds": 4.704704211469534,
+  "annotator": "Codex AI visual reviewer; not student-created or independently human-adjudicated labels",
+  "reviewed_full_video": false,
+  "position_convention": "normalized_bottom_center",
+  "source": {
+    "video_id": "ninghai-wrong",
+    "prepared_sha256": "94a79e3696762441817b5ae66851672340c35e98ed6a1c8bedf041ef9f20ace4",
+    "source_sha256": "cb019121ea2d9cae3553d2a796a7d3dfc5d19ac4db3a1d41b37ba8b56e61a451",
+    "source_url": "https://www.dailymotion.com/video/x5x6iy6",
+    "frame_interval": [
+      90,
+      231
+    ],
+    "source_time_offset_seconds": 3.003002688172043
+  },
+  "events": [
+    {
+      "kind": "wrong_way",
+      "timestamp": 1.001,
+      "position": [
+        0.57,
+        0.57
+      ],
+      "class_name": "car",
+      "target_description": "White SUV nearest hedge median travelling toward camera, opposite white sedan moving away in the same carriageway",
+      "uncertainty_seconds": [
+        0.6,
+        1.5
+      ],
+      "note": "Single fixed camera 41, source frames 90:231. Front-facing SUV approaches down-left; rear-facing sedan travels up-right on occupied carriageway. Other camera angles in full source are the same journey, not independent incidents. Time marks observable sustained motion, not entry into entire incident.",
+      "video_id": "ninghai-wrong",
+      "certainty": "uncertain",
+      "review_basis": "AI visual review before H02 inference; pending independent human adjudication"
+    }
+  ],
+  "normal_intervals": [],
+  "human_adjudication": "pending",
+  "labels_prepared_before_model_output": true
+}

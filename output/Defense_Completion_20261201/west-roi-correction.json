@@ -1,0 +1,18 @@
+{
+  "reason": "v1 ROI sampled foliage beside traffic head; corrected from original image of central through signal at approximately pixel 890,72. No HSV/temporal threshold change.",
+  "old_roi": [
+    0.768,
+    0.045,
+    0.799,
+    0.095
+  ],
+  "new_roi": [
+    0.685,
+    0.08,
+    0.711,
+    0.12
+  ],
+  "original_v1_runs_retained": "runs/defense-west-miami-{n,s}",
+  "config_sha256": "48dc93b4c4905003f4ebbec6a5923abb896a908a5418fdb8c00852bd4b1dce78",
+  "declared_before_v2_inference": true
+}

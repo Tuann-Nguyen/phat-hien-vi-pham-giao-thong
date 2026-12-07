@@ -1,0 +1,29 @@
+{
+  "video_id": "boynton-red",
+  "source": {
+    "video_id": "boynton-red",
+    "filename": "boynton-red.mp4",
+    "prepared_sha256": "9fc640182bd6a61e6c1643eaebf933c63132550fccf2acc0b489e99b9c05c677",
+    "size": 1742122,
+    "source_sha256": "5815c5f9a7ad8db391061e5b4652638adaa0baef85fbc3a45b5da7f06ce6d7a4",
+    "source_url": "https://www.youtube.com/watch?v=vrG1MstXlGg",
+    "frame_interval": [348, 495],
+    "source_time_offset_seconds": 11.6116
+  },
+  "reviewed_full_video": true,
+  "position_convention": "normalized_bottom_center",
+  "duration_seconds": 4.9049,
+  "annotator": "Nguyễn Đắc Tuấn (sinh viên H02; xác nhận qua /annotate.html & lưới tọa độ gốc ngày 07/12/2026)",
+  "human_adjudication": "verified",
+  "review_notes": "Xem toàn bộ 147 khung (4,905s @ 29,97 FPS): xe SUV đỏ đậm lao thẳng qua vạch dừng trắng tại khung f=34 (1,134s) trong khi các đèn tín hiệu cùng hướng đang đỏ rõ và hai xe bên cạnh đứng yên.",
+  "events": [
+    {
+      "video_id": "boynton-red",
+      "kind": "red_light",
+      "timestamp": 1.134,
+      "position": [0.5, 0.64],
+      "certainty": "verified",
+      "note": "Xe SUV đỏ đậm cắt vạch dừng trắng ở khung 34/147 (1,134s) tại đáy giữa [0,50; 0,64] khi đèn đỏ sáng rõ."
+    }
+  ]
+}

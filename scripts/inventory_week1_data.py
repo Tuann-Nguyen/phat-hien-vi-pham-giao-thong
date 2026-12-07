@@ -6,7 +6,7 @@ import json
 import cv2
 
 ROOT=Path(__file__).resolve().parent.parent
-OUT=ROOT/'output/Tuan1_DuLieu'
+OUT=ROOT/'output/archive/Tuan1_DuLieu'
 
 
 def digest(path):

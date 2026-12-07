@@ -1,0 +1,26 @@
+[
+  {
+    "video_id": "canmore-normal-60s",
+    "kind": "red_light",
+    "timestamp": 19.1,
+    "position": [
+      0.7487044334411621,
+      0.6464034914970398
+    ],
+    "track_id": 5,
+    "class_name": "car",
+    "confidence": 0.7416509985923767
+  },
+  {
+    "video_id": "boynton-red",
+    "kind": "red_light",
+    "timestamp": 1.234566665406879,
+    "position": [
+      0.526860699057579,
+      0.6386030316352844
+    ],
+    "track_id": 10,
+    "class_name": "car",
+    "confidence": 0.8907022476196289
+  }
+]

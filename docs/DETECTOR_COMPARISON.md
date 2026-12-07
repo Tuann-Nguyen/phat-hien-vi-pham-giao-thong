@@ -1,5 +1,16 @@
 # So sánh hai detector theo đề cương H02
 
+## Đối chiếu hai cảnh demo mới ngày 30/11/2026
+
+Chạy n/s `run35-v2` với cùng video, ByteTrack và cấu hình camera lưu trước suy luận; không đổi ngưỡng sau khi xem dự đoán. Đây là **phát triển/demo, không phải test độc lập hoặc F1 mới**. Hồ sơ `output/Defense_Pair_20261130/run-summary.json`, `visual-review.json` và ảnh sự kiện:
+
+- North Miami (225 khung, 720p): s phát một `red_light` đúng xe xám `car #38` tại **4,7047 giây**, CPU **3,199 FPS**; n không phát sự kiện, **7,795 FPS**. Đèn raw 219 khung red, 6 unknown; unknown không bị ép đỏ. Tracks n không có chuỗi xe mục tiêu quanh vạch. Khảo sát detector n riêng trên năm khung cho nhãn xe dao động car/other_vehicle; chưa khẳng định nguyên nhân duy nhất, không đổi lớp để làm đẹp kết quả.
+- M4 (205 khung, 854×480): s phát một `wrong_way` đúng xe đỏ `car #4` tại **3,52 giây**, **4,525 FPS**; n đúng xe đỏ `car #5` tại **2,28 giây**, **7,465 FPS**. Thời điểm cảnh báo khác nhau do chuỗi quan sát, không mặc định cảnh báo sớm hơn là chính xác hơn. Không có cảnh báo cho xe đi đúng chiều ở phần đường đối diện trong các lượt này.
+
+Tổng bốn lượt xử lý/giải mã đầu ra khớp 860/860 khung. Ảnh minh chứng đã đối chiếu bằng mắt; không có nhãn thời gian độc lập để chấm chỉ số. Cặp này ủng hộ ưu tiên bản s khi demo cả hai hành vi, không chứng minh mô hình tốt trên mọi camera hoặc có tốc độ thời gian thực. Giữ điểm detector và đính chính event-test phía dưới tách biệt.
+
+> **Đính chính sau phản hồi sinh viên ngày 29/11/2026:** ca `ota-monon-wrong-way` đang bị tranh luận vì SUV có thể đang lùi/đi ra đường chính; ảnh 320×180 và hướng dịch chuyển tâm hộp chưa đủ xác nhận hướng đầu xe hoặc phân biệt thao tác lùi. Rút kết luận “bắt đúng SUV ngược chiều”. Các TP/Recall/F1 `wrong_way` của tập event-test bên dưới phụ thuộc ca dương tính này nên **chưa được dùng làm kết quả đã xác nhận hoặc chứng minh sẵn sàng bảo vệ**. Giữ số cũ để truy vết, không âm thầm đổi nhãn/test hay tính lại điểm đẹp hơn. Chỉ số detector Viaduct không bị đính chính này tác động. Hồ sơ tranh luận: `data/event-test/ota-monon-adjudication-20261129.json`.
+
 Phục vụ PI 2.2, 3.1 và 3.2. Hai detector (`YOLOv8n` và `YOLOv8s`) đã được tinh chỉnh và đối chiếu xuyên suốt qua **Baseline `run30`**, **Pha 1 `run35-801010`**, và **Pha 2 tối ưu `run35-v2` (`trafficcam-801010-v2`)**, hoàn tất cả đánh giá duy nhất trên tập **`test` độc lập (`Viaduct`, 232 ảnh / 3.855 hộp)** và tập **`event-test` đã khóa** ngày 29/11/2026.
 
 ## Kết quả validation & test độc lập dùng cho Chương 3
@@ -28,7 +39,7 @@ Chạy bằng `scripts/evaluate_detectors.py --split test --device cpu --per-gro
 
 ### Cập nhật Pha 2 (`run35-v2` · tối ưu 4 lớp train + `AAU 150` + `RFS 3×` + `AdamW lr0=0,0004` · 29/11/2026)
 
-Giữ nguyên **100% từng byte** `val=242` (`721 car + 795 motorcycle`, `0` ảnh nền) và khóa `test=232` (`Viaduct`), mở rộng `train` lên `1.933` ảnh (`2.173` dòng sau `RFS 3×` cho xe máy `Mumbai`) với `4` lớp (`car, motorcycle, person, other_vehicle`) và `Albumentations (traffic-domain-v2)`. Hồ sơ xác thực tại [COLAB_RUN35_V2_REVIEW_20261129.md](COLAB_RUN35_V2_REVIEW_20261129.md):
+Giữ nguyên **100% từng byte** `val=242` (`721 car + 795 motorcycle`, `0` ảnh nền) và khóa `test=232` (`Viaduct`), mở rộng `train` lên `1.933` ảnh (`2.173` dòng sau `RFS 3×` cho xe máy `Mumbai`) với `4` lớp (`car, motorcycle, person, other_vehicle`) và `Albumentations (traffic-domain-v2)`. Hồ sơ xác thực tại [COLAB_RUN35_V2_REVIEW_20261129.md](history/COLAB_RUN35_V2_REVIEW_20261129.md):
 
 | Mô hình (`run35-v2`) | Best / Stop ep | Precision | Recall | mAP@0,50 | mAP@0,50:0,95 | `motorcycle` mAP50 / R | `NoidaSW` (137) | `NT2` (30) | `UCF` (75) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -50,7 +61,7 @@ Chạy trên đúng 8 clip phát triển (`1.177` khung hình, đã vá `H2` l�
 
 ### Cập nhật Pha 1 (`run35-801010` · split sạch `79,0% / 10,7% / 10,3%` · 27/11/2026)
 
-Trên bộ tách nhóm nguồn `trafficcam-801010-v1` (`1.783 train` `BLR + Mumbai` / `242 val` `NoidaSW + NT2 + UCF` / `232 test` `Viaduct` khóa kín), cả `YOLOv8n` và `YOLOv8s` được huấn luyện trên Tesla T4 (`AdamW(lr0=0,001667, wd=0,0005)`, `batch=8`, `patience=10`, dừng sớm ở epoch 12–13; checkpoint tốt nhất ở epoch 2 và 3). Hồ sơ xác thực tại [COLAB_RUN35_REVIEW_20261127.md](COLAB_RUN35_REVIEW_20261127.md):
+Trên bộ tách nhóm nguồn `trafficcam-801010-v1` (`1.783 train` `BLR + Mumbai` / `242 val` `NoidaSW + NT2 + UCF` / `232 test` `Viaduct` khóa kín), cả `YOLOv8n` và `YOLOv8s` được huấn luyện trên Tesla T4 (`AdamW(lr0=0,001667, wd=0,0005)`, `batch=8`, `patience=10`, dừng sớm ở epoch 12–13; checkpoint tốt nhất ở epoch 2 và 3). Hồ sơ xác thực tại [COLAB_RUN35_REVIEW_20261127.md](history/COLAB_RUN35_REVIEW_20261127.md):
 
 | Mô hình (`run35-801010`) | Best epoch | Precision | Recall | mAP@0,50 | mAP@0,50:0,95 | `NoidaSW` (137 ảnh) | `NT2` (30 ảnh) | `UCF` (75 ảnh) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -75,7 +86,7 @@ Sau khi vá fail-closed `SignalSmoother` (`R1`), dung sai biên số thực `max
 
 ### Cập nhật sau lượt Colab 25/11/2026 (đã thu đủ hồ sơ `run30-20261125T024123Z`)
 
-Đã tải đủ 34 tệp từ Drive về [output/Colab_Run30_20261125](../output/Colab_Run30_20261125/) và đối chiếu khớp SHA-256 của cả hai `best.pt` với `*-binding-completed.json`. Cả `YOLOv8n` và `YOLOv8s` đều chạy đủ **30/30 epoch** trên Tesla T4 (`patience=10`, `batch=8`, `imgsz=640`, `seed=42`, checkpoint tốt nhất tại **epoch 20** cho cả hai mô hình).
+Đã tải đủ 34 tệp từ Drive về [output/Colab_Run30_20261125](../output/archive/Colab_Run30_20261125) và đối chiếu khớp SHA-256 của cả hai `best.pt` với `*-binding-completed.json`. Cả `YOLOv8n` và `YOLOv8s` đều chạy đủ **30/30 epoch** trên Tesla T4 (`patience=10`, `batch=8`, `imgsz=640`, `seed=42`, checkpoint tốt nhất tại **epoch 20** cho cả hai mô hình).
 
 #### 1. So sánh trên tập Validation (137 ảnh NoidaSW / 919 hộp, `evaluate_detectors.py` CPU)
 
@@ -100,7 +111,7 @@ Sau khi vá fail-closed `SignalSmoother` (`R1`), dung sai biên số thực `max
 | **YOLOv8n_run30** | 6,18 MiB | 32,093 | 21,874 | **6,671 FPS** | 3.432 (1.495 / 1.937) |
 | **YOLOv8s_run30** | 21,45 MiB | 48,426 | 42,536 | 3,958 FPS | **4.334** (1.374 / **2.960**) |
 
-**Lựa chọn mô hình bàn giao:** chọn **`YOLOv8s_run30` (`models/yolov8s_trafficcam_run30_best.pt`)** làm mô hình ưu tiên về chất lượng phát hiện (vượt trội trên `val` ở cả hai lớp, khái quát tốt hơn trên góc máy lạ và phát hiện nhiều hơn **+52,8%** lượt xe máy trên video Việt Nam thực tế), trong khi giữ `YOLOv8n_run30` (`models/yolov8n_trafficcam_run30_best.pt`) làm phương án nhẹ hơn ~1,69× khi chạy CPU. Hồ sơ chi tiết: [Val comparison](../output/Detector_Eval_Run30_Val_20261125/20261125T045819Z-4bbd565c/comparison.json) · [DiagTest comparison](../output/Detector_Eval_Run30_DiagTest_20261125/20261125T050109Z-4c131305/comparison.json).
+**Lựa chọn mô hình bàn giao:** chọn **`YOLOv8s_run30` (`models/yolov8s_trafficcam_run30_best.pt`)** làm mô hình ưu tiên về chất lượng phát hiện (vượt trội trên `val` ở cả hai lớp, khái quát tốt hơn trên góc máy lạ và phát hiện nhiều hơn **+52,8%** lượt xe máy trên video Việt Nam thực tế), trong khi giữ `YOLOv8n_run30` (`models/yolov8n_trafficcam_run30_best.pt`) làm phương án nhẹ hơn ~1,69× khi chạy CPU. Hồ sơ chi tiết: [Val comparison](../output/archive/Detector_Eval_Run30_Val_20261125/20261125T045819Z-4bbd565c/comparison.json) · [DiagTest comparison](../output/archive/Detector_Eval_Run30_DiagTest_20261125/20261125T050109Z-4c131305/comparison.json).
 
 #### 4. Khảo sát độ nhạy ngưỡng `confidence_threshold` trên Validation (137 ảnh / 919 hộp, IoU ≥ 0,50, PI 3.2)
 
@@ -115,7 +126,7 @@ Sau khi vá fail-closed `SignalSmoother` (`R1`), dung sai biên số thực `max
 | YOLOv8s_run30 | 0,35 | 869 | 32 | 50 | 0,9645 | 0,9456 | 0,9549 | 0,9649 | 0,9429 |
 | YOLOv8s_run30 | 0,50 | 857 | 16 | 62 | 0,9817 | 0,9325 | 0,9565 | 0,9715 | 0,9381 |
 
-Ở `conf = 0,25`, `YOLOv8s_run30` đạt cân bằng tốt nhất với **F1 xe máy đạt đỉnh `0,9447`** và F1 tổng `0,9559` (chỉ có 39 FP và 42 FN trên 919 hộp). Trong toàn bộ khoảng `0,15–0,50`, `YOLOv8s_run30` giữ F1 ổn định trên `0,952`, ổn định hơn nhiều so với `YOLOv8n_run30`. [Dữ liệu JSON](../output/Val_Conf_Ablation_20261125/val_conf_ablation.json) · [Biểu đồ](../output/Val_Conf_Ablation_20261125/val_conf_ablation.png).
+Ở `conf = 0,25`, `YOLOv8s_run30` đạt cân bằng tốt nhất với **F1 xe máy đạt đỉnh `0,9447`** và F1 tổng `0,9559` (chỉ có 39 FP và 42 FN trên 919 hộp). Trong toàn bộ khoảng `0,15–0,50`, `YOLOv8s_run30` giữ F1 ổn định trên `0,952`, ổn định hơn nhiều so với `YOLOv8n_run30`. [Dữ liệu JSON](../output/archive/Val_Conf_Ablation_20261125/val_conf_ablation.json) · [Biểu đồ](../output/archive/Val_Conf_Ablation_20261125/val_conf_ablation.png).
 
 #### 5. Hiệu chỉnh ByteTrack hai giai đoạn, làm mượt đèn và Benchmark sự kiện 8 clip (`Event_Benchmark_NS_20261125_130849`)
 
@@ -133,18 +144,18 @@ Sau khi vá fail-closed `SignalSmoother` (`R1`), dung sai biên số thực `max
   - **`YOLOv8n_run30`:** bắt đúng `iihs-redflex-scene-2` (`0,734s`, `#16`), `iihs-redflex-scene-3` (`1,335s`, `#9`) và `medical-diagnostic` (`15,700s`, `#39`).
   - **`YOLOv8s_run30`:** bắt đúng `medical-diagnostic` (`16,500s`, `#49`, `0 FP`), nhưng trên hai clip VHS `640×360` mờ của `IIHS` bị rớt phát hiện đúng lúc vượt vạch — ở `scene-2`, xe mục tiêu `track_id=17` mất phát hiện tại `f=23..26` rồi khi hiện lại ở `f=27` vùng đèn ROI nhỏ (`~12,8×12,2 px`) đã chuyển `unknown` (`f=25..44`); còn ở `scene-3`, độ tin cậy tụt từ `0,743` (`f=36`) xuống `0,161` (`f=37`) và `0,032` (`f=38 < track_low_thresh = 0,10`), làm `YOLOv8s_run30` đứt track trước vạch dừng (`109` so với `192` quan sát của `n`). Điều này chứng tỏ mAP cao trên ảnh rõ (`NoidaSW`) không tự động bảo đảm thắng trên video VHS nén mờ — chuyên biệt hóa miền (domain specialization) trên ảnh TrafficCAM có thể làm giảm khả năng khái quát ở video mờ kiểu US VHS so với ngay cả COCO pretrained.
   - **`njit-cam1-first-event-window` (`FN = 1` ở cả hai mô hình):** đoạn trích chỉ dài 13 khung (`0,800s` ở `15 FPS`), mất phát hiện ở `f=4..6` và ByteTrack trễ kích hoạt đến `f=9` (`0,600s`), nên thời lượng track liên tục còn lại chỉ `0,200s < min_duration = 0,6s`.
-  - Lựa chọn triển khai: giữ `YOLOv8s_run30` làm mặc định ở giao diện web cho dữ liệu phân giải chuẩn và bài toán nhiều xe máy, đồng thời khuyến nghị dùng `YOLOv8n_run30` (nhanh hơn `~1,92×`) khi chạy CPU hoặc video VHS mờ phân giải thấp. Hồ sơ: [Benchmark JSON](../output/Event_Benchmark_NS_20261125_130849/benchmark_summary.json).
+  - Lựa chọn triển khai: giữ `YOLOv8s_run30` làm mặc định ở giao diện web cho dữ liệu phân giải chuẩn và bài toán nhiều xe máy, đồng thời khuyến nghị dùng `YOLOv8n_run30` (nhanh hơn `~1,92×`) khi chạy CPU hoặc video VHS mờ phân giải thấp. Hồ sơ: [Benchmark JSON](../output/archive/Event_Benchmark_NS_20261125_130849/benchmark_summary.json).
 
 #### 6. Kiểm chứng vận hành liên tục 600 giây bật đủ luật (`Idiap_runtime_run30_s_20261125`)
 
 - Chạy `output/Idiap_source_20261123/first-600s-5fps.avi` (`3.000` khung hình, `360×288`, `5 FPS = 600,0 giây` nguồn) với `yolov8s_trafficcam_run30_best.pt`, `detection_only=False`, bật đủ `zones`, `stop_line`, `SignalSmoother(window=5)`, `max_unknown_gap=0,5`, `line_margin=0,01`, `confidence_threshold=None` và chuyển mã H.264:
   - Hoàn tất **`3.000 / 3.000` khung hình** (`frame_delta=0`, thời lượng cuối `599,8s`) trong **`849,001 giây` (`3,534 FPS` CPU)**, đỉnh RSS tiến trình **`532,6 MiB`**, tổng **`16.305` quan sát track** (so với baseline `yolov8n.pt` `detection_only=True`: `381,962s`, `7,854 FPS`, `460,8 MiB`, `2.906` quan sát).
   - Toàn bộ 3.000 khung tại ROI góc phố trả `unknown_signal_frames = {"ped-corner": 3000}` và **sinh `0` sự kiện `red_light`** (xác minh bất biến an toàn khi đèn chưa đọc được).
-  - Có **37 cảnh báo `wrong_way`** trong vùng giao lộ thử nghiệm: kiểm tra thực tế từ `jobs.sqlite` và ảnh snapshot xác nhận đây không phải kết quả chính xác để tính F1 vì (a) `33/37` cảnh báo gán nhãn nhầm người đi bộ thành `motorcycle` do tập train TrafficCAM có `0` ảnh nền âm tính và không có lớp `person`; (b) đường Idiap có hai chiều xe thực tế (`car #401` chạy hợp pháp ngược vector chung); và (c) 4 `track_id` (`120`, `1956`, `2037`, `2322`) phát lặp 2 lần do ByteTrack giữ ID qua `track_buffer = 30` khung (`6,0s` ở `5 FPS`) dài hơn ngưỡng xóa trạng thái `max_track_gap = 1,0s` của `engine.py`. Hồ sơ: [Audit 600s](../output/Idiap_runtime_run30_s_20261125/audit.json).
+  - Có **37 cảnh báo `wrong_way`** trong vùng giao lộ thử nghiệm: kiểm tra thực tế từ `jobs.sqlite` và ảnh snapshot xác nhận đây không phải kết quả chính xác để tính F1 vì (a) `33/37` cảnh báo gán nhãn nhầm người đi bộ thành `motorcycle` do tập train TrafficCAM có `0` ảnh nền âm tính và không có lớp `person`; (b) đường Idiap có hai chiều xe thực tế (`car #401` chạy hợp pháp ngược vector chung); và (c) 4 `track_id` (`120`, `1956`, `2037`, `2322`) phát lặp 2 lần do ByteTrack giữ ID qua `track_buffer = 30` khung (`6,0s` ở `5 FPS`) dài hơn ngưỡng xóa trạng thái `max_track_gap = 1,0s` của `engine.py`. Hồ sơ: [Audit 600s](../output/archive/Idiap_runtime_run30_s_20261125/audit.json).
 
 ### Lịch sử pilot và kiểm kê trước lượt mới
 
-**Kiểm kê ngày 24/11/2026.** Hai tệp trong `models/` là trọng số pretrained. Hai lượt diagnostic cục bộ có mỗi mô hình một dòng kết quả epoch. Thư mục mang tên `trafficcam-local30-20261121-083433` chỉ có một dòng kết quả của YOLOv8n. Tên thư mục mô tả kế hoạch chạy; bằng chứng hiện có ghi nhận một epoch tại đây. Lượt Colab ba epoch bên dưới là thí nghiệm riêng. Các ảnh UCF trong phần test 75 ảnh của gói pilot đã được xem khi lựa chọn dữ liệu. Do đó, đến lần kiểm kê này, chưa có phép đo detector trên tập test độc lập. [Nhật ký lượt local30](../output/trafficcam-local30-20261121-083433/yolov8n/results.csv) · [Nhật ký diagnostic n](../output/TrafficCAM_Diagnostic_20261119/yolov8n/results.csv) · [Nhật ký diagnostic s](../output/TrafficCAM_Diagnostic_20261119/yolov8s/results.csv) · [Hồ sơ chia tập](TRAFFICCAM_SPLIT_DECISION_20261119.md).
+**Kiểm kê ngày 24/11/2026.** Hai tệp trong `models/` là trọng số pretrained. Hai lượt diagnostic cục bộ có mỗi mô hình một dòng kết quả epoch. Thư mục mang tên `trafficcam-local30-20261121-083433` chỉ có một dòng kết quả của YOLOv8n. Tên thư mục mô tả kế hoạch chạy; bằng chứng hiện có ghi nhận một epoch tại đây. Lượt Colab ba epoch bên dưới là thí nghiệm riêng. Các ảnh UCF trong phần test 75 ảnh của gói pilot đã được xem khi lựa chọn dữ liệu. Do đó, đến lần kiểm kê này, chưa có phép đo detector trên tập test độc lập. [Nhật ký lượt local30](../output/archive/trafficcam-local30-20261121-083433/yolov8n/results.csv) · [Nhật ký diagnostic n](../output/archive/TrafficCAM_Diagnostic_20261119/yolov8n/results.csv) · [Nhật ký diagnostic s](../output/archive/TrafficCAM_Diagnostic_20261119/yolov8s/results.csv) · [Hồ sơ chia tập](history/TRAFFICCAM_SPLIT_DECISION_20261119.md).
 
 Cả hai mô hình bắt đầu từ checkpoint pretrained tương ứng, tinh chỉnh 3 epoch trên Tesla T4 với gói TrafficCAM. Gói có 2.045 ảnh train, 137 ảnh validation và 75 ảnh diagnostic-test. Phép so sánh bên dưới dùng **137 ảnh validation với 919 khung bao** lớp `car` và `motorcycle`.
 
@@ -153,7 +164,7 @@ Cả hai mô hình bắt đầu từ checkpoint pretrained tương ứng, tinh c
 | YOLOv8n | 96,31% | 77,90% |
 | YOLOv8s | 95,57% | 79,75% |
 
-YOLOv8n dẫn 0,74 điểm phần trăm tại IoU 0,50. Khi lấy trung bình trên các ngưỡng IoU từ 0,50 đến 0,95, YOLOv8s dẫn 1,85 điểm phần trăm. Kết quả cho thấy thứ hạng thay đổi theo tiêu chí đánh giá khung bao. Kết luận chọn mô hình còn cần AP theo lớp, độ trễ toàn chuỗi trên cùng máy và kết quả test độc lập. [Kết quả, notebook và truy vết checkpoint](COLAB_PILOT_20261119.md).
+YOLOv8n dẫn 0,74 điểm phần trăm tại IoU 0,50. Khi lấy trung bình trên các ngưỡng IoU từ 0,50 đến 0,95, YOLOv8s dẫn 1,85 điểm phần trăm. Kết quả cho thấy thứ hạng thay đổi theo tiêu chí đánh giá khung bao. Kết luận chọn mô hình còn cần AP theo lớp, độ trễ toàn chuỗi trên cùng máy và kết quả test độc lập. [Kết quả, notebook và truy vết checkpoint](history/COLAB_PILOT_20261119.md).
 
 ### Tốc độ ứng dụng trên hai đoạn Quang Trung
 
@@ -164,9 +175,9 @@ Trên CPU Intel Core i5-8350U, mỗi mô hình pretrained xử lý cùng hai đo
 | YOLOv8n | 6,25 | 32,500 | 19,675 | 6,900 |
 | YOLOv8s | 21,54 | 52,679 | 41,950 | 3,804 |
 
-FPS gộp bằng tổng số khung chia tổng thời gian hai tác vụ. YOLOv8n xử lý nhanh gấp khoảng 1,81 lần trong các lượt đo này. Hai đoạn thuộc cùng một bản ghi, mỗi cấu hình chạy một lượt trên mỗi đoạn ở các thời điểm khác nhau. Số đo mô tả tốc độ quan sát được với trọng số pretrained. Chưa đo độ biến thiên giữa các lượt, tốc độ của trọng số fine-tune khi bật luật sự kiện hoặc độ chính xác trên các clip này. [Nhật ký YOLOv8n](../output/QuangTrung_tracking_20261121_082627/audit.json) · [Nhật ký YOLOv8s](../output/QuangTrung_tracking_20261121_095955/audit.json).
+FPS gộp bằng tổng số khung chia tổng thời gian hai tác vụ. YOLOv8n xử lý nhanh gấp khoảng 1,81 lần trong các lượt đo này. Hai đoạn thuộc cùng một bản ghi, mỗi cấu hình chạy một lượt trên mỗi đoạn ở các thời điểm khác nhau. Số đo mô tả tốc độ quan sát được với trọng số pretrained. Chưa đo độ biến thiên giữa các lượt, tốc độ của trọng số fine-tune khi bật luật sự kiện hoặc độ chính xác trên các clip này. [Nhật ký YOLOv8n](../output/archive/QuangTrung_tracking_20261121_082627/audit.json) · [Nhật ký YOLOv8s](../output/archive/QuangTrung_tracking_20261121_095955/audit.json).
 
-Tái lập từ thư mục gốc bằng `.venv/Scripts/python.exe work/quangtrung_tracking_pilot.py --model yolov8s.pt`. Chọn `--model yolov8n.pt` để chạy cùng quy trình cho bản n. Mỗi lượt ghi vào thư mục mới. [Mô tả hai đoạn video](QUANGTRUNG_TRACKING_PILOT.md).
+Tái lập từ thư mục gốc bằng `.venv/Scripts/python.exe work/quangtrung_tracking_pilot.py --model yolov8s.pt`. Chọn `--model yolov8n.pt` để chạy cùng quy trình cho bản n. Mỗi lượt ghi vào thư mục mới. [Mô tả hai đoạn video](history/QUANGTRUNG_TRACKING_PILOT.md).
 
 ### Phạm vi của kết quả validation
 
@@ -181,7 +192,7 @@ Tái lập từ thư mục gốc bằng `.venv/Scripts/python.exe work/quangtrun
 
 Tổng 495 + 424 khớp 919 hộp đã đánh giá. Toàn bộ 137 ảnh validation thuộc nhóm giao lộ NoidaSW. Theo trung vị chiều cao tương đối, hộp ô tô ở tập này lớn gấp khoảng 3,8 lần và hộp xe máy lớn gấp khoảng 4,3 lần so với train. So sánh mAP giữa hai mô hình trên cùng cảnh vẫn có giá trị. Để kết luận về xe ở xa hoặc đổi góc camera, cần đối chiếu kết quả theo kích thước và nguồn trong tập độc lập. Chênh lệch kích thước quan sát được chưa chứng minh nguyên nhân của điểm mAP.
 
-Mức độ tập trung dữ liệu cũng khác nhau giữa hai lớp. Riêng nhóm BLR đóng góp 14.970 trong số 17.307 hộp xe máy ở tập train (86,5%). Nhóm Mumbai Urse có 916 ảnh train nhưng chỉ 120 ảnh có nhãn xe máy, tổng cộng 123 hộp. Những con số này mô tả gói nhãn tác giả đã chuyển đổi và giúp lựa chọn cảnh để đánh giá khả năng khái quát. [Quyết định nhóm nguồn và phạm vi của phép chia](TRAFFICCAM_SPLIT_DECISION_20261119.md).
+Mức độ tập trung dữ liệu cũng khác nhau giữa hai lớp. Riêng nhóm BLR đóng góp 14.970 trong số 17.307 hộp xe máy ở tập train (86,5%). Nhóm Mumbai Urse có 916 ảnh train nhưng chỉ 120 ảnh có nhãn xe máy, tổng cộng 123 hộp. Những con số này mô tả gói nhãn tác giả đã chuyển đổi và giúp lựa chọn cảnh để đánh giá khả năng khái quát. [Quyết định nhóm nguồn và phạm vi của phép chia](history/TRAFFICCAM_SPLIT_DECISION_20261119.md).
 
 ## Chuỗi công việc
 

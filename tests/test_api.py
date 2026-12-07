@@ -82,6 +82,12 @@ class APITests(unittest.TestCase):
         response=self.client.get(meta["preview_url"])
         self.assertEqual(response.status_code,200)
         self.assertTrue(response.headers["content-type"].startswith("image/jpeg"))
+        stream=self.client.get(meta["video_url"])
+        self.assertEqual(stream.status_code,200)
+        self.assertTrue(stream.headers["content-type"].startswith("video/mp4"))
+        self.assertGreater(len(stream.content),100)
+        self.assertEqual(self.client.get("/api/videos/"+"0"*32+"/video").status_code,404)
+        self.assertEqual(self.client.get("/api/videos/not-hex/video").status_code,404)
 
     def test_upload_preserves_extension_and_original_job_name(self):
         avi_path = self.root / "kiem_thu_giao_lo.avi"
@@ -108,7 +114,14 @@ class APITests(unittest.TestCase):
             with TestClient(create_app(self.root / "runtime")) as client2:
                 started = client2.post("/api/jobs", json={"video_id": meta["id"], "config": camera(), "model": "dummy.pt"})
                 self.assertEqual(started.status_code, 200, started.text)
-                self.assertEqual(started.json()["name"], "kiem_thu_giao_lo.avi")
+                job_payload = started.json()
+                self.assertEqual(job_payload["name"], "kiem_thu_giao_lo.avi")
+                self.assertEqual(job_payload["source_video_url"], f"/api/jobs/{job_payload['id']}/source-video")
+                avi_stream = client2.get(job_payload["source_video_url"])
+                self.assertEqual(avi_stream.status_code, 200)
+                self.assertTrue(avi_stream.headers["content-type"].startswith("video/mp4"))
+                self.assertGreater(len(avi_stream.content), 100)
+                self.assertFalse((upload_dir / "source.mp4").exists())
 
     def test_unknown_job(self):
         self.assertEqual(self.client.get("/api/jobs/"+"0"*32).status_code,404)
@@ -205,6 +218,12 @@ class APITests(unittest.TestCase):
         self.assertEqual(job["mode"],"synthetic")
         self.assertEqual(job["processed_frames"],80)
         self.assertIn(job["codec"],["avc1","h264-transcoded"])
+        self.assertEqual(job["source_video_url"], f"/api/jobs/{job['id']}/source-video")
+        source_stream = self.client.get(job["source_video_url"])
+        self.assertEqual(source_stream.status_code, 200)
+        self.assertTrue(source_stream.headers["content-type"].startswith("video/mp4"))
+        self.assertGreater(len(source_stream.content), 100)
+        self.assertEqual(self.client.get("/api/jobs/"+"0"*32+"/source-video").status_code, 404)
         events=self.client.get("/api/events",params={"job_id":job["id"]}).json()
         self.assertEqual({e["kind"] for e in events},{"red_light","wrong_way"})
         self.assertEqual(len(events),2)
@@ -260,6 +279,21 @@ class APITests(unittest.TestCase):
                 image=cv2.imdecode(np.frombuffer(snapshot.content,dtype=np.uint8),cv2.IMREAD_COLOR)
                 self.assertIsNotNone(image,"Event snapshot JPEG must decode from bytes")
                 self.assertEqual(image.shape[:2],(360,640))
+
+    def test_frontend_dual_video_ids_match_html(self):
+        import re
+        html=self.client.get("/")
+        self.assertEqual(html.status_code,200)
+        css=self.client.get("/styles.css")
+        self.assertEqual(css.status_code,200)
+        js=self.client.get("/app.js")
+        self.assertEqual(js.status_code,200)
+        for video_id in ("ws-src-video","ws-out-video","res-src-video","res-out-video"):
+            self.assertIn(f'id="{video_id}"',html.text)
+        dom_ids=set(re.findall(r'id=["\']([^"\']+)["\']',html.text))
+        dynamic_ids=set(re.findall(r'id=["\']([^"\']+)["\']',js.text))
+        static_lookups=set(re.findall(r'\$\(\s*[\'"]([A-Za-z0-9_-]+)[\'"]\s*\)',js.text))
+        self.assertEqual(static_lookups-(dom_ids|dynamic_ids),set(),f"Missing IDs referenced in app.js: {static_lookups-(dom_ids|dynamic_ids)}")
 
 
 if __name__=="__main__": unittest.main()

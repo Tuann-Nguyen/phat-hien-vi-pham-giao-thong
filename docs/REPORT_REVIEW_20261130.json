@@ -1,0 +1,139 @@
+{
+  "date": "2026-11-30",
+  "proposal_sha256": "969f0b61c3d867b27c85ade936ba1fbfb83c96a06d7cfc29235ac291ed8960e8",
+  "proposal_equals_git_head": true,
+  "documents": [
+    {
+      "path": "output/H02_Bao_cao_20261130.docx",
+      "sha256": "09d7bdda8d4eb96247e5e778dd9b4a87200748184799d3844c4c131dd5021edf",
+      "pages": 37,
+      "tables": 16,
+      "inline_images": 10,
+      "all_pages_visually_reviewed": true,
+      "render_engine": "Microsoft Word COM, then Poppler 130 dpi",
+      "page_png_sha256": {
+        "1": "8d6a9a86667a87f0ffb83b9b38530bea3f85988a2bea81726af094251c671e8b",
+        "2": "ea18cf158402b125b890ad27b690cdf085dd42ab07a819c80647b6dc2cf90abd",
+        "3": "0fafbea5d35158eeae0aee3926559d52c990c6ff61362eb5a53b5efd6d7f3d9b",
+        "4": "07901e64887bc01053b95066178774c12b7f23e2e8c055a0780c8fc03f2fafbd",
+        "5": "61cbbcd07cc783637ef405a57a55b78e1dae54b2e1fc3acb627ecaa5dcf631f3",
+        "6": "b0fd41424aad6312a1ef657467b639695fe11eb4339b25f26bf76f37bb94b4d1",
+        "7": "9aad99f35a3b61e2e0425c13468d2201ff52967d49c760cdf8a141f90c545627",
+        "8": "bfda442d50d53868c54f10ff332fc03d5357a7e9df3ac9d33e98eff69812cdb5",
+        "9": "92abcd5790b6bdf6727ec5ba820b9adf56025cc73c1221a659ff3252a290bdaa",
+        "10": "55a9bd9a3f7e1d80d3ad4da1e7fa74bde503b0f169954e3f1776a508386ab0ce",
+        "11": "285ea87007c071ca29b5488e926b21991348acf5f651cadba34f9a66a0c8d5f6",
+        "12": "c79fdfb00d1866026fd138107ef5df0fec6cb07631f4f5fc076ab27cec1f7a13",
+        "13": "5443e5a633a4b9ce0df0de859373562800c839eec00e9b59dbeb3cb91e58337e",
+        "14": "4fd5dd4aa8483f2cf3b7c779d64336f2c1fae4de42b30930ee674c681c4ade66",
+        "15": "36628da5deba58fb5337fa0c43bf52173fe7f48d2aebd4d73b035b06691dcda0",
+        "16": "7450e54049ba030266a41170cd6c62e987b93afe916956a94ea1aeeb7e017829",
+        "17": "69908a0a8724f6083cbef1b280c73d9d1e268e3a16c715732ee1ac4f957e5721",
+        "18": "88b0760febbed706a6b746b1c27b60665cbdbf7c7f98be645525ea6aeafd0c4e",
+        "19": "9cfcbe9ec4eb1df917ec2308c21171a145457fb5a392382e12b3bf5d61d6ac78",
+        "20": "f7547b074856504ed684dd8a07b933d519126959a3a8b85bedda293f1dfa2701",
+        "21": "ff5859a9d9721e67bdca4005a332473adb68bb8ac2484b2b7a8c3f4b4925e462",
+        "22": "4fd5837f2f04ac40cc1e9019509cb318c7738f852ed3a6174bc65648a5b837e8",
+        "23": "f5d8632d3c5d73657d9dbee47d0087ce0c1a6d72990bfbc8e8526de1903c0ad9",
+        "24": "d820b8104c2bf5e6df3a39a67d1284c92c4e579065c91301e433d323ee4daac8",
+        "25": "b065632e548942c269f8e11af82d10da2eabfe83eed234a7b8bf697309a06f37",
+        "26": "5c244060ac9797743fc3b3dbee441ed3426a8711df22a564e924c7211f610087",
+        "27": "4948b16c109695233c6ca81fcd6b6fc5aeb54c59015aad2e36f375e8aa4adcae",
+        "28": "9846ad24d59588d16ca8257d98e4b2aabf25ce3be73bff75660505fae1558c4a",
+        "29": "4c697ab21ff54ab3dd68fac6a5c8a2a748f12cf35c73a476ae4d25043a0a05bc",
+        "30": "d8d9da147ae7045c4e84bdca815de0b7f962f9f2e83613b6c0164e13c83b0a0c",
+        "31": "7056a4eb8a956f57257d30d2800fc3688af7c62c50b7ad72af6facd55cadd202",
+        "32": "0ad07ea7cac86e2b1fae15df6f52bc19c536ba7383b7925a748781776e79300e",
+        "33": "515e22da2d8477115dfa0db782cda41dabd6352b14e6bdba109be4707eeb6438",
+        "34": "c0f387d170f826e80cce577b68455d3e823fdc5b55ca52a4fd94a782b04d1e79",
+        "35": "20779b5a73ca4111e3bbbd87e41a444afbaa8141e7b654b78e708d54c85f70ba",
+        "36": "217cddca25180e2a74ff40aa7b8807e6141e4c8781d082bc56f81024b0cabd4b",
+        "37": "3b6263d5b4ac2b0102858c55c4f696603ccf646b21ea2c87be33280d295bc19f"
+      },
+      "chapter_headers": [
+        "CHƯƠNG 1. TỔNG QUAN VÀ CƠ SỞ LÝ THUYẾT",
+        "CHƯƠNG 2. PHƯƠNG PHÁP, MÔ HÌNH VÀ THIẾT KẾ HỆ THỐNG",
+        "CHƯƠNG 3. THỰC NGHIỆM, ĐÁNH GIÁ VÀ KẾT LUẬN"
+      ],
+      "caption_counts": {
+        "Bảng": 16,
+        "Hình": 10
+      },
+      "toc_and_caption_fields_updated": true
+    },
+    {
+      "path": "output/H02_Doi_chieu_chat_luong_bao_cao_20261130.docx",
+      "sha256": "c6e16854611fe2ce36b8003a93c85bf15267decd5a3ad9031afc1db4cd85d2d6",
+      "pages": 5,
+      "tables": 2,
+      "inline_images": 0,
+      "all_pages_visually_reviewed": true,
+      "render_engine": "Microsoft Word COM, then Poppler 130 dpi",
+      "page_png_sha256": {
+        "1": "307d4de18c371cfc89766a7b8d52012cb4ee15396906a0655d7fd243af3b7fb5",
+        "2": "d4b6e3de5674530d7fb0c0701cf9eb634b9ecf2ef7e786f5826b23d0a005487b",
+        "3": "7cc5343e7c56908c75f2276430b8d5f94f035a111e5f637d16a94860fc15dcee",
+        "4": "f628210343145084c7e160f8c724903771f7c0f8b3c809281b79d6b02737e3c2",
+        "5": "3e465074dfa87148f9c129932bcd50606ae706b5a4736b47ac1ef07ee100d8be"
+      }
+    }
+  ],
+  "dataset_facts": {
+    "counts": {
+      "train": 1933,
+      "test": 232,
+      "val": 242
+    },
+    "boxes": {
+      "train": {
+        "1": 15110,
+        "2": 2367,
+        "3": 8329,
+        "0": 23979
+      },
+      "test": {
+        "0": 1774,
+        "1": 2081
+      },
+      "val": {
+        "1": 795,
+        "0": 721
+      }
+    },
+    "groups": {
+      "train": [
+        "aau_hasserisvej",
+        "aau_hjorringvej",
+        "aau_ostre",
+        "trafficcam_blr_same_road_camera_review_20261119",
+        "trafficcam_mumbai_urse_highway"
+      ],
+      "test": [
+        "trafficcam_nd_o2_under_viaduct"
+      ],
+      "val": [
+        "trafficcam_noidasw_zebra_junction",
+        "trafficcam_nt2_nt4o3_planted_median",
+        "trafficcam_ucf_rural_junction"
+      ]
+    },
+    "aau": {
+      "images": 150,
+      "class_0": 636,
+      "class_3": 182,
+      "empty": 16,
+      "class_1": 17,
+      "class_2": 50
+    },
+    "empty": {
+      "train": 16
+    }
+  },
+  "limits": [
+    "No new event test or training run in this report revision",
+    "OTA semantics remain disputed; old wrong-way scores are withdrawn",
+    "Two new scenes are development/demo evidence, not independent event test",
+    "Reference-reported results were not reproduced",
+    "Latest application test results are retained from the restructuring run; this change only edits documents"
+  ]
+}

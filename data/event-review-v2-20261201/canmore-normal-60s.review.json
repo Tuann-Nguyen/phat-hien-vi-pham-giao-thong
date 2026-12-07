@@ -1,0 +1,32 @@
+{
+  "video_id": "canmore-normal-60s",
+  "duration_seconds": 60.0,
+  "annotator": "Antigravity visual pre-inference draft; pending student/independent human adjudication",
+  "reviewed_full_video": true,
+  "position_convention": "normalized_bottom_center",
+  "source": {
+    "video_id": "canmore-normal-60s",
+    "prepared_sha256": "c0debbab07af45a1c79dfbad285628a1f8883802ec3a4895badb586baae24a0f",
+    "source_sha256": "98d7fd2b53497153e0eb2adeeadc4253f990d7cd4a5db7e68492d9f33490fd7f",
+    "source_url": "https://zenodo.org/records/14041920",
+    "frame_interval": [
+      1620,
+      3420
+    ],
+    "source_time_offset_seconds": 54.0
+  },
+  "events": [],
+  "normal_intervals": [
+    {
+      "start": 0.0,
+      "end": 60.0,
+      "kinds": [
+        "red_light",
+        "wrong_way"
+      ],
+      "basis": "Full green-yellow-red-green signal cycle; queued vehicles stop cleanly behind line during red and proceed legally on green."
+    }
+  ],
+  "human_adjudication": "pending",
+  "labels_prepared_before_model_output": true
+}

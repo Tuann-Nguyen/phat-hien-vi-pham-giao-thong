@@ -1,0 +1,61 @@
+{
+  "per_class": {
+    "red_light": {
+      "tp": 1,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6666666666666666,
+      "predicted": 2,
+      "ground_truth": 1
+    },
+    "wrong_way": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "predicted": 1,
+      "ground_truth": 1
+    }
+  },
+  "time_tolerance": 1.0,
+  "spatial_tolerance": 0.1,
+  "matching": "one_to_one_same_source_video_class_time_and_position",
+  "note": "null = không có mẫu/số chia; không được diễn giải là đạt yêu cầu. Không phải mAP phát hiện xe.",
+  "evidence_mode": "requires_verified_real_annotations",
+  "reviewed_videos": {
+    "boynton-red": {
+      "duration_seconds": 4.9049,
+      "annotator": "Nguyễn Đắc Tuấn (sinh viên H02; xác nhận qua /annotate.html & lưới tọa độ gốc ngày 07/12/2026)",
+      "events": 1
+    },
+    "ninghai-wrong": {
+      "duration_seconds": 4.7047,
+      "annotator": "Nguyễn Đắc Tuấn (sinh viên H02; xác nhận qua /annotate.html & lưới tọa độ gốc ngày 07/12/2026)",
+      "events": 1
+    },
+    "canmore-normal-60s": {
+      "duration_seconds": 60.0,
+      "annotator": "Nguyễn Đắc Tuấn (sinh viên H02; xác nhận qua /annotate.html ngày 07/12/2026)",
+      "events": 0
+    }
+  },
+  "coverage": {
+    "reviewed_clips": 3,
+    "reviewed_clip_seconds": 69.6096,
+    "counts": {
+      "red_light": 1,
+      "wrong_way": 1,
+      "fully_reviewed_zero_event_clips": 1
+    },
+    "remaining_to_30_each": {
+      "red_light": 29,
+      "wrong_way": 29,
+      "fully_reviewed_zero_event_clips": 29
+    },
+    "note": "Đếm theo bản nháp: mỗi clip rỗng đã duyệt tính tối đa một đoạn; không kiểm tra quyền dùng, độ rõ của hai hành vi, nguồn trùng, phiên độc lập hoặc kết quả chạy pipeline."
+  }
+}

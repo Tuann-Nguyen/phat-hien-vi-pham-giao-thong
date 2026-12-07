@@ -1,0 +1,63 @@
+{
+  "date": "2026-11-30",
+  "split": "development_demo_not_independent_test",
+  "runs": [
+    {
+      "job_id": "red-01-north-miami-s-v1",
+      "status": "target_visually_supported_in_snapshot",
+      "events": [
+        {
+          "kind": "red_light",
+          "track_id": 38,
+          "clip_seconds": 4.7047,
+          "original_source_seconds": 39.70633333333333,
+          "snapshot": "D:\\ĐATN-K22\\output\\Defense_Pair_20261130\\red-01-north-miami\\red-01-north-miami-s-v1\\event-000001.jpg"
+        }
+      ],
+      "limitations": "Agent visual review of development footage, not independent temporal ground truth or event F1"
+    },
+    {
+      "job_id": "red-01-north-miami-n-v1",
+      "status": "target_missed",
+      "events": [],
+      "limitations": "Agent visual review of development footage, not independent temporal ground truth or event F1"
+    },
+    {
+      "job_id": "wrong-01-m4-s-v1",
+      "status": "target_visually_supported_in_snapshot",
+      "events": [
+        {
+          "kind": "wrong_way",
+          "track_id": 4,
+          "clip_seconds": 3.52,
+          "original_source_seconds": 8.12,
+          "snapshot": "D:\\ĐATN-K22\\output\\Defense_Pair_20261130\\wrong-01-m4\\wrong-01-m4-s-v1\\event-000001.jpg"
+        }
+      ],
+      "limitations": "Agent visual review of development footage, not independent temporal ground truth or event F1"
+    },
+    {
+      "job_id": "wrong-01-m4-n-v1",
+      "status": "target_visually_supported_in_snapshot",
+      "events": [
+        {
+          "kind": "wrong_way",
+          "track_id": 5,
+          "clip_seconds": 2.28,
+          "original_source_seconds": 6.879999999999999,
+          "snapshot": "D:\\ĐATN-K22\\output\\Defense_Pair_20261130\\wrong-01-m4\\wrong-01-m4-n-v1\\event-000001.jpg"
+        }
+      ],
+      "limitations": "Agent visual review of development footage, not independent temporal ground truth or event F1"
+    }
+  ],
+  "signal_survey": "North Miami raw ROI: 219 red + 6 unknown frames; unknown never treated as red",
+  "n_miss_diagnostic": "No target-associated tracked observations near crossing. Raw n detections at sampled frames alternate car/other_vehicle; class confidence instability is a plausible contributing factor, not proven sole cause. No threshold/engine change.",
+  "quality_checks": {
+    "total_processed_frames": 860,
+    "total_output_frames_decoded": 860,
+    "tests_passed": 287,
+    "test_seconds": 40.665,
+    "locked_test_manifest_structure": "valid=true; semantic OTA dispute persists"
+  }
+}
