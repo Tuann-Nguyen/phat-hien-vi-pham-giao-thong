@@ -288,12 +288,83 @@ class APITests(unittest.TestCase):
         self.assertEqual(css.status_code,200)
         js=self.client.get("/app.js")
         self.assertEqual(js.status_code,200)
-        for video_id in ("ws-src-video","ws-out-video","res-src-video","res-out-video"):
+        for video_id in ("ws-src-video","ws-out-video"):
             self.assertIn(f'id="{video_id}"',html.text)
         dom_ids=set(re.findall(r'id=["\']([^"\']+)["\']',html.text))
         dynamic_ids=set(re.findall(r'id=["\']([^"\']+)["\']',js.text))
         static_lookups=set(re.findall(r'\$\(\s*[\'"]([A-Za-z0-9_-]+)[\'"]\s*\)',js.text))
         self.assertEqual(static_lookups-(dom_ids|dynamic_ids),set(),f"Missing IDs referenced in app.js: {static_lookups-(dom_ids|dynamic_ids)}")
+
+    def test_detect_signals_endpoint_validates_id_and_handles_coco_weights(self):
+        from types import SimpleNamespace
+        self.assertEqual(self.client.post("/api/videos/not-hex/detect-signals").status_code, 404)
+        self.assertEqual(self.client.post("/api/videos/" + "0"*32 + "/detect-signals").status_code, 404)
+
+        red_path = self.root / "red_preview.mp4"
+        writer = cv2.VideoWriter(str(red_path), cv2.VideoWriter_fourcc(*"mp4v"), 10, (120, 80))
+        self.assertTrue(writer.isOpened())
+        frame = np.zeros((80, 120, 3), dtype=np.uint8)
+        cv2.rectangle(frame, (84, 8), (108, 32), (0, 0, 255), -1)  # BGR pure red at [0.70, 0.10, 0.90, 0.40]
+        for _ in range(4):
+            writer.write(frame)
+        writer.release()
+
+        empty_models = self.root / "empty_models"
+        empty_models.mkdir()
+        with patch.dict("os.environ", {"TRAFFIC_MODELS_DIR": str(empty_models)}):
+            meta = self.client.post("/api/videos", files={"file": ("red.mp4", red_path.read_bytes(), "video/mp4")}).json()
+            missing_coco = self.client.post(f"/api/videos/{meta['id']}/detect-signals")
+            self.assertEqual(missing_coco.status_code, 200)
+            self.assertEqual(missing_coco.json()["candidates"], [])
+            self.assertIsNone(missing_coco.json()["model"])
+
+        coco_models = self.root / "coco_models"
+        coco_models.mkdir()
+        (coco_models / "yolov8s.pt").write_bytes(b"coco")
+
+        class FakeTensor:
+            def __init__(self, vals):
+                self._vals = vals
+            def tolist(self):
+                return self._vals
+
+        class FakeBoxes:
+            def __init__(self, xyxyn, conf):
+                self.xyxyn = xyxyn
+                self.conf = conf
+            def __len__(self):
+                return len(self.conf.tolist())
+
+        class FakeCOCO:
+            def __init__(self, path):
+                self.path = path
+            def predict(self, img, **kwargs):
+                boxes = FakeBoxes(
+                    FakeTensor([[0.05, 0.05, 0.15, 0.15], [0.70, 0.10, 0.90, 0.40]]),
+                    FakeTensor([0.60, 0.25]),
+                )
+                return [SimpleNamespace(boxes=boxes)]
+
+        with patch.dict("os.environ", {"TRAFFIC_MODELS_DIR": str(coco_models)}), \
+             patch("ultralytics.YOLO", FakeCOCO):
+            res = self.client.post(f"/api/videos/{meta['id']}/detect-signals")
+        self.assertEqual(res.status_code, 200, res.text)
+        payload = res.json()
+        self.assertEqual(payload["model"], "yolov8s.pt")
+        self.assertEqual(len(payload["candidates"]), 2)
+        # Red signal must be prioritized ahead of higher-conf unknown background box.
+        self.assertEqual(payload["candidates"][0]["state"], "red")
+        self.assertEqual(payload["candidates"][0]["roi"], [0.7, 0.1, 0.9, 0.4])
+
+        # Verify Unicode runtime path (e.g. D:\ĐATN-K22) decodes preview image via imdecode.
+        unicode_app = create_app(self.root / "Đồ án H02" / "runtime")
+        with TestClient(unicode_app) as unicode_client, \
+             patch.dict("os.environ", {"TRAFFIC_MODELS_DIR": str(coco_models)}), \
+             patch("ultralytics.YOLO", FakeCOCO):
+            u_meta = unicode_client.post("/api/videos", files={"file": ("red.mp4", red_path.read_bytes(), "video/mp4")}).json()
+            u_res = unicode_client.post(f"/api/videos/{u_meta['id']}/detect-signals")
+            self.assertEqual(u_res.status_code, 200, u_res.text)
+            self.assertEqual(u_res.json()["candidates"][0]["state"], "red")
 
 
 if __name__=="__main__": unittest.main()

@@ -13,6 +13,9 @@ const state = {
   draw: null,
   points: [],
   pilotActive: false,
+  uploadCalibrated: false,
+  signalCandidates: [],
+  signalCandIndex: 0,
   pollErrors: 0,
 };
 
@@ -67,6 +70,43 @@ const jobStatusLabels = {
   failed: 'Xử lý thất bại',
   interrupted: 'Đã gián đoạn',
 };
+
+const signalLabels = {
+  red: 'ĐỎ (đọc rõ)',
+  yellow: 'VÀNG (đọc rõ)',
+  green: 'XANH (đọc rõ)',
+  unknown: 'CHƯA XÁC ĐỊNH (mờ hoặc lệch vị trí đèn)',
+};
+
+function updateCalibrationBanner() {
+  const alertEl = $('calibration-alert');
+  const badgeEl = $('calibration-summary-badge');
+  if (!state.video || state.pilotActive) {
+    alertEl.hidden = true;
+    badgeEl.textContent = state.pilotActive ? 'Đã gắn sẵn theo mẫu' : 'Mở / Thu gọn';
+    badgeEl.className = 'pill pill-muted';
+    return;
+  }
+  alertEl.hidden = false;
+  if (state.uploadCalibrated) {
+    alertEl.className = 'calibration-alert ok';
+    alertEl.textContent = '✓ Đã cập nhật cấu hình góc camera cho video này. Bạn có thể bấm "Phân tích vi phạm →" ở cột trái.';
+    badgeEl.textContent = 'Đã hiệu chỉnh';
+    badgeEl.className = 'pill pill-live';
+  } else {
+    alertEl.className = 'calibration-alert';
+    alertEl.textContent = '⚠ Video mới tải lên đang dùng cấu hình mẫu mặc định. Trước khi bấm Phân tích, hãy chọn 1 "Mẫu hướng nhanh" + bấm "✨ Tự động tìm bóng đèn (AI)" (hoặc vẽ nhanh 4 bước bên dưới / nạp file .json).';
+    badgeEl.textContent = 'Cần hiệu chỉnh theo video';
+    badgeEl.className = 'pill pill-running';
+  }
+}
+
+function markUploadCalibrated() {
+  if (state.video && !state.pilotActive) {
+    state.uploadCalibrated = true;
+    updateCalibrationBanner();
+  }
+}
 
 function createDualSyncPlayer(prefix, options = {}) {
   const srcVideo = $(`${prefix}-src-video`);
@@ -410,7 +450,7 @@ function createDualSyncPlayer(prefix, options = {}) {
       refreshHud();
     },
 
-    clearOutput(title = 'Sẵn sàng nhận diện AI', hint = 'Bấm "Phân tích & Phát song song" để xem nhận diện vi phạm chạy cùng lúc', metaText = 'Chưa xử lý') {
+    clearOutput(title = 'Sẵn sàng nhận diện AI', hint = 'Kiểm tra vùng & đèn rồi bấm "Phân tích vi phạm" để xem kết quả chạy song song', metaText = 'Chưa xử lý') {
       outUrl = setMediaElement(outVideo, outEmpty, outUrl, '');
       if (outMeta) outMeta.textContent = metaText;
       if (outTitle) outTitle.textContent = title;
@@ -473,8 +513,6 @@ const wsPlayer = createDualSyncPlayer('ws', {
   },
 });
 
-const resPlayer = createDualSyncPlayer('res');
-
 function renderWorkspaceTimeline(events) {
   wsEventsForTimeline = events || [];
   const strip = $('ws-events-strip');
@@ -498,23 +536,6 @@ function renderWorkspaceTimeline(events) {
   });
 }
 
-function showPage(name) {
-  document.querySelectorAll('.page').forEach(p => { p.hidden = p.id !== name; });
-  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.page === name));
-  if (name === 'results') {
-    wsPlayer.pauseAll();
-    loadResults().catch(e => notify(e.message, true));
-  } else {
-    resPlayer.pauseAll();
-  }
-}
-
-document.querySelectorAll('.tab').forEach(b => {
-  b.onclick = () => showPage(b.dataset.page);
-});
-
-$('ws-open-results').onclick = () => showPage('results');
-
 function readConfig() {
   return JSON.parse($('config').value);
 }
@@ -525,8 +546,8 @@ function syncConfig() {
   const zones = state.config.zones || [];
   const signals = state.config.signals || [];
   $('calibration-notice').textContent = state.config.detection_only
-    ? 'Chỉ nhận diện/theo dõi: chưa áp dụng quy tắc vi phạm. Muốn phân tích vi phạm phải xác minh camera và bổ sung vùng, hướng, đèn phù hợp.'
-    : 'Hiệu chỉnh vùng, hướng đường, vạch dừng và đèn đúng theo camera trước khi chạy.';
+    ? 'Chỉ nhận diện/theo dõi: chưa áp dụng quy tắc vi phạm. Muốn phân tích vi phạm phải tắt detection_only và cấu hình vùng/đèn.'
+    : 'Hiệu chỉnh vùng đường, vạch dừng, hướng hợp lệ và vùng đèn đúng với video trước khi bấm Phân tích.';
   document.querySelectorAll('[data-draw]').forEach(b => {
     b.disabled = Boolean(state.config.detection_only);
   });
@@ -536,6 +557,44 @@ function syncConfig() {
   $('signal-select').innerHTML = signals.map(s => `<option>${escapeHTML(s.id)}</option>`).join('');
   if (signals.some(s => s.id === selectedSignal)) $('signal-select').value = selectedSignal;
   drawScene();
+}
+
+function classifyRoiHsv(image, x, y, w, h) {
+  try {
+    const probe = document.createElement('canvas');
+    probe.width = w;
+    probe.height = h;
+    const pctx = probe.getContext('2d');
+    pctx.drawImage(image, x, y, w, h, 0, 0, w, h);
+    const data = pctx.getImageData(0, 0, w, h).data;
+    const total = w * h;
+    if (!total) return 'unknown';
+    let red = 0, yellow = 0, green = 0;
+    for (let i = 0; i < data.length; i += 4) {
+      const r = data[i], g = data[i + 1], b = data[i + 2];
+      const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
+      const v = max;
+      const s = max === 0 ? 0 : (d / max) * 255;
+      if (s < 90 || v < 100 || d === 0) continue;
+      let hDeg;
+      if (max === r) hDeg = 60 * (((g - b) / d) % 6);
+      else if (max === g) hDeg = 60 * ((b - r) / d + 2);
+      else hDeg = 60 * ((r - g) / d + 4);
+      if (hDeg < 0) hDeg += 360;
+      const hCv = hDeg / 2;
+      if (hCv <= 10 || hCv >= 170) red++;
+      else if (hCv >= 18 && hCv <= 35) yellow++;
+      else if (hCv >= 40 && hCv <= 90) green++;
+    }
+    const ratios = [
+      ['red', red / total],
+      ['yellow', yellow / total],
+      ['green', green / total],
+    ].sort((a, b) => b[1] - a[1]);
+    return ratios[0][1] >= 0.025 && ratios[0][1] > ratios[1][1] * 1.5 ? ratios[0][0] : 'unknown';
+  } catch {
+    return 'unknown';
+  }
 }
 
 function drawSignalDetail() {
@@ -560,6 +619,10 @@ function drawSignalDetail() {
   const zones = (state.config.zones || []).filter(z => z.signal_id === selected.id).map(z => z.id);
   const linked = zones.length ? zones.join(', ') : 'chưa gắn vùng đường';
   $('signal-caption').textContent = `Đèn ${selected.id} · ${w} × ${h} px · ${linked}`;
+  const detectedState = classifyRoiHsv(image, x, y, w, h);
+  const badge = $('signal-live-badge');
+  badge.className = `signal-badge ${detectedState}`;
+  badge.textContent = `Đọc thử khung đầu: ${signalLabels[detectedState] || detectedState}`;
   panel.hidden = false;
 }
 
@@ -653,8 +716,8 @@ document.querySelectorAll('[data-draw]').forEach(b => {
       state.points = [];
       document.querySelectorAll('[data-draw]').forEach(x => x.classList.toggle('active', x === b));
       $('draw-hint').textContent = state.draw === 'polygon'
-        ? 'Bấm các đỉnh của vùng, bấm đúp để kết thúc.'
-        : 'Bấm hai điểm trên hình. Hướng: điểm đầu → điểm cuối.';
+        ? 'Bấm các đỉnh của vùng đường, bấm đúp để kết thúc.'
+        : 'Bấm hai điểm trên hình. Với hướng hợp lệ: điểm đầu → điểm cuối.';
       drawScene();
     } catch (e) {
       notify(e.message, true);
@@ -696,8 +759,12 @@ function finishDraw() {
   const signals = state.config.signals || [];
 
   if (state.draw === 'roi') {
-    const s = signals.find(item => item.id === $('signal-select').value);
-    if (!s) { notify('Chưa chọn hoặc chưa cấu hình đèn tín hiệu trong JSON.', true); resetDraw(); return; }
+    let s = signals.find(item => item.id === $('signal-select').value);
+    if (!s) {
+      s = { id: 'main', roi: [0.8, 0.12, 0.85, 0.18] };
+      signals.push(s);
+      state.config.signals = signals;
+    }
     const [x1, y1, x2, y2] = [
       Math.min(points[0][0], points[1][0]),
       Math.min(points[0][1], points[1][1]),
@@ -708,7 +775,7 @@ function finishDraw() {
     s.roi = [x1, y1, x2, y2];
   } else {
     if (!zones.length) {
-      notify('Chế độ chỉ nhận diện: cần cấu hình vùng đường và tắt detection_only trong JSON trước khi vẽ.', true);
+      notify('Cần tắt detection_only hoặc chọn một Mẫu hướng nhanh trước khi vẽ.', true);
       resetDraw();
       return;
     }
@@ -724,7 +791,7 @@ function finishDraw() {
         return;
       }
       z.stop_line = points;
-      z.signal_id = $('signal-select').value || null;
+      z.signal_id = $('signal-select').value || (signals[0]?.id ?? null);
       z.crossing_direction = z.allowed_direction;
     } else if (state.draw === 'direction') {
       const dx = +(points[1][0] - points[0][0]).toFixed(5);
@@ -737,14 +804,119 @@ function finishDraw() {
     }
   }
   resetDraw();
+  markUploadCalibrated();
   syncConfig();
 }
+
+function applyTemplate(kind) {
+  const base = state.config ? structuredClone(state.config) : {};
+  const existingSignals = Array.isArray(base.signals) && base.signals.length
+    ? base.signals
+    : [{ id: 'main', roi: [0.80, 0.14, 0.84, 0.20] }];
+
+  if (kind === 'up') {
+    state.config = {
+      name: 'Ngã tư đi lên (Vượt đèn đỏ)',
+      vehicle_classes: ['car', 'motorcycle'],
+      confidence_threshold: null,
+      signal_smoothing_window: 5,
+      signals: existingSignals,
+      zones: [{
+        id: 'near-approach',
+        polygon: [[0.06, 0.96], [0.06, 0.45], [0.94, 0.45], [0.94, 0.96]],
+        allowed_direction: [0, -1],
+        signal_id: existingSignals[0].id,
+        stop_line: [[0.10, 0.64], [0.90, 0.64]],
+        crossing_direction: [0, -1],
+      }],
+      wrong_way: { min_duration: 0.6, min_displacement: 0.03, cosine_threshold: -0.5 },
+      red_light: { min_red_duration: 0.2, max_unknown_gap: 0.15, line_margin: 0.01 },
+      max_track_gap: 1.0,
+    };
+    notify('Đã áp dụng mẫu Ngã tư đi lên. Bấm "✨ Tự động tìm bóng đèn (AI)" hoặc vẽ lại vị trí đèn & vạch dừng khớp với video.');
+  } else if (kind === 'down') {
+    state.config = {
+      name: 'Đường đi xuống (Ngược chiều)',
+      vehicle_classes: ['car', 'motorcycle'],
+      confidence_threshold: null,
+      signal_smoothing_window: 5,
+      signals: [],
+      zones: [{
+        id: 'main-carriageway',
+        polygon: [[0.08, 0.18], [0.92, 0.18], [0.95, 0.96], [0.05, 0.96]],
+        allowed_direction: [0, 1],
+        signal_id: null,
+        stop_line: null,
+        crossing_direction: null,
+      }],
+      wrong_way: { min_duration: 0.6, min_displacement: 0.03, cosine_threshold: -0.5 },
+      red_light: { min_red_duration: 0.2, max_unknown_gap: 0.15, line_margin: 0.01 },
+      max_track_gap: 1.0,
+    };
+    notify('Đã áp dụng mẫu Đường đi xuống. Hãy vẽ lại vùng đường nếu chỉ giám sát một bên dải phân cách.');
+  } else {
+    state.config = savedConfig ? structuredClone(savedConfig) : state.config;
+    notify('Đã áp dụng mẫu Đường ngang (trái → phải).');
+  }
+  markUploadCalibrated();
+  syncConfig();
+}
+
+$('tpl-up').onclick = () => applyTemplate('up');
+$('tpl-down').onclick = () => applyTemplate('down');
+$('tpl-horiz').onclick = () => applyTemplate('horiz');
+
+function applySignalCandidate(cand, idx, total) {
+  state.config.detection_only = false;
+  if (!Array.isArray(state.config.signals) || !state.config.signals.length) {
+    state.config.signals = [{ id: 'main', roi: cand.roi }];
+  } else {
+    const sel = $('signal-select').value;
+    const target = state.config.signals.find(s => s.id === sel) || state.config.signals[0];
+    target.roi = cand.roi;
+  }
+  const sigId = state.config.signals[0].id;
+  if (Array.isArray(state.config.zones) && state.config.zones.length) {
+    const z = state.config.zones.find(x => x.id === $('zone-select').value) || state.config.zones[0];
+    if (!z.signal_id) z.signal_id = sigId;
+  }
+  markUploadCalibrated();
+  syncConfig();
+  notify(`Tìm thấy bóng đèn ${idx + 1}/${total} (độ tin cậy ${cand.confidence.toFixed(2)}, khung đầu: ${signalLabels[cand.state] || cand.state}). Kiểm tra ô phóng to bên dưới rồi bấm Phân tích.`);
+}
+
+$('auto-signal').onclick = async () => {
+  if (!state.video) {
+    notify(state.pilotActive ? 'Video mẫu có sẵn đã được cấu hình sẵn vị trí đèn chính xác.' : 'Hãy tải một video lên trước khi tìm bóng đèn tự động.', state.pilotActive ? false : 'warn');
+    return;
+  }
+  try {
+    if (state.signalCandidates.length > 1) {
+      state.signalCandIndex = (state.signalCandIndex + 1) % state.signalCandidates.length;
+      applySignalCandidate(state.signalCandidates[state.signalCandIndex], state.signalCandIndex, state.signalCandidates.length);
+      return;
+    }
+    notify('Đang quét khung hình đầu tìm vị trí đèn giao thông…');
+    const res = await api(`/api/videos/${state.video.id}/detect-signals`, { method: 'POST' });
+    const cands = res.candidates || [];
+    if (!cands.length) {
+      notify(res.notice || 'Không nhận diện được bóng đèn ở khung đầu. Hãy dùng nút "4. Vẽ vùng đèn" khoanh trực tiếp 2 điểm quanh đèn đỏ.', 'warn');
+      return;
+    }
+    state.signalCandidates = cands;
+    state.signalCandIndex = 0;
+    applySignalCandidate(cands[0], 0, cands.length);
+  } catch (e) {
+    notify(e.message, true);
+  }
+};
 
 $('apply-config').onclick = () => {
   try {
     state.config = readConfig();
+    markUploadCalibrated();
     syncConfig();
-    notify('Đã cập nhật bản vẽ. Bấm Lưu cấu hình để kiểm tra tính hợp lệ.');
+    notify('Đã cập nhật bản vẽ từ JSON. Bấm Lưu cấu hình hoặc Phân tích.');
   } catch (e) {
     notify(e.message, true);
   }
@@ -759,10 +931,32 @@ $('save-config').onclick = async () => {
     });
     savedConfig = structuredClone(state.config);
     state.pilotActive = false;
+    markUploadCalibrated();
     syncConfig();
     notify('Đã lưu cấu hình camera.');
   } catch (e) {
     notify(e.message, true);
+  }
+};
+
+$('config-file').onchange = async e => {
+  const file = e.target.files[0];
+  e.target.value = '';
+  if (!file) return;
+  try {
+    const parsed = JSON.parse(await file.text());
+    state.config = await api('/api/config', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(parsed),
+    });
+    savedConfig = structuredClone(state.config);
+    state.pilotActive = false;
+    markUploadCalibrated();
+    syncConfig();
+    notify(`Đã nạp cấu hình camera từ tệp "${file.name}".`);
+  } catch (err) {
+    notify(`Không nạp được tệp cấu hình: ${err.message}`, true);
   }
 };
 
@@ -776,10 +970,14 @@ async function handleUploadedFile(file) {
   }
   const version = clearPreview();
   state.video = null;
+  state.uploadCalibrated = false;
+  state.signalCandidates = [];
+  state.signalCandIndex = 0;
   $('start').disabled = true;
   $('video-meta').textContent = `Đang tải: ${file.name}`;
   $('ws-events-strip').hidden = true;
-  $('ws-open-results').hidden = true;
+  $('download-video').hidden = true;
+  $('download-source-video').hidden = true;
   wsPlayer.setSource('', 'Đang tải…');
   wsPlayer.clearOutput();
 
@@ -798,11 +996,13 @@ async function handleUploadedFile(file) {
     }
     wsPlayer.clearOutput(
       'Sẵn sàng phân tích AI',
-      'Hiệu chỉnh vùng & đèn bên dưới (nếu cần), sau đó bấm "Phân tích & Phát song song" để xem 2 video chạy cùng lúc',
+      'Kiểm tra góc camera ở Bước 2 bên trên (hoặc nạp .json), rồi bấm "Phân tích vi phạm →"',
       'Chờ bấm Phân tích',
     );
+    $('calibration-drawer').open = true;
+    updateCalibrationBanner();
     $('start').disabled = ['queued', 'running'].includes(state.job?.status);
-    notify('Đã nạp video gốc ở khung trái. Bấm "Phân tích & Phát song song" để nhận diện vi phạm ở khung phải.');
+    notify('Đã nạp video lên! Hãy kiểm tra Bước 2 (Góc camera) trước khi bấm "Phân tích vi phạm →".', 'warn');
   } catch (err) {
     if (version === previewVersion) notify(err.message, true);
   }
@@ -839,7 +1039,7 @@ function watch(job) {
   $('status-percent').textContent = '0%';
   $('progress').value = 0;
   $('ws-events-strip').hidden = true;
-  $('ws-open-results').hidden = true;
+  $('calibration-drawer').open = false;
   const preferredSrc = (state.video && job.video_id === state.video.id && state.video.video_url)
     ? state.video.video_url
     : job.source_video_url;
@@ -863,19 +1063,22 @@ function showPilot(p) {
   if (!p) return;
   const version = clearPreview();
   state.video = null;
+  state.uploadCalibrated = false;
+  state.signalCandidates = [];
   $('video-file').value = '';
-  $('video-meta').textContent = `Đang xem mẫu thật: ${p.title}`;
+  $('video-meta').textContent = `Đang chọn mẫu thật: ${p.title}`;
   $('start').disabled = true;
   state.draw = null;
   state.points = [];
   state.pilotActive = true;
   state.config = structuredClone(p.camera_config);
+  updateCalibrationBanner();
   syncConfig();
   $('pilot-source').href = p.video_url;
   $('pilot-source').hidden = false;
   loadPreview(p.preview_url, version);
   wsPlayer.setSource(p.video_url, p.title);
-  wsPlayer.clearOutput('Chờ chạy video thật', 'Bấm "Chạy video thật" ở cột trái để xem video gốc & YOLO song song');
+  wsPlayer.clearOutput('Chờ chạy video mẫu', 'Bấm "Chạy video mẫu →" ở cột trái để xem video gốc & YOLO song song');
   notify(p.notice);
 }
 
@@ -885,7 +1088,7 @@ $('real-pilot').onclick = async () => {
     showPilot(pilot);
     const job = await api(`/api/pilots/${pilot.id}/start?model=${encodeURIComponent($('model').value)}`, { method: 'POST' });
     watch(job);
-    notify('Đang phân tích video giao thông thật bằng YOLO. Cả hai video sẽ tự chạy đồng bộ khi hoàn tất.');
+    notify('Đang phân tích video giao thông mẫu bằng YOLO. Cả hai video sẽ tự chạy đồng bộ khi hoàn tất.');
   } catch (e) {
     notify(e.message, true);
   }
@@ -937,10 +1140,6 @@ async function poll() {
 
     if (j.status === 'completed') {
       const events = await api(`/api/events?job_id=${j.id}`);
-      const badge = $('tab-event-count');
-      badge.textContent = String(events.length);
-      badge.hidden = false;
-
       const completedSrc = (state.video && j.video_id === state.video.id && state.video.video_url)
         ? state.video.video_url
         : j.source_video_url;
@@ -954,16 +1153,17 @@ async function poll() {
         );
       }
       renderWorkspaceTimeline(events);
-      $('ws-open-results').hidden = false;
+      await loadResults({ syncPlayer: false, preferredJobId: j.id });
 
       notify(
         j.mode === 'synthetic'
           ? 'Mô phỏng hoàn tất — cả hai video đang phát đồng bộ song song.'
-          : `Phân tích hoàn tất (${events.length} sự kiện) — cả hai video đang phát đồng bộ song song.`,
+          : `Phân tích hoàn tất (${events.length} sự kiện) — video song song và danh sách minh chứng đã cập nhật bên dưới.`,
       );
       wsPlayer.startSyncedFromStart();
     } else {
       wsPlayer.clearOutput('Phân tích không hoàn tất', j.error || 'Kiểm tra lại thông báo lỗi ở cột trái.', 'Lỗi xử lý');
+      await loadResults({ syncPlayer: false, preferredJobId: j.id });
       notify(j.error || 'Tác vụ không hoàn tất.', true);
     }
   } catch (e) {
@@ -980,22 +1180,20 @@ async function poll() {
   }
 }
 
-async function loadResults() {
+async function loadResults({ syncPlayer = true, preferredJobId = null } = {}) {
   state.jobs = await api('/api/jobs');
-  const selected = state.job?.id || $('job-select').value;
+  const selected = preferredJobId || state.job?.id || $('job-select').value;
   $('job-select').innerHTML = state.jobs.map(j => (
     `<option value="${j.id}">${j.mode === 'synthetic' ? '[Mô phỏng] ' : ''}${escapeHTML(j.name)} · ${jobStatusLabels[j.status] || j.status}</option>`
   )).join('');
   if (state.jobs.some(j => j.id === selected)) $('job-select').value = selected;
-  await selectJob();
+  await selectJob({ syncPlayer });
 }
 
-async function selectJob() {
+async function selectJob({ syncPlayer = true } = {}) {
   const id = $('job-select').value;
   if (!id) {
-    $('events').innerHTML = '<div class="empty">Chưa có lần xử lý nào.</div>';
-    resPlayer.setSource('', '—');
-    resPlayer.clearOutput('Chưa có dữ liệu', 'Chạy một video để xem so sánh song song');
+    $('events').innerHTML = '<div class="empty">Chưa có lần xử lý nào. Hãy tải video hoặc chọn video mẫu để chạy.</div>';
     $('download-video').hidden = true;
     $('download-source-video').hidden = true;
     return;
@@ -1005,10 +1203,6 @@ async function selectJob() {
   if (!job) return;
   state.events = await api(`/api/events?job_id=${id}`);
   state.selectedEventId = null;
-
-  const badge = $('tab-event-count');
-  badge.textContent = String(state.events.length);
-  badge.hidden = false;
 
   $('csv').href = `/api/export.csv?job_id=${id}`;
   $('pred-json').hidden = job.status !== 'completed';
@@ -1023,26 +1217,37 @@ async function selectJob() {
 
   $('download-source-video').hidden = !job.source_video_url;
   if (job.source_video_url) {
-    resPlayer.setSource(job.source_video_url, job.name || 'Video gốc');
     $('download-source-video').href = job.source_video_url;
-  } else {
-    resPlayer.setSource('', 'Không lưu nguồn gốc');
   }
 
   $('download-video').hidden = !job.output;
   if (job.output) {
     const outUrl = `/api/media/${id}/${job.output}`;
-    resPlayer.setOutput(outUrl, `${job.model || 'Mô phỏng'} · ${state.events.length} sự kiện`);
     $('download-video').href = outUrl;
     $('download-video').download = job.output;
-  } else {
-    resPlayer.clearOutput('Chưa có video đầu ra', job.error || 'Tác vụ chưa hoàn tất');
   }
 
-  $('evidence-detail').innerHTML = '<p class="muted">Chọn một thẻ sự kiện bên trái để xem ảnh cận cảnh, clip cắt riêng và ghi chú xác nhận/bác bỏ.</p>';
+  if (syncPlayer) {
+    if (job.source_video_url) {
+      wsPlayer.setSource(job.source_video_url, job.name || 'Video gốc');
+    } else {
+      wsPlayer.setSource('', 'Không lưu nguồn gốc');
+    }
+    if (job.output) {
+      wsPlayer.setOutput(`/api/media/${id}/${job.output}`, `${job.model || 'Mô phỏng'} · ${state.events.length} sự kiện`);
+    } else {
+      wsPlayer.clearOutput('Chưa có video đầu ra', job.error || 'Tác vụ chưa hoàn tất');
+    }
+    renderWorkspaceTimeline(state.events);
+    if (job.source_video_url && job.output) {
+      wsPlayer.startSyncedFromStart();
+    }
+  }
+
+  $('evidence-detail').innerHTML = '<p class="muted">Chọn một thẻ sự kiện bên trái để xem ảnh cận cảnh, clip cắt riêng và bấm Xác nhận hoặc Bác bỏ.</p>';
   renderEvents();
-  if (job.source_video_url && job.output) {
-    resPlayer.startSyncedFromStart();
+  if (state.events.length) {
+    showEvidence(state.events[0].id, false);
   }
 }
 
@@ -1076,8 +1281,9 @@ function showEvidence(id, jumpVideo = false) {
   state.selectedEventId = id;
   renderEvents();
 
-  if (jumpVideo && resPlayer.hasBoth()) {
-    resPlayer.jumpAndPlay(Math.max(0, e.timestamp - 1.2));
+  if (jumpVideo && wsPlayer.hasBoth()) {
+    wsPlayer.jumpAndPlay(Math.max(0, e.timestamp - 1.2));
+    $('ws-compare-card').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
   $('evidence-detail').innerHTML = `
@@ -1099,7 +1305,10 @@ function showEvidence(id, jumpVideo = false) {
     </div>
   `;
 
-  $('jump-dual-btn').onclick = () => resPlayer.jumpAndPlay(Math.max(0, e.timestamp - 1.2));
+  $('jump-dual-btn').onclick = () => {
+    wsPlayer.jumpAndPlay(Math.max(0, e.timestamp - 1.2));
+    $('ws-compare-card').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  };
 
   document.querySelectorAll('[data-review]').forEach(b => {
     b.onclick = async () => {
@@ -1120,7 +1329,7 @@ function showEvidence(id, jumpVideo = false) {
   });
 }
 
-$('job-select').onchange = () => selectJob().catch(e => notify(e.message, true));
+$('job-select').onchange = () => selectJob({ syncPlayer: true }).catch(e => notify(e.message, true));
 $('kind-filter').onchange = renderEvents;
 $('review-filter').onchange = renderEvents;
 
@@ -1150,6 +1359,7 @@ async function init() {
     savedConfig = structuredClone(config);
     state.config = structuredClone(config);
     state.pilotActive = false;
+    updateCalibrationBanner();
     syncConfig();
 
     conn.classList.add('online');
@@ -1166,6 +1376,7 @@ async function init() {
     if (pilotsRes.status === 'rejected') {
       notify('Không tải được danh mục video thử nghiệm thật; cấu hình cá nhân vẫn sẵn sàng.', true);
     }
+    await loadResults({ syncPlayer: false });
   } catch (e) {
     conn.classList.add('offline');
     connLabel.textContent = 'Chưa kết nối';

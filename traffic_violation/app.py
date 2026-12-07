@@ -14,6 +14,7 @@ import uuid
 import threading
 
 import cv2
+import numpy as np
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import FileResponse, Response, JSONResponse
@@ -22,6 +23,7 @@ from pydantic import BaseModel, Field
 from .demo import create_demo
 from .engine import CameraConfig
 from .pipeline import ensure_browser_video, process_video, video_info, write_jpeg
+from .signals import signal_states
 from .store import Store
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -94,6 +96,14 @@ def create_app(data_dir=None):
     app = FastAPI(title='H02 · Phát hiện phương tiện vi phạm giao thông', lifespan=lifespan)
     app.state.store = store
     app.state.runtime = runtime
+
+    @app.middleware('http')
+    async def disable_static_ui_cache(request, call_next):
+        response = await call_next(request)
+        path = request.url.path
+        if path in ('/', '/index.html', '/app.js', '/styles.css', '/annotate.html', '/annotate.js', '/annotation-draft.mjs'):
+            response.headers['Cache-Control'] = 'no-store'
+        return response
 
     def config_valid(raw):
         try:
@@ -268,6 +278,40 @@ def create_app(data_dir=None):
         if not path.exists():
             raise HTTPException(404)
         return FileResponse(path)
+
+    def _detect_signal_candidates(preview_path: Path) -> dict:
+        coco_path = next((_models_dir() / name for name in ('yolov8s.pt', 'yolov8n.pt') if (_models_dir() / name).is_file()), None)
+        if coco_path is None:
+            return {'candidates': [], 'model': None, 'notice': 'Chưa có trọng số COCO (yolov8s.pt / yolov8n.pt) để gợi ý vùng đèn.'}
+        buf = np.frombuffer(preview_path.read_bytes(), dtype=np.uint8)
+        frame = cv2.imdecode(buf, cv2.IMREAD_COLOR) if buf.size else None
+        if frame is None:
+            raise HTTPException(400, 'Không đọc được ảnh xem trước của video.')
+        from ultralytics import YOLO
+        detector = YOLO(str(coco_path))
+        results = detector.predict(frame, classes=[9], conf=0.08, verbose=False)
+        candidates = []
+        if results and results[0].boxes is not None and len(results[0].boxes) > 0:
+            boxes_norm = results[0].boxes.xyxyn.tolist()
+            confs = results[0].boxes.conf.tolist()
+            for idx, (xyxyn, conf) in enumerate(zip(boxes_norm, confs)):
+                roi = [round(max(0.0, min(1.0, float(v))), 4) for v in xyxyn]
+                if roi[0] >= roi[2] or roi[1] >= roi[3]:
+                    continue
+                state = signal_states(frame, [{'id': f'tl-{idx}', 'roi': roi}])[f'tl-{idx}']
+                candidates.append({'roi': roi, 'confidence': round(float(conf), 3), 'state': state})
+        priority = {'red': 0, 'yellow': 1, 'green': 2, 'unknown': 3}
+        candidates.sort(key=lambda item: (priority.get(item['state'], 9), -item['confidence']))
+        return {'candidates': candidates, 'model': coco_path.name}
+
+    @app.post('/api/videos/{video_id}/detect-signals')
+    async def detect_signals(video_id: str):
+        if not _valid_id(video_id):
+            raise HTTPException(404, 'Video không tồn tại.')
+        preview_path = runtime / 'uploads' / video_id / 'preview.jpg'
+        if not preview_path.is_file():
+            raise HTTPException(404, 'Không tìm thấy khung hình xem trước của video.')
+        return await run_in_threadpool(_detect_signal_candidates, preview_path)
 
     @app.get('/api/videos/{video_id}/video')
     async def upload_video(video_id:str):
